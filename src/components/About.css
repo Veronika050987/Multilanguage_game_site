@@ -1,0 +1,88 @@
+* {
+    box-sizing: border-box;
+}
+.container
+{
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 100%;
+    height: calc(90vh - 130px); 
+    padding: 0 15px 15px 15px; 
+}
+
+.programming-block
+{
+    flex: 1;
+    width: 0;
+    border: 1px solid #ccc;
+    box-shadow: 0px 0px 12px 2px #6A5ACD;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 95%;
+    background-color: #F0FFF0;
+}
+
+.programming-block:hover
+{
+    flex: 1;
+    width: 0;
+    border: 1px solid #ccc;
+    box-shadow: 0px 0px 12px 2px #008000;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 95%;
+    background-color: #F0FFFF;
+}
+
+.programming-block img
+{
+    width: 50%;
+    max-height: 56%;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.programming-block p
+{
+    margin: 0;
+    font-size: 1.1rem;
+    overflow: hidden; 
+    text-overflow: ellipsis;
+}
+
+/* Медиазапрос для мобильных устройств (экраны до 768px) */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Выстраивает блоки сверху вниз */
+        height: auto;           /* Отменяет фиксированную высоту, чтобы контент не влезал друг на друга */
+        padding: 10px;          /* Немного уменьшаем отступы по бокам */
+    }
+
+    .programming-block {
+        width: 100%;            /* Блоки занимают всю ширину экрана */
+        height: auto;           /* Высота подстраивается под содержимое */
+        padding: 20px 15px;     /* Оптимизируем внутренние отступы */
+    }
+
+    .programming-block p {
+        font-size: 0.95rem;     /* Текст немного уменьшается (был 1.1rem) */
+    }
+
+    .programming-block img {
+        width: 60%;             /* Картинку на мобильном можно сделать чуть крупнее */
+        max-height: none;       /* Сбрасываем ограничение по высоте */
+    }
+}

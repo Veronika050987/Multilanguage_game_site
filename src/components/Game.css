@@ -1,0 +1,38 @@
+.game
+{
+    background-color: #F0FFF0;
+    border-radius: 7px;
+    box-shadow: 0px 0px 12px 2px #6495ED;
+    padding: 10px;
+    margin: 20px;
+    cursor: pointer;
+}
+
+.game:hover
+{
+    background-color: #F0FFFF;
+    border-radius: 7px;
+    box-shadow: 0px 0px 12px 2px #3CB371;
+    padding: 10px;
+    margin: 20px;
+}
+
+.game h2 a
+{
+    text-decoration: none;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: #4B0082;
+    transition: color 0.2s ease;
+}
+
+.game h2 a:hover
+{
+    background: linear-gradient(to bottom right, #0000FF, #87CEFA, #32CD32);
+    -webkit-background-clip: text;
+    background-clip: text; 
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}

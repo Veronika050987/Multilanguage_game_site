@@ -1,5 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Roboto Condensed';
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
 .App {
   text-align: center;
+  display: flex;
+  flex-direction: column; /* Элементы располагаются вертикально */
+  min-height: 100vh;      /* Гарантируем, что App занимает минимум всю высоту окна */
 }
 
 .App-logo {
@@ -35,4 +53,10 @@
   to {
     transform: rotate(360deg);
   }
+}
+/*------*/
+
+/* 3. Главная магия: растягиваем элемент между шапкой и футером */
+main { 
+  flex-grow: 1; /* main будет занимать всё доступное свободное пространство */
 }

@@ -1,0 +1,20 @@
+ul
+{
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  font-weight: bold;
+  background-color: #B0E0E6;
+  padding: 20px;
+  margin: 0;
+}
+
+.nav-link
+{
+  color: #4B0082;
+}
+
+.nav-link-active
+{
+  color:blue;
+}
