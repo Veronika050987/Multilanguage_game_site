@@ -1,0 +1,27 @@
+{
+  "files": {
+    "main.css": "/Multilanguage_game_site/static/css/main.0722ff7d.css",
+    "main.js": "/Multilanguage_game_site/static/js/main.02446484.js",
+    "static/media/CRUD2.png": "/Multilanguage_game_site/static/media/CRUD2.885d9fd6f79dccdca56e.png",
+    "static/media/lemo_baby.png": "/Multilanguage_game_site/static/media/lemo_baby.d0bfc33023430b437763.png",
+    "static/media/baby.png": "/Multilanguage_game_site/static/media/baby.480c54a5e99a077fefa2.png",
+    "static/media/wheel.png": "/Multilanguage_game_site/static/media/wheel.c1435ba1d29367e2f949.png",
+    "static/media/red_car_mod.png": "/Multilanguage_game_site/static/media/red_car_mod.12d2e85239590ed8971b.png",
+    "static/media/bus.png": "/Multilanguage_game_site/static/media/bus.1a616bc51ef477a962f8.png",
+    "static/media/housik.png": "/Multilanguage_game_site/static/media/housik.92f237dae7c0ed67f77e.png",
+    "static/media/bee.png": "/Multilanguage_game_site/static/media/bee.1ebb260abf8f14948d15.png",
+    "static/media/car.png": "/Multilanguage_game_site/static/media/car.c42702c6c7fa3fdc8753.png",
+    "static/media/key.png": "/Multilanguage_game_site/static/media/key.a94b618080741f8a8f78.png",
+    "static/media/monster2.png": "/Multilanguage_game_site/static/media/monster2.75ba069b753cd2814868.png",
+    "static/media/fact.jpg": "/Multilanguage_game_site/static/media/fact.5a3b63cdde681c2f9c37.jpg",
+    "static/media/quitz.png": "/Multilanguage_game_site/static/media/quitz.e2ed4ba2684e4980f13e.png",
+    "static/media/logo.svg": "/Multilanguage_game_site/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
+    "index.html": "/Multilanguage_game_site/index.html",
+    "main.0722ff7d.css.map": "/Multilanguage_game_site/static/css/main.0722ff7d.css.map",
+    "main.02446484.js.map": "/Multilanguage_game_site/static/js/main.02446484.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.0722ff7d.css",
+    "static/js/main.02446484.js"
+  ]
+}
