@@ -9,12 +9,8 @@ function Home()
     const { t } = useContext(LanguageContext);
     return(
         <div className="justified-text">
-            <p >{ t('home_good') }</p>
-            <p >{ t('home_ability') }</p>
-            <p >{ t('home_errors') }</p>
-            <p >{ t('home_standard') }</p>
-            <p >{ t('home_task') }</p>
-            <p >{ t('home_site') }</p>
+            <p ></p>
+
             <div style={{ textAlignment: 'center', margin: '20px 0' }}>
         <img 
             src={car} 
