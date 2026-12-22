@@ -2,7 +2,7 @@ import './Home.css';
 import { LanguageContext } from './LanguageContext';
 import { useContext } from 'react';
 import fact from '../img/fact.jpg';
-import car from '../img/car.png';
+import robot from '../img/robot.png';
 
 function Home()
 {
@@ -13,9 +13,9 @@ function Home()
 
             <div style={{ textAlignment: 'center', margin: '20px 0' }}>
         <img 
-            src={car} 
+            src={robot} 
             alt="Programming illustration" 
-            style={{ maxWidth: '100%', height: '230px', borderRadius: '8px' }} 
+            style={{ maxWidth: '100%', height: '330px', borderRadius: '8px' }} 
         />
     </div>
         </div>
