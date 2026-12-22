@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/Multilanguage_game_site/static/css/main.bb4460b7.css",
-    "main.js": "/Multilanguage_game_site/static/js/main.1b7b3e73.js",
+    "main.css": "/Multilanguage_game_site/static/css/main.6bcfbb70.css",
+    "main.js": "/Multilanguage_game_site/static/js/main.38ae22e9.js",
     "static/media/CRUD2.png": "/Multilanguage_game_site/static/media/CRUD2.885d9fd6f79dccdca56e.png",
     "static/media/wheel.png": "/Multilanguage_game_site/static/media/wheel.c1435ba1d29367e2f949.png",
     "static/media/red_car_mod.png": "/Multilanguage_game_site/static/media/red_car_mod.12d2e85239590ed8971b.png",
@@ -14,11 +14,11 @@
     "static/media/quitz.png": "/Multilanguage_game_site/static/media/quitz.e2ed4ba2684e4980f13e.png",
     "static/media/logo.svg": "/Multilanguage_game_site/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
     "index.html": "/Multilanguage_game_site/index.html",
-    "main.bb4460b7.css.map": "/Multilanguage_game_site/static/css/main.bb4460b7.css.map",
-    "main.1b7b3e73.js.map": "/Multilanguage_game_site/static/js/main.1b7b3e73.js.map"
+    "main.6bcfbb70.css.map": "/Multilanguage_game_site/static/css/main.6bcfbb70.css.map",
+    "main.38ae22e9.js.map": "/Multilanguage_game_site/static/js/main.38ae22e9.js.map"
   },
   "entrypoints": [
-    "static/css/main.bb4460b7.css",
-    "static/js/main.1b7b3e73.js"
+    "static/css/main.6bcfbb70.css",
+    "static/js/main.38ae22e9.js"
   ]
 }
