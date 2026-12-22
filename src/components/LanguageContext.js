@@ -5,7 +5,7 @@ const translations =
     ru: 
     {
         menu_home: "Главная",
-        menu_about: "Программирование это ...",
+        menu_about: "Наши контакты",
         menu_games: "Игры",
         about_title: "Программирование с удовольствием",
         about_lemour: "Программирование учит нас видеть, как лемур, - замечать мельчайшие баги в темноте кода, широко раскрывать глаза от восторга при виде идеального решения-мотылька и ловко прыгать по веткам в Git.",
@@ -38,7 +38,7 @@ const translations =
     en:
     {
         menu_home: "Home page",
-        menu_about: "Programming is ...",
+        menu_about: "Our contacts",
         menu_games: "Games",
         about_title: "Programming with pleasure",
         about_lemour: "Programming teaches us to see like a lemur - to spot the smallest bugs in dark code, to widen our eyes with wonder upon catching the perfect moth-solution and to leap deftly from one Git branch to another.",

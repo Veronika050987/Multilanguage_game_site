@@ -1,30 +1,37 @@
 import './About.css';
-import lemo_baby from '../img/lemo_baby.png';
-import bee from '../img/bee.png';
-import baby from '../img/baby.png';
 import React, { useContext } from 'react';
 import { LanguageContext } from './LanguageContext';
+import robot from '../img/robot.png';
 
 function About()
 {
     const { t } = useContext(LanguageContext);
     return(
-        <div className='content'>
-            {/* <h2>{ t('about_title') }</h2> */}
-            
-            <div className='container'>
-                <div className='programming-block'>
-                    <img src={lemo_baby} alt="lemo_baby" loading="lazy" aspectRatio= '1 / 1'/>
-                    <p>{ t('about_lemour') }</p>
-                </div>
-                <div className='programming-block'>
-                    <img src={baby} alt="baby" loading="lazy" aspectRatio= '1 / 1'/>
-                    <p>{ t('about_khao') }</p>
-                </div>
-                <div className='programming-block'>
-                    <img src={bee} alt="bee" loading="lazy" aspectRatio= '1 / 1'/>
-                    <p>{ t('about_bee') }</p>
-                </div>
+         <div className="justified-text">
+            <div className="space-bg">
+                <span className="star s1"></span>
+                <span className="star s2"></span>
+                <span className="star s3"></span>
+                <span className="star s4"></span>
+                <span className="star s5"></span>
+                <span className="star s6"></span>
+                <span className="star s7"></span>
+                <span className="star s8"></span>
+                <span className="star s9"></span>
+                <span className="star s10"></span>
+
+                <span className="meteor m1"></span>
+                <span className="meteor m2"></span>
+                <span className="meteor m3"></span>
+                <span className="meteor m4"></span>
+            </div>
+
+            <div style={{ position: 'relative', zIndex: 2, textAlignment: 'center', margin: '20px 0' }}>
+                <img 
+                    src={robot} 
+                    alt="Programming illustration" 
+                    style={{ maxWidth: '100%', height: '330px', borderRadius: '8px' }} 
+                />
             </div>
         </div>
         
