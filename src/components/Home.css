@@ -124,3 +124,192 @@
         opacity: 0;
     }
 }
+
+/* --- NIKA-STUDIO --- */
+.intro-screen {
+    position: absolute;
+    inset: 0;
+    background-color: #05050a;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.terminal-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.intro-title,
+.intro-presents {
+    color: #99ffeb;
+    text-shadow: 
+        0 0 2px #ffffff,
+        0 0 8px #00ffcc,
+        0 0 18px rgba(0, 255, 204, 0.9),
+        0 0 32px rgba(0, 255, 204, 0.6);
+}
+
+.intro-title {
+    font-size: clamp(60px, 6vw, 46px);
+}
+
+.intro-presents {
+    font-size: clamp(16px, 3vw, 22px);
+    margin-top: 8px;
+}
+
+.cursor {
+    display: inline-block;
+    animation: blinkCursor 0.7s infinite;
+    color: #99ffeb;
+    text-shadow: 
+        0 0 2px #ffffff,
+        0 0 8px #00ffcc,
+        0 0 18px rgba(0, 255, 204, 0.9);
+    margin-left: 2px;
+}
+
+@keyframes blinkCursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.fade-in {
+    animation: fadeInSpace 1.2s ease-out forwards;
+}
+
+@keyframes fadeInSpace {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- left corner message --- */
+.hud-message {
+    position: absolute;
+    top: 28px;
+    left: 32px;
+    z-index: 10;
+    max-width: 580px;
+    text-align: left;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #7DF9FF;
+    text-shadow: 0 0 8px rgba(125, 249, 255, 0.6);
+    background: rgba(10, 15, 35, 0.55);
+    border-left: 3px solid #7DF9FF;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    white-space: pre-line; /* сохраняет перенос строки \n */
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.hud-hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* --- falling object --- */
+.falling-orb {
+    position: absolute;
+    left: 50%;
+    top: -10%;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    box-shadow: 
+        0 0 20px 8px #00ffff,
+        0 0 45px 15px #7DF9FF,
+        0 -40px 25px 4px rgba(0, 255, 255, 0.5);
+    animation: dropToCenter 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+@keyframes dropToCenter {
+    0% {
+        top: -10%;
+        transform: translateX(-50%) scale(0.6);
+    }
+    100% {
+        top: 50%;
+        transform: translateX(-50%) translateY(-50%) scale(1.4);
+    }
+}
+
+.transform-flash {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 10%, #00ffff 45%, transparent 75%);
+    z-index: 15;
+    pointer-events: none;
+    animation: flashBurst 0.9s ease-out forwards;
+}
+
+@keyframes flashBurst {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 1;
+    }
+    35% {
+        transform: translate(-50%, -50%) scale(4.5);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(5.2);
+        opacity: 0;
+    }
+}
+
+.robot-container {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.robot-appear {
+    max-width: 100%;
+    height: 330px;
+    border-radius: 8px;
+    animation: robotMaterialize 0.9s ease-out forwards;
+}
+
+@keyframes robotMaterialize {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+        filter: brightness(3) drop-shadow(0 0 25px #00ffff);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 10px rgba(0, 255, 255, 0.2));
+    }
+}
+
+.hud-line-1 {
+    font-weight: bold;
+    color: #7DF9FF;
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
+}
+
+.hud-line-2 {
+    font-weight: bold;
+    color: #7DF9FF;
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
+    margin-top: 8px;
+}
