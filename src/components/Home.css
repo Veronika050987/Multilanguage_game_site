@@ -279,11 +279,12 @@
     z-index: 5;
     text-align: center;
     margin: 20px 0;
+    transform: translateY(100px);
 }
 
 .robot-appear {
     max-width: 100%;
-    height: 330px;
+    height: 430px;
     border-radius: 8px;
     animation: robotMaterialize 0.9s ease-out forwards;
 }
@@ -312,4 +313,41 @@
     color: #7DF9FF;
     text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
     margin-top: 8px;
+}
+
+/* --- desert relief and mountains on the horizont --- */
+.landscape {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 54%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* atmoshere light near horizont (Atacama's fume) */
+.horizon-glow {
+    position: absolute;
+    bottom: 10%;
+    left: -10%;
+    width: 120%;
+    height: 48%;
+    background: radial-gradient(
+        ellipse at 28% 82%, 
+        rgba(225, 185, 115, 0.28) 0%, 
+        rgba(155, 145, 125, 0.14) 42%, 
+        transparent 75%
+    );
+    filter: blur(20px);
+    z-index: 1;
+}
+
+.mountains-svg {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
 }
