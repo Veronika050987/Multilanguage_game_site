@@ -136,95 +136,152 @@ function Home() {
                     <span className="meteor m4"></span>
 
                     {/* Реалистичный рельеф пустыни Атакама (вулкан Ликанкабур) */}
+                                        {/* Реалистичный рельеф пустыни Атакама (вулкан Ликанкабур) */}
                     <div className="landscape">
-                        {/* Мягкое золотисто-голубое свечение у горизонта, как на фото */}
+                        {/* Мягкое золотисто-голубое свечение у горизонта */}
                         <div className="horizon-glow"></div>
 
                         <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="mountains-svg">
                             <defs>
-                                {/* Основной цвет скалы: глубокий темно-серый андезит/базальт без цветного шума */}
-                                <linearGradient id="volcanoBody" x1="25%" y1="0%" x2="80%" y2="100%">
-                                    <stop offset="0%" stopColor="#2e313d" />
-                                    <stop offset="45%" stopColor="#191a22" />
-                                    <stop offset="100%" stopColor="#0d0d12" />
+                                {/* Точный контур вулкана для обрезки теней */}
+                                <clipPath id="volcanoClip">
+                                    <path d="M180,285 Q310,268 415,235 L475,208 L525,178 L560,152 L582,142 L605,120 L622,124 L644,98 L658,104 L676,82 L690,88 L706,68 L718,74 L732,65 L746,75 L762,70 L780,92 L802,102 L826,126 L860,152 L912,188 L985,226 Q1100,264 1265,286 L1265,360 L180,360 Z" />
+                                </clipPath>
+
+                                {/* Деликатная вулканическая зернистость */}
+                                <filter id="basaltTexture" x="0%" y="0%" width="100%" height="100%">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="8" result="noise" />
+                                    <feColorMatrix 
+                                        type="matrix" 
+                                        values="0.33 0.33 0.33 0 0  
+                                                0.33 0.33 0.33 0 0  
+                                                0.33 0.33 0.33 0 0  
+                                                0    0    0    0.045 0" 
+                                        in="noise" 
+                                        result="monoNoise" 
+                                    />
+                                    <feComposite operator="in" in="monoNoise" in2="SourceGraphic" result="clippedNoise" />
+                                    <feBlend mode="soft-light" in="SourceGraphic" in2="clippedNoise" />
+                                </filter>
+
+                                {/* Мягкое размытие для теней и дымки */}
+                                <filter id="slopeBlur" x="-15%" y="-15%" width="130%" height="130%">
+                                    <feGaussianBlur stdDeviation="8" />
+                                </filter>
+
+                                <filter id="mistBlur" x="-15%" y="-15%" width="130%" height="130%">
+                                    <feGaussianBlur stdDeviation="18" />
+                                </filter>
+
+                                {/* Основной градиент скалы (нейтральный графит без красноватого отлива) */}
+                                <linearGradient id="realVolcano" x1="25%" y1="0%" x2="78%" y2="100%">
+                                    <stop offset="0%" stopColor="#323542" />
+                                    <stop offset="35%" stopColor="#1c1d24" />
+                                    <stop offset="72%" stopColor="#14151a" />
+                                    <stop offset="100%" stopColor="#1b1a1e" />
                                 </linearGradient>
 
-                                {/* Светлые грани склона (холодный отблеск звездного неба) */}
-                                <linearGradient id="starlightRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stopColor="#7a8499" stopOpacity="0.35" />
-                                    <stop offset="65%" stopColor="#3c404d" stopOpacity="0.15" />
-                                    <stop offset="100%" stopColor="#191a22" stopOpacity="0" />
+                                {/* Мягкий звездный свет на левых гребнях */}
+                                <linearGradient id="starlightGradient" x1="15%" y1="0%" x2="75%" y2="95%">
+                                    <stop offset="0%" stopColor="#a6b4cc" stopOpacity="0.22" />
+                                    <stop offset="55%" stopColor="#5c6475" stopOpacity="0.08" />
+                                    <stop offset="100%" stopColor="#1b1a1e" stopOpacity="0" />
                                 </linearGradient>
 
-                                {/* Глубокие темные ущелья */}
-                                <linearGradient id="ridgeShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stopColor="#07070a" stopOpacity="0.95" />
-                                    <stop offset="100%" stopColor="#111117" stopOpacity="0.4" />
+                                {/* Мягкие, натуральные тени в ложбинах склона */}
+                                <linearGradient id="gullyShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stopColor="#090a0e" stopOpacity="0.62" />
+                                    <stop offset="60%" stopColor="#0e0f14" stopOpacity="0.38" />
+                                    <stop offset="100%" stopColor="#14151a" stopOpacity="0.1" />
                                 </linearGradient>
 
-                                {/* Почва пустыни Атакама: приглушенный темно-песочный / умбра */}
-                                <linearGradient id="desertGround" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stopColor="#3d3126" />
-                                    <stop offset="30%" stopColor="#241c16" />
-                                    <stop offset="100%" stopColor="#0b0908" />
+                                {/* Почва пустыни Атакама */}
+                                <linearGradient id="atacamaSoil" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stopColor="#524130" />
+                                    <stop offset="28%" stopColor="#2e2319" />
+                                    <stop offset="70%" stopColor="#17110d" />
+                                    <stop offset="100%" stopColor="#080605" />
                                 </linearGradient>
 
-                                {/* Дальние хребты по краям */}
-                                <linearGradient id="sideHills" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stopColor="#1f212b" />
-                                    <stop offset="100%" stopColor="#111117" />
+                                {/* Дальние хребты по бокам */}
+                                <linearGradient id="distantMountains" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stopColor="#1e212e" />
+                                    <stop offset="80%" stopColor="#16151a" />
+                                    <stop offset="100%" stopColor="#2b2119" />
                                 </linearGradient>
                             </defs>
 
-                            {/* 1. Дальние горные хребты по бокам */}
+                            {/* 1. Мягкое свечение неба у самого горизонта */}
+                            <ellipse cx="420" cy="255" rx="580" ry="60" fill="rgba(220, 190, 130, 0.18)" filter="url(#mistBlur)" />
+                            <ellipse cx="1060" cy="260" rx="520" ry="50" fill="rgba(160, 178, 205, 0.12)" filter="url(#mistBlur)" />
+
+                            {/* 2. Дальние хребты по краям кадра */}
                             <path 
-                                fill="url(#sideHills)"
-                                d="M0,255 L85,248 L175,260 L290,252 L420,268 L1040,265 L1180,255 L1275,232 L1340,218 L1395,235 L1440,228 L1440,360 L0,360 Z" 
+                                fill="url(#distantMountains)"
+                                d="M0,254 L55,246 L115,251 L185,243 L265,254 L360,262 L1050,262 L1155,252 L1225,238 L1275,224 L1315,214 L1352,222 L1395,215 L1440,224 L1440,360 L0,360 Z" 
                             />
 
-                            {/* 2. Главный центральный вулкан (выше и острее, чтобы красиво смотрелся за роботом) */}
+                            {/* 3. Главный вулкан с естественными ложбинами от самых вершин до подножия */}
+                            <g clipPath="url(#volcanoClip)">
+                                {/* Основа горы */}
+                                <path 
+                                    fill="url(#realVolcano)"
+                                    filter="url(#basaltTexture)"
+                                    d="M180,285 Q310,268 415,235 L475,208 L525,178 L560,152 L582,142 L605,120 L622,124 L644,98 L658,104 L676,82 L690,88 L706,68 L718,74 L732,65 L746,75 L762,70 L780,92 L802,102 L826,126 L860,152 L912,188 L985,226 Q1100,264 1265,286 L1265,360 L180,360 Z" 
+                                />
+
+                                {/* Растушеванная светотень: каждая ложбина начинается из выемки и уходит до самой земли */}
+                                <g filter="url(#slopeBlur)">
+                                    {/* Левый освещенный гребень (от пика 644,98 вниз) */}
+                                    <path 
+                                        fill="url(#starlightGradient)"
+                                        d="M644,98 L612,155 L545,215 L430,310 L515,310 L595,215 L644,145 Z" 
+                                    />
+                                    {/* Центральный освещенный гребень (от пика 706,68 вниз) */}
+                                    <path 
+                                        fill="url(#starlightGradient)"
+                                        d="M706,68 L688,132 L652,205 L590,310 L645,310 L685,205 L708,130 Z" 
+                                    />
+
+                                    {/* Теневая ложбина из седловины (690,88) */}
+                                    <path 
+                                        fill="url(#gullyShadow)"
+                                        d="M690,88 L665,155 L615,230 L545,310 L595,310 L650,230 L692,150 Z" 
+                                    />
+                                    {/* Центральная ложбина из седловины (718,74) */}
+                                    <path 
+                                        fill="url(#gullyShadow)"
+                                        d="M718,74 L708,150 L692,230 L675,310 L725,310 L722,225 L722,145 Z" 
+                                    />
+                                    {/* Правая ложбина из седловины (746,75) */}
+                                    <path 
+                                        fill="url(#gullyShadow)"
+                                        d="M746,75 L765,150 L805,230 L865,310 L805,310 L768,225 L745,145 Z" 
+                                    />
+                                    {/* Общая глубокая тень правого склона (от пика 762,70 до края) */}
+                                    <path 
+                                        fill="rgba(8, 9, 13, 0.55)"
+                                        d="M762,70 L815,142 L895,215 L1080,310 L920,310 L820,215 L762,135 Z" 
+                                    />
+                                </g>
+                            </g>
+
+                            {/* 4. Передний план пустыни Атакама */}
                             <path 
-                                fill="url(#volcanoBody)"
-                                d="M240,285 Q410,248 525,180 L575,142 L605,125 L635,102 L658,108 L682,78 L702,88 L720,65 L736,74 L754,68 L778,95 L805,108 L838,140 L890,178 Q1005,242 1210,285 L1210,360 L240,360 Z" 
+                                fill="url(#atacamaSoil)"
+                                d="M0,272 Q130,258 275,274 T575,282 Q720,288 865,278 T1185,264 Q1315,258 1440,272 L1440,360 L0,360 Z" 
                             />
 
-                            {/* 3. Рельефные светлые гребни слева и темные расщелины */}
+                            {/* 5. Ближние темные барханы */}
                             <path 
-                                fill="url(#starlightRim)"
-                                d="M682,78 L652,140 L590,205 L495,268 L545,268 L615,205 L672,138 Z" 
+                                fill="#120d0a"
+                                d="M0,295 Q180,276 380,300 T820,304 Q1040,282 1240,286 T1440,294 L1440,360 L0,360 Z" 
                             />
                             <path 
-                                fill="url(#starlightRim)"
-                                d="M720,65 L702,125 L668,188 L622,255 L652,255 L692,188 L724,122 Z" 
-                            />
-                            <path 
-                                fill="url(#ridgeShadow)"
-                                d="M720,65 L698,135 L658,200 L585,265 L635,268 L685,198 L718,130 L736,74 Z" 
-                            />
-                            <path 
-                                fill="url(#ridgeShadow)"
-                                d="M754,68 L778,138 L830,205 L915,270 L860,272 L792,202 L750,132 Z" 
-                            />
-                            <path 
-                                fill="#08080c"
-                                opacity="0.85"
-                                d="M736,74 L728,155 L718,225 L712,280 L738,280 L736,220 L740,150 Z" 
-                            />
-
-                            {/* 4. Передний план: пустыня Атакама */}
-                            <path 
-                                fill="url(#desertGround)"
-                                d="M0,275 Q140,262 280,278 T580,285 Q720,292 860,282 T1180,268 Q1310,262 1440,276 L1440,360 L0,360 Z" 
-                            />
-
-                            {/* 5. Темные передние барханы */}
-                            <path 
-                                fill="#0e0b09"
-                                opacity="0.92"
-                                d="M0,305 Q220,285 450,308 T950,302 T1440,292 L1440,360 L0,360 Z" 
+                                fill="#080605"
+                                d="M0,322 Q320,308 680,325 T1440,315 L1440,360 L0,360 Z" 
                             />
                         </svg>
-
                     </div>
 
                 </div>
