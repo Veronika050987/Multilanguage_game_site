@@ -168,7 +168,7 @@
 }
 
 .intro-presents {
-    font-size: clamp(16px, 3vw, 22px);
+    font-size: clamp(35px, 3vw, 22px);
     margin-top: 8px;
 }
 
@@ -238,45 +238,55 @@
         0 0 20px 8px #00ffff,
         0 0 45px 15px #7DF9FF,
         0 -40px 25px 4px rgba(0, 255, 255, 0.5);
-    animation: dropToCenter 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+    animation: dropToCenter 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes dropToCenter {
     0% {
         top: -10%;
-        transform: translateX(-50%) scale(0.6);
+        opacity: 0.4;
+        transform: translateX(-50%) scale(0.5);
+    }
+    70% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-50%) scale(1.1);
     }
     100% {
-        top: 50%;
-        transform: translateX(-50%) translateY(-50%) scale(1.4);
+        top: 54%;
+        opacity: 1;
+        transform: translateX(-50%) translateY(-50%) scale(1.8);
     }
 }
 
 .transform-flash {
     position: absolute;
     left: 50%;
-    top: 50%;
-    width: 120px;
-    height: 120px;
+    top: 54%;
+    width: 140px;
+    height: 140px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle, #ffffff 10%, #00ffff 45%, transparent 75%);
+    background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(125,249,255,0.7) 35%, rgba(0,255,255,0.2) 65%, transparent 80%);
     z-index: 15;
     pointer-events: none;
-    animation: flashBurst 0.9s ease-out forwards;
+    animation: flashBurst 1.1s ease-out forwards;
 }
 
 @keyframes flashBurst {
     0% {
-        transform: translate(-50%, -50%) scale(0.2);
-        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0.4;
     }
-    35% {
-        transform: translate(-50%, -50%) scale(4.5);
+    25% {
+        transform: translate(-50%, -50%) scale(3.8);
         opacity: 0.95;
     }
+    60% {
+        transform: translate(-50%, -50%) scale(4.8);
+        opacity: 0.45;
+    }
     100% {
-        transform: translate(-50%, -50%) scale(5.2);
+        transform: translate(-50%, -50%) scale(5.5);
         opacity: 0;
     }
 }
@@ -293,19 +303,25 @@
     max-width: 100%;
     height: 430px;
     border-radius: 8px;
-    animation: robotMaterialize 0.9s ease-out forwards;
+    will-change: opacity, transform, filter;
+    animation: robotMaterialize 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes robotMaterialize {
     0% {
-        opacity: 0;
-        transform: scale(0.85);
-        filter: brightness(3) drop-shadow(0 0 25px #00ffff);
+        opacity: 0.25;
+        transform: scale(0.86);
+        filter: brightness(2.8) blur(6px) drop-shadow(0 0 28px #00ffff);
+    }
+    45% {
+        opacity: 0.85;
+        transform: scale(0.97);
+        filter: brightness(1.4) blur(1px) drop-shadow(0 0 14px #7DF9FF);
     }
     100% {
         opacity: 1;
         transform: scale(1);
-        filter: brightness(1) drop-shadow(0 0 10px rgba(0, 255, 255, 0.2));
+        filter: brightness(1) blur(0px) drop-shadow(0 0 10px rgba(0, 255, 255, 0.2));
     }
 }
 

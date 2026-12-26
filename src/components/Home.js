@@ -80,10 +80,10 @@ function Home() {
             setTimeout(() => setStage('fall'), hudFadeStart + 1000),
             
             // Bright transformation flash
-            setTimeout(() => setStage('flash'), hudFadeStart + 1800),
+            setTimeout(() => setStage('flash'), hudFadeStart + 2100),
             
             // Robot
-            setTimeout(() => setStage('robot'), hudFadeStart + 2200),
+            setTimeout(() => setStage('robot'), hudFadeStart + 2120),
         ];
 
         return () => timers.forEach(clearTimeout);
@@ -135,20 +135,19 @@ function Home() {
                     <span className="meteor m3"></span>
                     <span className="meteor m4"></span>
 
-                    {/* Реалистичный рельеф пустыни Атакама (вулкан Ликанкабур) */}
-                                        {/* Реалистичный рельеф пустыни Атакама (вулкан Ликанкабур) */}
+                    {/* Realistic relief of the Atacama Desert (Licancabur volcano) */}
                     <div className="landscape">
-                        {/* Мягкое золотисто-голубое свечение у горизонта */}
+                        {/* A soft golden‑blue glow near the horizon */}
                         <div className="horizon-glow"></div>
 
                         <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="mountains-svg">
                             <defs>
-                                {/* Точный контур вулкана для обрезки теней */}
+                                {/* The precise outline of the volcano for cropping shadows */}
                                 <clipPath id="volcanoClip">
                                     <path d="M180,285 Q310,268 415,235 L475,208 L525,178 L560,152 L582,142 L605,120 L622,124 L644,98 L658,104 L676,82 L690,88 L706,68 L718,74 L732,65 L746,75 L762,70 L780,92 L802,102 L826,126 L860,152 L912,188 L985,226 Q1100,264 1265,286 L1265,360 L180,360 Z" />
                                 </clipPath>
 
-                                {/* Деликатная вулканическая зернистость */}
+                                {/* Delicate volcanic graininess */}
                                 <filter id="basaltTexture" x="0%" y="0%" width="100%" height="100%">
                                     <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="8" result="noise" />
                                     <feColorMatrix 
@@ -164,7 +163,7 @@ function Home() {
                                     <feBlend mode="soft-light" in="SourceGraphic" in2="clippedNoise" />
                                 </filter>
 
-                                {/* Мягкое размытие для теней и дымки */}
+                                {/* Soft blur for shadows and haze */}
                                 <filter id="slopeBlur" x="-15%" y="-15%" width="130%" height="130%">
                                     <feGaussianBlur stdDeviation="8" />
                                 </filter>
@@ -173,7 +172,7 @@ function Home() {
                                     <feGaussianBlur stdDeviation="18" />
                                 </filter>
 
-                                {/* Основной градиент скалы (нейтральный графит без красноватого отлива) */}
+                                {/* The main gradient of the rock (neutral graphite without a reddish tint) */}
                                 <linearGradient id="realVolcano" x1="25%" y1="0%" x2="78%" y2="100%">
                                     <stop offset="0%" stopColor="#323542" />
                                     <stop offset="35%" stopColor="#1c1d24" />
@@ -181,21 +180,21 @@ function Home() {
                                     <stop offset="100%" stopColor="#1b1a1e" />
                                 </linearGradient>
 
-                                {/* Мягкий звездный свет на левых гребнях */}
+                                {/* Soft starlight on the left ridges */}
                                 <linearGradient id="starlightGradient" x1="15%" y1="0%" x2="75%" y2="95%">
                                     <stop offset="0%" stopColor="#a6b4cc" stopOpacity="0.22" />
                                     <stop offset="55%" stopColor="#5c6475" stopOpacity="0.08" />
                                     <stop offset="100%" stopColor="#1b1a1e" stopOpacity="0" />
                                 </linearGradient>
 
-                                {/* Мягкие, натуральные тени в ложбинах склона */}
+                                {/* Soft, natural shadows in the hollows of the slope */}
                                 <linearGradient id="gullyShadow" x1="0%" y1="0%" x2="0%" y2="100%">
                                     <stop offset="0%" stopColor="#090a0e" stopOpacity="0.62" />
                                     <stop offset="60%" stopColor="#0e0f14" stopOpacity="0.38" />
                                     <stop offset="100%" stopColor="#14151a" stopOpacity="0.1" />
                                 </linearGradient>
 
-                                {/* Почва пустыни Атакама */}
+                                {/* The soil of the Atacama Desert */}
                                 <linearGradient id="atacamaSoil" x1="0%" y1="0%" x2="0%" y2="100%">
                                     <stop offset="0%" stopColor="#524130" />
                                     <stop offset="28%" stopColor="#2e2319" />
@@ -203,7 +202,7 @@ function Home() {
                                     <stop offset="100%" stopColor="#080605" />
                                 </linearGradient>
 
-                                {/* Дальние хребты по бокам */}
+                                {/* The distant ridges on the sides */}
                                 <linearGradient id="distantMountains" x1="0%" y1="0%" x2="0%" y2="100%">
                                     <stop offset="0%" stopColor="#1e212e" />
                                     <stop offset="80%" stopColor="#16151a" />
@@ -211,17 +210,17 @@ function Home() {
                                 </linearGradient>
                             </defs>
 
-                            {/* 1. Мягкое свечение неба у самого горизонта */}
+                            {/* 1. The soft glow of the sky right at the horizon */}
                             <ellipse cx="420" cy="255" rx="580" ry="60" fill="rgba(220, 190, 130, 0.18)" filter="url(#mistBlur)" />
                             <ellipse cx="1060" cy="260" rx="520" ry="50" fill="rgba(160, 178, 205, 0.12)" filter="url(#mistBlur)" />
 
-                            {/* 2. Дальние хребты по краям кадра */}
+                            {/* 2. The distant ridges at the edges of the frame */}
                             <path 
                                 fill="url(#distantMountains)"
                                 d="M0,254 L55,246 L115,251 L185,243 L265,254 L360,262 L1050,262 L1155,252 L1225,238 L1275,224 L1315,214 L1352,222 L1395,215 L1440,224 L1440,360 L0,360 Z" 
                             />
 
-                            {/* 3. Главный вулкан с естественными ложбинами от самых вершин до подножия */}
+                            {/* 3. The main volcano with natural depressions extending from the very peaks to the base */}
                             <g clipPath="url(#volcanoClip)">
                                 {/* Основа горы */}
                                 <path 
@@ -230,35 +229,35 @@ function Home() {
                                     d="M180,285 Q310,268 415,235 L475,208 L525,178 L560,152 L582,142 L605,120 L622,124 L644,98 L658,104 L676,82 L690,88 L706,68 L718,74 L732,65 L746,75 L762,70 L780,92 L802,102 L826,126 L860,152 L912,188 L985,226 Q1100,264 1265,286 L1265,360 L180,360 Z" 
                                 />
 
-                                {/* Растушеванная светотень: каждая ложбина начинается из выемки и уходит до самой земли */}
+                                {/* Blended chiaroscuro: each hollow begins at the depression and extends all the way to the ground */}
                                 <g filter="url(#slopeBlur)">
-                                    {/* Левый освещенный гребень (от пика 644,98 вниз) */}
+                                    {/* The left illuminated ridge (from peak 644.98 downwards) */}
                                     <path 
                                         fill="url(#starlightGradient)"
                                         d="M644,98 L612,155 L545,215 L430,310 L515,310 L595,215 L644,145 Z" 
                                     />
-                                    {/* Центральный освещенный гребень (от пика 706,68 вниз) */}
+                                    {/* Central illuminated ridge (from peak 706.68 downwards) */}
                                     <path 
                                         fill="url(#starlightGradient)"
                                         d="M706,68 L688,132 L652,205 L590,310 L645,310 L685,205 L708,130 Z" 
                                     />
 
-                                    {/* Теневая ложбина из седловины (690,88) */}
+                                    {/* Shadow hollow from the saddle (690.88) */}
                                     <path 
                                         fill="url(#gullyShadow)"
                                         d="M690,88 L665,155 L615,230 L545,310 L595,310 L650,230 L692,150 Z" 
                                     />
-                                    {/* Центральная ложбина из седловины (718,74) */}
+                                    {/* The central hollow from the saddle (718.74) */}
                                     <path 
                                         fill="url(#gullyShadow)"
                                         d="M718,74 L708,150 L692,230 L675,310 L725,310 L722,225 L722,145 Z" 
                                     />
-                                    {/* Правая ложбина из седловины (746,75) */}
+                                    {/* The right hollow from the saddle (746.75) */}
                                     <path 
                                         fill="url(#gullyShadow)"
                                         d="M746,75 L765,150 L805,230 L865,310 L805,310 L768,225 L745,145 Z" 
                                     />
-                                    {/* Общая глубокая тень правого склона (от пика 762,70 до края) */}
+                                    {/* The overall deep shadow of the right slope (from peak 762.70 to the edge) */}
                                     <path 
                                         fill="rgba(8, 9, 13, 0.55)"
                                         d="M762,70 L815,142 L895,215 L1080,310 L920,310 L820,215 L762,135 Z" 
@@ -266,13 +265,13 @@ function Home() {
                                 </g>
                             </g>
 
-                            {/* 4. Передний план пустыни Атакама */}
+                            {/* 4. The foreground of the Atacama desert */}
                             <path 
                                 fill="url(#atacamaSoil)"
                                 d="M0,272 Q130,258 275,274 T575,282 Q720,288 865,278 T1185,264 Q1315,258 1440,272 L1440,360 L0,360 Z" 
                             />
 
-                            {/* 5. Ближние темные барханы */}
+                            {/* 5. The nearby dark dunes */}
                             <path 
                                 fill="#120d0a"
                                 d="M0,295 Q180,276 380,300 T820,304 Q1040,282 1240,286 T1440,294 L1440,360 L0,360 Z" 
