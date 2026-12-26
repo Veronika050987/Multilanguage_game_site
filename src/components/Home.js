@@ -159,7 +159,7 @@ function Home() {
 
             {/* 4: Flash */}
             {(stage === 'flash' || stage === 'robot') && (
-                <div className={`transform-flash ${stage === 'robot' ? 'flash-out' : ''}`}></div>
+                <div className="transform-flash"></div>
             )}
 
             {/* 5: Robot */}
