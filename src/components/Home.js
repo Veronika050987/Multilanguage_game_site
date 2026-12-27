@@ -1,6 +1,7 @@
 import './Home.css';
 import { useState, useEffect, useRef } from 'react';
 import robot from '../img/robot.png';
+import mouse from '../img/mouse.png';
 
 // text typing help
 function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete }) {
@@ -42,53 +43,148 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
     );
 }
 
-const DIALOGUE_SCRIPT = [
-    {
-        robotCode: `void SayHello() {\n  Console.WriteLine("Привет, землянин!");\n  Console.WriteLine("Я упал со звезды. Кто ты?");\n}`,
-        robotSpeech: "Привет, землянин! Я упал со звезды. А кто ты?",
+const DIALOGUE_SCRIPT = {
+    start: {
+        robotCode: `string name = "Пиксель";\nstring planet = "Матрикс";\nConsole.WriteLine(\n  "Бип-буп! Привет, землянин! " +\n  $"Я робот {name} с далекой " +\n  $"планеты {planet}. А как тебя " +\n  "зовут, или кто ты?"\n);`,
+        robotSpeech: "Бип-буп! Привет, землянин! Я робот Пиксель с далекой планеты Матрикс. А как тебя зовут, или кто ты?",
         options: [
             {
+                label: "Я юный программист!",
+                userCode: `string hero = "программист";\nConsole.WriteLine(\n  $"Я юный {hero}!"\n);`,
+                userSpeech: "Я юный программист!",
+                nextStep: "react_coder"
+            },
+            {
                 label: "Я исследователь космоса!",
-                userCode: `string role = "Исследователь";\nConsole.WriteLine("Я " + role + " космоса!");`,
-                userSpeech: "Я исследователь космоса!"
+                userCode: `string role = "исследователь";\nConsole.WriteLine(\n  $"Я {role} космоса!"\n);`,
+                userSpeech: "Я исследователь космоса!",
+                nextStep: "react_explorer"
             },
             {
-                label: "Я просто гулял и увидел свет.",
-                userCode: `bool sawLight = true;\nif (sawLight) {\n  Console.WriteLine("Я увидел яркий свет!");\n}`,
-                userSpeech: "Я просто гулял и увидел яркий свет."
-            },
-            {
-                label: "Ого! Настоящий робот!",
-                userCode: `int surprise = 100;\nConsole.WriteLine("Ого! Настоящий робот!");`,
-                userSpeech: "Ого! Настоящий робот!"
+                label: "Ого! Ты прилетел на звезде?",
+                userCode: `bool isStar = true;\nif (isStar) {\n  Console.WriteLine(\n    "Ого! Ты прилетел " +\n    "прямо на звезде?"\n  );\n}`,
+                userSpeech: "Ого! Ты прилетел прямо на звезде?",
+                nextStep: "react_star"
             }
         ]
     },
-    {
-        robotCode: `void AskHelp() {\n  int energy = 15;\n  Console.WriteLine("Мои батареи разряжены. Поможешь?");\n}`,
-        robotSpeech: "Очень приятно! Мои звёздные батареи почти разряжены. Поможешь мне их зарядить?",
+
+    // Ветка 1: Реакция на программиста
+    react_coder: {
+        robotCode: `bool lucky = true;\nif (lucky) {\n  Console.WriteLine(\n    "Ух ты, программист! Мне " +\n    "невероятно повезло! При " +\n    "посадке мой компьютер " +\n    "сбился, и я растерял " +\n    "свои программные модули."\n  );\n}`,
+        robotSpeech: "Ух ты, программист! Мне невероятно повезло! При посадке мой компьютер сбился, и я растерял свои программные модули.",
         options: [
             {
-                label: "Конечно! Что нужно делать?",
-                userCode: `bool ready = true;\nConsole.WriteLine("Конечно! Что нужно делать?");`,
-                userSpeech: "Конечно! Что нужно делать?"
+                label: "Что за модули пропали?",
+                userCode: `Console.WriteLine(\n  "Что за модули пропали? " +\n  "Расскажи!"\n);`,
+                userSpeech: "Что за модули пропали? Расскажи!",
+                nextStep: "ask_help"
             },
             {
-                label: "А это безопасно?",
-                userCode: `string q = "Это безопасно?";\nConsole.WriteLine(q);`,
-                userSpeech: "А это безопасно?"
+                label: "Я помогу всё починить!",
+                userCode: `bool canFix = true;\nConsole.WriteLine(\n  "Не переживай, я помогу " +\n  "всё починить!"\n);`,
+                userSpeech: "Не переживай, я помогу всё починить!",
+                nextStep: "ask_help"
+            }
+        ]
+    },
+
+    // Ветка 2: Реакция на исследователя
+    react_explorer: {
+        robotCode: `int courage = 100;\nConsole.WriteLine(\n  "Настоящий исследователь! " +\n  "Значит, ты не боишься тайн! " +\n  "Мой корабль застрял в " +\n  "пустыне Атакама, потому что " +\n  "мой код рассыпался."\n);`,
+        robotSpeech: "Настоящий исследователь! Значит, ты не боишься тайн! Мой корабль застрял в пустыне Атакама, потому что мой код рассыпался.",
+        options: [
+            {
+                label: "Как нам собрать твой код?",
+                userCode: `Console.WriteLine(\n  "Как нам собрать твой код " +\n  "обратно?"\n);`,
+                userSpeech: "Как нам собрать твой код обратно?",
+                nextStep: "ask_help"
+            },
+            {
+                label: "А это сложно?",
+                userCode: `bool isHard = false;\nConsole.WriteLine(\n  "А это очень сложно?"\n);`,
+                userSpeech: "А это очень сложно?",
+                nextStep: "ask_help"
+            }
+        ]
+    },
+
+    // Ветка 3: Реакция на вопрос про звезду
+    react_star: {
+        robotCode: `string ship = "звёздолёт";\nConsole.WriteLine(\n  "Почти угадал! Это был мой " +\n  $"{ship}, но метеоритный " +\n  "дождь повредил его логику. " +\n  "Без твоей смекалки мне не " +\n  "вернуться на Матрикс!"\n);`,
+        robotSpeech: "Почти угадал! Это был мой звёздолёт, но метеоритный дождь повредил его логику. Без твоей смекалки мне не вернуться на Матрикс!",
+        options: [
+            {
+                label: "Конечно, я спасу тебя!",
+                userCode: `bool rescue = true;\nConsole.WriteLine(\n  "Конечно, Пиксель! Я помогу " +\n  "тебе улететь домой!"\n);`,
+                userSpeech: "Конечно, Пиксель! Я помогу тебе улететь домой!",
+                nextStep: "ask_help"
+            },
+            {
+                label: "Что мне нужно делать?",
+                userCode: `Console.WriteLine(\n  "Я готов! Что мне нужно " +\n  "делать?"\n);`,
+                userSpeech: "Я готов! Что мне нужно делать?",
+                nextStep: "ask_help"
+            }
+        ]
+    },
+
+        // Общий шаг 3: Используем все 3 переменные (games, modules, planet) в тексте
+    ask_help: {
+        robotCode: `int games = 3;\nint modules = 0;\nstring planet = "Матрикс";\nConsole.WriteLine(\n  "Чтобы починить корабль, " +\n  $"пройди {games} игры на сайте. " +\n  "За каждую победу ты " +\n  $"получишь {modules + 1} модуль! " +\n  "А в самом конце откроется " +\n  $"тайный дар планеты {planet}!"\n);`,
+        robotSpeech: "Чтобы починить корабль, пройди 3 игры на сайте. За каждую победу ты получишь 1 модуль! А в самом конце откроется тайный дар планеты Матрикс!",
+        options: [
+            {
+                label: "Круто! Хочу собрать все модули!",
+                userCode: `int target = 3;\nConsole.WriteLine(\n  $"Круто! Я соберу все {target} " +\n  "модуля! Где искать игры?"\n);`,
+                userSpeech: "Круто! Я соберу все 3 модуля! Где искать игры?",
+                nextStep: "final_guide"
+            },
+            {
+                label: "Что за дар планеты Матрикс?",
+                userCode: `string planet = "Матрикс";\nConsole.WriteLine(\n  "Интересно, что за тайный дар " +\n  $"планеты {planet}? Что нужно сделать?"\n);`,
+                userSpeech: "Интересно, что за тайный дар планеты Матрикс? Что нужно сделать?",
+                nextStep: "final_guide"
+            }
+        ]
+    },
+
+    // Финал: Направление в меню на кнопку «Игры»
+    final_guide: {
+        robotCode: `Menu.Click("Игры");\nConsole.WriteLine(\n  "Посмотри наверх, в главное " +\n  "меню сайта! Нажми на кнопку " +\n  "«Игры», собери все три " +\n  "звёздных модуля — и тогда " +\n  "откроется главная тайна!"\n);`,
+        robotSpeech: "Посмотри наверх, в главное меню сайта! Нажми на кнопку «Игры», собери все три звёздных модуля — и тогда откроется главная тайна!",
+        options: [
+            {
+                label: "Понял! Иду за первым модулем!",
+                userCode: `bool accepted = true;\nConsole.WriteLine(\n  "Понял, Пиксель! Нажимаю на " +\n  "«Игры» и иду за первым модулем!"\n);`,
+                userSpeech: "Понял, Пиксель! Нажимаю на «Игры» и иду за первым модулем!",
+                nextStep: null
             }
         ]
     }
-];
+};
 
 function Home() {
     // animation:
     // 'black' -> 'intro-title' -> 'intro-presents' -> 'hud-1' -> 'hud-2' -> 'hud-fade' -> 'fall' -> 'flash' -> 'robot'
     const [stage, setStage] = useState('black');
 
+    const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
+
+    // Отслеживаем движение мыши по ВСЕМУ окну браузера, включая верхнее меню
+    useEffect(() => {
+    const handleWindowMouseMove = (e) => {
+        setMousePos({ x: e.clientX, y: e.clientY });
+    };
+
+    window.addEventListener('mousemove', handleWindowMouseMove);
+    return () => {
+        window.removeEventListener('mousemove', handleWindowMouseMove);
+    };
+    }, []);
+
     // Dialogue state
-    const [dialogueStep, setDialogueStep] = useState(0);
+    const [dialogueStep, setDialogueStep] = useState('start');
     const [isRobotDoneTyping, setIsRobotDoneTyping] = useState(false);
     const [selectedOption, setSelectedOption] = useState(null);
     const [isUserDoneTyping, setIsUserDoneTyping] = useState(false);
@@ -142,7 +238,7 @@ function Home() {
             setTimeout(() => setStage('robot'), hudFadeStart + 2120),
 
             // new timer: dialogue start in 1.2 sec after robot appearence
-            setTimeout(() => setStage('dialogue'), hudFadeStart + 3300),
+            setTimeout(() => setStage('dialogue'), hudFadeStart + 4500),
         ];
 
         return () => timers.forEach(clearTimeout);
@@ -156,8 +252,8 @@ function Home() {
     useEffect(() => {
         if (isUserDoneTyping && selectedOption) {
             const nextTimer = setTimeout(() => {
-                if (dialogueStep + 1 < DIALOGUE_SCRIPT.length) {
-                    setDialogueStep((prev) => prev + 1);
+                if (selectedOption.nextStep) {
+                    setDialogueStep(selectedOption.nextStep);
                     setIsRobotDoneTyping(false);
                     setSelectedOption(null);
                     setIsUserDoneTyping(false);
@@ -169,13 +265,13 @@ function Home() {
     }, [isUserDoneTyping, selectedOption, dialogueStep]);
 
     const message1 = "ЛОКАЦИЯ: 22°50′ ю. ш. 67°53′ з. д. (Пустыня Атакама, вулкан Ликанкабур)";
-    const message2 = "Самое чистое небо Земли. Внимание: зафиксировано падение звездных осколков!";
+    const message2 = "Самое чистое небо Земли. Внимание: зафиксировано падение звёздных осколков!";
 
     const isIntro = stage === 'black' || stage === 'intro-title' || stage === 'intro-presents';
     const showHud = stage === 'hud-1' || stage === 'hud-2' || stage === 'hud-fade';
     const showRobot = stage === 'robot' || stage === 'dialogue';
     const currentTurn = DIALOGUE_SCRIPT[dialogueStep];
-
+    const isUserConsoleVisible = stage === 'dialogue' && isRobotDoneTyping;
     return (
         <div className="justified-text">
             {/* 0 - 1: Black screen and screen saver */}
@@ -473,10 +569,10 @@ function Home() {
                 <div className="transform-flash"></div>
             )}
 
-            {/* 5: Robot + Консоли диалога */}
+            {/* 5: Robot + dialogu consoles */}
             {showRobot && (
                 <div className="interaction-stage">
-                    {/* ЛЕВАЯ КОНСОЛЬ (РОБОТ) */}
+                    {/* left console (robot) */}
                     {stage === 'dialogue' && (
                         <div className="dialogue-console robot-console console-appear">
                             <div className="console-header">
@@ -505,7 +601,7 @@ function Home() {
                         </div>
                     )}
 
-                    {/* ЦЕНТР: РОБОТ */}
+                    {/* center: robot */}
                     <div className="robot-container">
                         <img 
                             src={robot} 
@@ -514,7 +610,7 @@ function Home() {
                         />
                     </div>
 
-                    {/* ПРАВАЯ КОНСОЛЬ (ЮЗЕР) */}
+                    {/* right console (user) */}
                     {stage === 'dialogue' && isRobotDoneTyping && (
                         <div className="dialogue-console user-console console-appear">
                             <div className="console-header">
@@ -565,6 +661,14 @@ function Home() {
                         </div>
                     )}
                 </div>
+            )}
+            {isUserConsoleVisible && (
+                <img
+                    src={mouse}
+                    alt=""
+                    className="space-cursor"
+                    style={{ left: `${mousePos.x}px`, top: `${mousePos.y}px` }}
+                />
             )}
         </div>
     );

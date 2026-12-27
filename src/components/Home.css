@@ -1,7 +1,7 @@
 .justified-text
 {
     position: relative;
-    overflow: hidden;
+    /* overflow: hidden; */
 
     min-height: 75vh;
     width: calc(100% - 20px);
@@ -29,7 +29,7 @@
     );
     /* background-color: #F0FFF0; */
     padding: 40px;
-    cursor: pointer;
+    cursor: default;
 
     box-shadow: 
         inset 0 0 18px 4px rgba(0, 0, 0, 0.95),
@@ -142,6 +142,7 @@
     justify-content: center;
     align-items: center;
     padding: 20px;
+    cursor: none;
 }
 
 .terminal-intro {
@@ -375,34 +376,34 @@
     display: block;
 }
 
-/* --- ФИКСАЦИЯ РОБОТА И КОНСОЛЕЙ БЕЗ СДВИГА ЭКРАНА --- */
+/* --- robot fixation --- */
 .interaction-stage {
     position: absolute;
     inset: 0;
     z-index: 10;
-    pointer-events: none; /* Чтобы не блокировать фон */
+    pointer-events: none; /* not to block the background */
 }
 
-/* Робот остаётся ровно там же, где и появлялся */
+/* robot stays where appeared */
 .interaction-stage .robot-container {
     position: absolute;
     left: 50%;
-    bottom: 20px; /* Или используйте ваше привычное смещение сверху/снизу */
+    bottom: 20px;
     transform: translateX(-50%);
     margin: 0;
     z-index: 5;
 }
 
-/* Общий стиль обеих консолей (фиксированы по бокам) */
+/* all consoles style (fixed by sides) */
 .dialogue-console {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 31%;            /* Занимает ~третью часть экрана сбоку */
-    min-width: 340px;
-    max-width: 440px;
-    min-height: 220px;
-    pointer-events: auto;  /* Возвращаем кликабельность кнопкам */
+    width: 35%;            /*  ~3rd part of the screen */
+    min-width: 380px;
+    max-width: 520px;
+    min-height: 240px;
+    pointer-events: auto;  /* buttons can be clicked */
 
     background: rgba(8, 12, 28, 0.88);
     backdrop-filter: blur(8px);
@@ -416,12 +417,12 @@
     font-family: 'Courier New', Courier, monospace;
 }
 
-/* Левая консоль (Робот) */
+/* left console (robot) */
 .robot-console {
     left: 24px;
 }
 
-/* Правая консоль (Юзер) */
+/* right console (user) */
 .user-console {
     right: 24px;
     border-color: #99ffeb;
@@ -443,7 +444,7 @@
     }
 }
 
-/* Шапка консоли */
+/* console header */
 .console-header {
     background: rgba(18, 26, 54, 0.95);
     padding: 8px 12px;
@@ -470,7 +471,7 @@
     letter-spacing: 1px;
 }
 
-/* Разделение консоли на 2 колонки: Код слева | Текст справа */
+/* 2 columns console: code to the left | text to the right */
 .console-split-body {
     display: flex;
     flex: 1;
@@ -482,11 +483,17 @@
     padding: 12px;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .code-pane {
+    flex: 1.4;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
     background: rgba(4, 7, 18, 0.78);
     border-right: 1px dashed rgba(125, 249, 255, 0.35);
+    min-width: 0;
 }
 
 .pane-label {
@@ -498,22 +505,25 @@
     text-transform: uppercase;
 }
 
-/* Текст C# скрипта */
+/*  C# script text */
 .code-block {
     margin: 0;
     font-family: 'Courier New', Courier, monospace;
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.45;
     color: #ffd580;
     white-space: pre-wrap;
+    overflow-wrap: break-word;
     word-break: break-word;
 }
 
 .code-placeholder {
-    font-size: 12px;
-    color: #5c6885;
+    font-size: 14px;
+    font-weight: bold;
+    color: #9bb0d4;
     font-style: italic;
-    line-height: 1.4;
+    line-height: 1.5;
+    text-shadow: 0 0 6px rgba(125, 249, 255, 0.25);
 }
 
 .code-fade-in {
@@ -525,7 +535,7 @@
     to { opacity: 1; }
 }
 
-/* Вывод речи */
+/* speech */
 .speech-output {
     font-size: 15px;
     line-height: 1.4;
@@ -537,7 +547,7 @@
     color: #99ffeb;
 }
 
-/* Кнопки выбора ответа */
+/* buttons answer show */
 .options-list {
     display: flex;
     flex-direction: column;
@@ -561,4 +571,28 @@
 .option-btn:hover {
     background: rgba(125, 249, 255, 0.3);
     box-shadow: 0 0 12px rgba(125, 249, 255, 0.5);
+}
+
+.hide-cursor,
+.hide-cursor * {
+    cursor: none !important;
+}
+
+.space-cursor {
+    position: fixed;
+    width: 54px;
+    height: 54px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-19px, -4px);
+    filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.75));
+}
+
+html,
+body,
+.justified-text,
+.justified-text *,
+button,
+a {
+    cursor: none !important;
 }
