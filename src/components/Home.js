@@ -1,16 +1,23 @@
 import './Home.css';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import robot from '../img/robot.png';
 
 // text typing help
-function TypewriterText({ text, speed = 70, hideCursorOnDone = false }) {
+function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete }) {
     const [displayedText, setDisplayedText] = useState('');
     const [isDone, setIsDone] = useState(false);
+
+    const onCompleteRef = useRef(onComplete);
+    useEffect(() => {
+        onCompleteRef.current = onComplete;
+    }, [onComplete]);
 
     useEffect(() => {
         let index = 0;
         setDisplayedText('');
         setIsDone(false);
+
+        if(!text) return;
         
         const interval = setInterval(() => {
             index++;
@@ -18,6 +25,9 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false }) {
             if (index >= text.length) {
                 clearInterval(interval);
                 setIsDone(true);
+                if (onCompleteRef.current) {
+                    onCompleteRef.current();
+                }
             }
         }, speed);
 
@@ -32,10 +42,56 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false }) {
     );
 }
 
+const DIALOGUE_SCRIPT = [
+    {
+        robotCode: `void SayHello() {\n  Console.WriteLine("Привет, землянин!");\n  Console.WriteLine("Я упал со звезды. Кто ты?");\n}`,
+        robotSpeech: "Привет, землянин! Я упал со звезды. А кто ты?",
+        options: [
+            {
+                label: "Я исследователь космоса!",
+                userCode: `string role = "Исследователь";\nConsole.WriteLine("Я " + role + " космоса!");`,
+                userSpeech: "Я исследователь космоса!"
+            },
+            {
+                label: "Я просто гулял и увидел свет.",
+                userCode: `bool sawLight = true;\nif (sawLight) {\n  Console.WriteLine("Я увидел яркий свет!");\n}`,
+                userSpeech: "Я просто гулял и увидел яркий свет."
+            },
+            {
+                label: "Ого! Настоящий робот!",
+                userCode: `int surprise = 100;\nConsole.WriteLine("Ого! Настоящий робот!");`,
+                userSpeech: "Ого! Настоящий робот!"
+            }
+        ]
+    },
+    {
+        robotCode: `void AskHelp() {\n  int energy = 15;\n  Console.WriteLine("Мои батареи разряжены. Поможешь?");\n}`,
+        robotSpeech: "Очень приятно! Мои звёздные батареи почти разряжены. Поможешь мне их зарядить?",
+        options: [
+            {
+                label: "Конечно! Что нужно делать?",
+                userCode: `bool ready = true;\nConsole.WriteLine("Конечно! Что нужно делать?");`,
+                userSpeech: "Конечно! Что нужно делать?"
+            },
+            {
+                label: "А это безопасно?",
+                userCode: `string q = "Это безопасно?";\nConsole.WriteLine(q);`,
+                userSpeech: "А это безопасно?"
+            }
+        ]
+    }
+];
+
 function Home() {
     // animation:
     // 'black' -> 'intro-title' -> 'intro-presents' -> 'hud-1' -> 'hud-2' -> 'hud-fade' -> 'fall' -> 'flash' -> 'robot'
     const [stage, setStage] = useState('black');
+
+    // Dialogue state
+    const [dialogueStep, setDialogueStep] = useState(0);
+    const [isRobotDoneTyping, setIsRobotDoneTyping] = useState(false);
+    const [selectedOption, setSelectedOption] = useState(null);
+    const [isUserDoneTyping, setIsUserDoneTyping] = useState(false);
 
     useEffect(() => {
         // time setup (millisec):
@@ -84,16 +140,41 @@ function Home() {
             
             // Robot
             setTimeout(() => setStage('robot'), hudFadeStart + 2120),
+
+            // new timer: dialogue start in 1.2 sec after robot appearence
+            setTimeout(() => setStage('dialogue'), hudFadeStart + 3300),
         ];
 
         return () => timers.forEach(clearTimeout);
     }, []);
+
+    const handleOptionClick = (option) => {
+        setSelectedOption(option);
+        setIsUserDoneTyping(false);
+    };
+
+    useEffect(() => {
+        if (isUserDoneTyping && selectedOption) {
+            const nextTimer = setTimeout(() => {
+                if (dialogueStep + 1 < DIALOGUE_SCRIPT.length) {
+                    setDialogueStep((prev) => prev + 1);
+                    setIsRobotDoneTyping(false);
+                    setSelectedOption(null);
+                    setIsUserDoneTyping(false);
+                }
+            }, 2200);
+
+            return () => clearTimeout(nextTimer);
+        }
+    }, [isUserDoneTyping, selectedOption, dialogueStep]);
 
     const message1 = "ЛОКАЦИЯ: 22°50′ ю. ш. 67°53′ з. д. (Пустыня Атакама, вулкан Ликанкабур)";
     const message2 = "Самое чистое небо Земли. Внимание: зафиксировано падение звездных осколков!";
 
     const isIntro = stage === 'black' || stage === 'intro-title' || stage === 'intro-presents';
     const showHud = stage === 'hud-1' || stage === 'hud-2' || stage === 'hud-fade';
+    const showRobot = stage === 'robot' || stage === 'dialogue';
+    const currentTurn = DIALOGUE_SCRIPT[dialogueStep];
 
     return (
         <div className="justified-text">
@@ -387,19 +468,102 @@ function Home() {
                 <div className="falling-orb"></div>
             )}
 
-            {/* 4: Flash */}
-            {(stage === 'flash' || stage === 'robot') && (
+                        {/* 4: Flash */}
+            {(stage === 'flash' || showRobot) && (
                 <div className="transform-flash"></div>
             )}
 
-            {/* 5: Robot */}
-            {stage === 'robot' && (
-                <div className="robot-container">
-                    <img 
-                        src={robot} 
-                        alt="Robot" 
-                        className="robot-appear"
-                    />
+            {/* 5: Robot + Консоли диалога */}
+            {showRobot && (
+                <div className="interaction-stage">
+                    {/* ЛЕВАЯ КОНСОЛЬ (РОБОТ) */}
+                    {stage === 'dialogue' && (
+                        <div className="dialogue-console robot-console console-appear">
+                            <div className="console-header">
+                                <span className="dot red"></span>
+                                <span className="dot yellow"></span>
+                                <span className="dot green"></span>
+                                <span className="console-title">STAR_BOT.cs</span>
+                            </div>
+                            <div className="console-split-body">
+                                <div className="code-pane">
+                                    <div className="pane-label">C# СКРИПТ</div>
+                                    <pre className="code-block">{currentTurn.robotCode}</pre>
+                                </div>
+                                <div className="output-pane">
+                                    <div className="pane-label">РЕЧЬ РОБОТА</div>
+                                    <div className="speech-output">
+                                        <TypewriterText
+                                            key={`robot-${dialogueStep}`}
+                                            text={currentTurn.robotSpeech}
+                                            speed={45}
+                                            onComplete={() => setIsRobotDoneTyping(true)}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* ЦЕНТР: РОБОТ */}
+                    <div className="robot-container">
+                        <img 
+                            src={robot} 
+                            alt="Robot" 
+                            className="robot-appear"
+                        />
+                    </div>
+
+                    {/* ПРАВАЯ КОНСОЛЬ (ЮЗЕР) */}
+                    {stage === 'dialogue' && isRobotDoneTyping && (
+                        <div className="dialogue-console user-console console-appear">
+                            <div className="console-header">
+                                <span className="dot red"></span>
+                                <span className="dot yellow"></span>
+                                <span className="dot green"></span>
+                                <span className="console-title">USER_TERMINAL.cs</span>
+                            </div>
+                            <div className="console-split-body">
+                                <div className="code-pane">
+                                    <div className="pane-label">C# СКРИПТ</div>
+                                    {selectedOption ? (
+                                        <pre className="code-block code-fade-in">
+                                            {selectedOption.userCode}
+                                        </pre>
+                                    ) : (
+                                        <div className="code-placeholder">
+                                            {"// Выбери ответ справа, чтобы создать код..."}
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="output-pane">
+                                    <div className="pane-label">ТВОЙ ОТВЕТ</div>
+                                    {!selectedOption ? (
+                                        <div className="options-list">
+                                            {currentTurn.options.map((opt, idx) => (
+                                                <button
+                                                    key={idx}
+                                                    className="option-btn"
+                                                    onClick={() => handleOptionClick(opt)}
+                                                >
+                                                    &gt; {opt.label}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="speech-output user-speech">
+                                            <TypewriterText
+                                                key={`user-${dialogueStep}-${selectedOption.label}`}
+                                                text={selectedOption.userSpeech}
+                                                speed={45}
+                                                onComplete={() => setIsUserDoneTyping(true)}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
             )}
         </div>

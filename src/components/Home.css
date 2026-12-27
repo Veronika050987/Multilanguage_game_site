@@ -374,3 +374,191 @@
     height: 100%;
     display: block;
 }
+
+/* --- ФИКСАЦИЯ РОБОТА И КОНСОЛЕЙ БЕЗ СДВИГА ЭКРАНА --- */
+.interaction-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none; /* Чтобы не блокировать фон */
+}
+
+/* Робот остаётся ровно там же, где и появлялся */
+.interaction-stage .robot-container {
+    position: absolute;
+    left: 50%;
+    bottom: 20px; /* Или используйте ваше привычное смещение сверху/снизу */
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: 5;
+}
+
+/* Общий стиль обеих консолей (фиксированы по бокам) */
+.dialogue-console {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 31%;            /* Занимает ~третью часть экрана сбоку */
+    min-width: 340px;
+    max-width: 440px;
+    min-height: 220px;
+    pointer-events: auto;  /* Возвращаем кликабельность кнопкам */
+
+    background: rgba(8, 12, 28, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid #00ffff;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.25), inset 0 0 15px rgba(0, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: left;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Левая консоль (Робот) */
+.robot-console {
+    left: 24px;
+}
+
+/* Правая консоль (Юзер) */
+.user-console {
+    right: 24px;
+    border-color: #99ffeb;
+    box-shadow: 0 0 25px rgba(153, 255, 235, 0.25), inset 0 0 15px rgba(153, 255, 235, 0.1);
+}
+
+.console-appear {
+    animation: consoleFadeIn 0.45s ease-out forwards;
+}
+
+@keyframes consoleFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-45%) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+/* Шапка консоли */
+.console-header {
+    background: rgba(18, 26, 54, 0.95);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid rgba(125, 249, 255, 0.3);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.console-title {
+    margin-left: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #a6b4cc;
+    letter-spacing: 1px;
+}
+
+/* Разделение консоли на 2 колонки: Код слева | Текст справа */
+.console-split-body {
+    display: flex;
+    flex: 1;
+}
+
+.code-pane,
+.output-pane {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.code-pane {
+    background: rgba(4, 7, 18, 0.78);
+    border-right: 1px dashed rgba(125, 249, 255, 0.35);
+}
+
+.pane-label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    color: #6c7a9c;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+/* Текст C# скрипта */
+.code-block {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #ffd580;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.code-placeholder {
+    font-size: 12px;
+    color: #5c6885;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.code-fade-in {
+    animation: fadeInCode 0.4s ease-out forwards;
+}
+
+@keyframes fadeInCode {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Вывод речи */
+.speech-output {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(125, 249, 255, 0.5);
+}
+
+.user-speech {
+    color: #99ffeb;
+}
+
+/* Кнопки выбора ответа */
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option-btn {
+    background: rgba(125, 249, 255, 0.12);
+    border: 1px solid #7DF9FF;
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+    background: rgba(125, 249, 255, 0.3);
+    box-shadow: 0 0 12px rgba(125, 249, 255, 0.5);
+}
