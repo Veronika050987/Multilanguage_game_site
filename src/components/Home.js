@@ -277,10 +277,10 @@ function Home() {
                                 d="M0,295 Q180,276 380,300 T820,304 Q1040,282 1240,286 T1440,294 L1440,360 L0,360 Z" 
                             />
 
-                                                        {/* 5.5 Чёткий силуэт пустынного дерева справа */}
+                            {/* 5.5 The clear silhouette of a desert tree on the right */}
                             <g className="atacama-tree" transform="translate(1135, 118)">
                                 <defs>
-                                    {/* Фильтр для создания рваного естественного края листвы */}
+                                    {/* Filter for creating a ragged, natural edge on foliage */}
                                     <filter id="foliageEdge" x="-15%" y="-15%" width="130%" height="130%">
                                         <feTurbulence 
                                             type="fractalNoise" 
@@ -299,7 +299,7 @@ function Home() {
                                     </filter>
                                 </defs>
 
-                                {/* 1. Узловатый раздвоенный ствол, скелетные и тонкие ветви */}
+                                {/* 1. A gnarled, forked trunk, skeletal and thin branches */}
                                 <path
                                     fill="#070504"
                                     d="
@@ -329,16 +329,16 @@ function Home() {
                                     "
                                 />
 
-                                {/* 2. Тонкий светлый контур по верхнему краю кроны (отблеск неба для чёткости) */}
+                                {/* 2. A thin, light outline along the upper edge of the crown (a reflection of the sky for clarity) */}
                                 <g filter="url(#foliageEdge)" fill="#3b435e" opacity="0.55" transform="translate(-1, -1.5)">
                                     <path d="M22,86 C20,66 48,54 74,56 C82,42 114,40 128,53 C154,50 182,63 178,82 C186,92 172,104 150,101 C134,107 108,104 96,98 C78,105 46,105 32,97 C16,96 14,89 22,86 Z" />
                                 </g>
 
-                                {/* 3. Основной ажурный силуэт листвы с рваным краем */}
+                                {/* 3. The main lacy silhouette of the foliage with a ragged edge */}
                                 <g filter="url(#foliageEdge)" fill="#090706">
-                                    {/* Главный массив кроны */}
+                                    {/* The main crown mass */}
                                     <path d="M22,87 C20,67 48,55 74,57 C82,43 114,41 128,54 C154,51 182,64 178,83 C186,93 172,105 150,102 C134,108 108,105 96,99 C78,106 46,106 32,98 C16,97 14,90 22,87 Z" />
-                                    {/* Выступающие боковые и верхние пучки веток */}
+                                    {/* Protruding lateral and upper clusters of branches */}
                                     <ellipse cx="44" cy="76" rx="26" ry="12" />
                                     <ellipse cx="104" cy="52" rx="30" ry="13" />
                                     <ellipse cx="156" cy="75" rx="25" ry="11" />
@@ -346,7 +346,7 @@ function Home() {
                                     <ellipse cx="134" cy="91" rx="22" ry="9" />
                                 </g>
 
-                                {/* 4. Чёткие просветы ночного неба внутри кроны (ажурность как на фото) */}
+                                {/* 4. Clear gaps in the night sky inside the crown (the openwork effect is as in the photo) */}
                                 <g filter="url(#foliageEdge)" fill="#161438">
                                     <ellipse cx="64" cy="74" rx="7" ry="3.5" />
                                     <ellipse cx="89" cy="63" rx="6" ry="3" />
