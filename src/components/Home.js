@@ -195,19 +195,27 @@ function Home() {
         const introDuration = 5600;    // 2. Total Nika-studio + presents duration
         
         const onlySpaceDuration = 4000; // scene with stars - 4 sec
-        const readLocationDelay = 7000; //time to read 2 messages
+
+        // 4. 1st message (~95 symbols * 70mc ≈ 6.65 sec) + 2.5 sec to read
+        const hud1ReadDuration = 9200;
+        
+        // 5. Time for foxes to cross the screen
+        const wildlifeDuration = 10800;
+
+        // 6. 2nd message (~52 symbols * 70ms ≈ 3.65 sec) + 2.5 sec to read
+        const hud2ReadDuration = 6200;
 
         const introStart = blackScreenDelay;
         // "Nika-studio" (11 chars * 110ms = 1210ms) + 250ms pause before "presents"
         const presentsStart = introStart + 1460; 
         const spaceStart = introStart + introDuration;
         const hud1Start = spaceStart + onlySpaceDuration;
+        const hud1FadeStart = hud1Start + hud1ReadDuration;
         
+        const wildlifeStart = hud1FadeStart + 800;
         // First message (~53 symbols * 70ms ≈ 3.7 sec) + 2 sec to read = 5700 ms
-        const hud2Start = hud1Start + 6000; 
-        
-        // Second message (~69 symbols * 70ms ≈ 4.8 sec) + 4 sec to read = 8800 ms
-        const hudFadeStart = hud2Start + 4800 + readLocationDelay;
+        const hud2Start = wildlifeStart + wildlifeDuration;
+        const hud2FadeStart = hud2Start + hud2ReadDuration;
 
         const timers = [
             // Screen saver: line 1 ("Nika-studio")
@@ -221,24 +229,26 @@ function Home() {
 
             // Open space and type FIRST message in 4 sec
             setTimeout(() => setStage('hud-1'), hud1Start),
+            setTimeout(() => setStage('hud-1-fade'), hud1FadeStart),
+
+            //scene with foxes (no messages)
+            setTimeout(() => setStage('wildlife'), wildlifeStart),
             
             // Type SECOND message with pause
             setTimeout(() => setStage('hud-2'), hud2Start),
-            
-            // Hide messages
-            setTimeout(() => setStage('hud-fade'), hudFadeStart),
+            setTimeout(() => setStage('hud-2-fade'), hud2FadeStart),
             
             // Falling object
-            setTimeout(() => setStage('fall'), hudFadeStart + 1000),
+            setTimeout(() => setStage('fall'), hud2FadeStart + 1000),
             
             // Bright transformation flash
-            setTimeout(() => setStage('flash'), hudFadeStart + 2100),
+            setTimeout(() => setStage('flash'), hud2FadeStart + 2100),
             
             // Robot
-            setTimeout(() => setStage('robot'), hudFadeStart + 2120),
+            setTimeout(() => setStage('robot'), hud2FadeStart + 2120),
 
             // new timer: dialogue start in 1.2 sec after robot appearence
-            setTimeout(() => setStage('dialogue'), hudFadeStart + 4500),
+            setTimeout(() => setStage('dialogue'), hud2FadeStart + 4500),
         ];
 
         return () => timers.forEach(clearTimeout);
@@ -264,11 +274,13 @@ function Home() {
         }
     }, [isUserDoneTyping, selectedOption, dialogueStep]);
 
-    const message1 = "ЛОКАЦИЯ: 22°50′ ю. ш. 67°53′ з. д. (Пустыня Атакама, вулкан Ликанкабур)";
-    const message2 = "Самое чистое небо Земли. Внимание: зафиксировано падение звёздных осколков!";
+    const message1 = "ЛОКАЦИЯ: 22°50′ ю. ш. 67°53′ з. д. (Пустыня Атакама, вулкан Ликанкабур)\nСамое чистое небо Земли." ;
+    const message2 = "Внимание: зафиксировано падение звёздных осколков!";
 
     const isIntro = stage === 'black' || stage === 'intro-title' || stage === 'intro-presents';
-    const showHud = stage === 'hud-1' || stage === 'hud-2' || stage === 'hud-fade';
+    const showHud1 = stage === 'hud-1' || stage === 'hud-1-fade';
+    const showHud2 = stage === 'hud-2' || stage === 'hud-2-fade';
+    const showWildlife = stage === 'wildlife';
     const showRobot = stage === 'robot' || stage === 'dialogue';
     const currentTurn = DIALOGUE_SCRIPT[dialogueStep];
     const isUserConsoleVisible = stage === 'dialogue' && isRobotDoneTyping;
@@ -534,6 +546,182 @@ function Home() {
                                 </g>
                             </g>
 
+                            {/* 5.6 Взрослая лисица и два бегущих малыша */}
+                                                        {/* 5.6 Реалистичные андская лисица (кульпео) и два бегущих лисёнка */}
+                            {showWildlife && (
+                                <g className="atacama-wildlife">
+                                    <defs>
+                                        {/* Объёмный градиент шерсти под звёздным небом */}
+                                        <linearGradient id="foxFurBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stopColor="#35394d" />
+                                            <stop offset="28%" stopColor="#1b1a22" />
+                                            <stop offset="75%" stopColor="#0f0c0e" />
+                                            <stop offset="100%" stopColor="#070506" />
+                                        </linearGradient>
+
+                                        {/* Светлый подшёрсток (грудка, щёки, отблеск хвоста) */}
+                                        <linearGradient id="foxFurLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stopColor="#7a84a8" />
+                                            <stop offset="55%" stopColor="#2c2d3b" />
+                                            <stop offset="100%" stopColor="#121014" />
+                                        </linearGradient>
+
+                                        {/* Лёгкая пушистость края шерсти */}
+                                        <filter id="furTexture" x="-10%" y="-10%" width="120%" height="120%">
+                                            <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="5" result="noise" />
+                                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+                                        </filter>
+                                    </defs>
+
+
+                                    {/* ================= ПЕРВЫЙ ЛИСЁНОК (стелющийся бег с горизонтальным прыжком, как на фото) ================= */}
+                                    <g className="fox-pup-1-track">
+                                        <g className="fox-pup-bounce-1">
+                                            {/* Длинный пушистый хвост, вытянутый назад и чуть вверх для баланса */}
+                                            <g filter="url(#furTexture)">
+                                                <path
+                                                    fill="url(#foxFurBody)"
+                                                    d="M92,35 C112,24 138,24 158,34 C152,43 130,45 94,41 Z"
+                                                />
+                                                {/* Светлый верх хвоста и белый кончик (как у лисёнка на фото) */}
+                                                <path
+                                                    fill="url(#foxFurLight)"
+                                                    opacity="0.7"
+                                                    d="M95,35 C115,25 138,26 153,33 C136,31 116,32 95,38 Z"
+                                                />
+                                                <path
+                                                    fill="#aebbe0"
+                                                    opacity="0.85"
+                                                    d="M148,31 C152,32 156,33 158,34 C156,37 152,39 148,39 C149,36 149,33 148,31 Z"
+                                                />
+                                            </g>
+
+                                            {/* Задние лапы с выраженным бедром в фазе мощного толчка */}
+                                            <path
+                                                className="pup-hind"
+                                                fill="url(#foxFurBody)"
+                                                d="M78,42 C87,47 96,53 106,57 L102,62 L88,55 C80,51 74,47 71,43 Z"
+                                            />
+
+                                            {/* Вытянутое в прыжке стройное туловище с прогнутой спинкой */}
+                                            <path
+                                                fill="url(#foxFurBody)"
+                                                filter="url(#furTexture)"
+                                                d="M34,37 C46,28 66,27 84,32 C93,34 97,39 94,44 C88,49 71,49 55,48 C43,47 35,44 34,37 Z"
+                                            />
+
+                                            {/* Светлая грудка и подшёрсток на животе */}
+                                            <path
+                                                fill="url(#foxFurLight)"
+                                                opacity="0.82"
+                                                d="M28,42 C36,48 49,50 64,48 C54,44 42,41 33,40 Z"
+                                            />
+
+                                            {/* Передние лапы, выбрасываемые вперёд при прыжке */}
+                                            <path
+                                                className="pup-front"
+                                                fill="url(#foxFurBody)"
+                                                d="M42,43 C34,47 26,51 18,54 L21,59 C30,56 38,52 46,47 Z"
+                                            />
+
+                                            {/* Вытянутая вперёд голова с прижатыми в беге ушами (как на фото) */}
+                                            <path
+                                                fill="url(#foxFurBody)"
+                                                d="M40,34 C33,29 24,29 17,34 L6,39 L8,43 L22,44 C30,44 36,42 41,38 Z"
+                                            />
+                                            {/* Светлые щёчки и нижняя челюсть */}
+                                            <path
+                                                fill="url(#foxFurLight)"
+                                                opacity="0.9"
+                                                d="M8,41.5 L22,44 C28,44 33,41.5 35,39 C26,39.5 17,40.5 8,41.5 Z"
+                                            />
+                                            <circle cx="6.5" cy="40.2" r="1.3" fill="#040405" />
+                                            {/* Раскосый глаз */}
+                                            <ellipse cx="20.5" cy="35.5" rx="1.7" ry="1.2" transform="rotate(-10 20.5 35.5)" fill="#05060a" />
+                                            <circle cx="20.1" cy="35.1" r="0.55" fill="#d6f0ff" />
+
+                                            {/* Уши отведены чуть назад от скорости */}
+                                            <path fill="#14131a" d="M29,31 L27,18 L36,29 Z" />
+                                            <path fill="url(#foxFurBody)" d="M34,32 L36,18 L43,31 Z" />
+                                            <path fill="#667199" opacity="0.65" d="M35.5,30 L37,21 L41,30 Z" />
+
+                                            {/* Контровой звёздный свет по спине, ушам и хвосту */}
+                                            <path
+                                                fill="none"
+                                                stroke="#aec0f5"
+                                                strokeWidth="1.5"
+                                                opacity="0.88"
+                                                d="M36,19 L42,31 C54,27 72,27 92,34 C112,24 138,24 157,34"
+                                            />
+                                        </g>
+                                    </g>
+
+                                    {/* ================= ВТОРОЙ ЛИСЁНОК (прыгает выше следом) ================= */}
+                                    <g className="fox-pup-2-track">
+                                        <g className="fox-pup-bounce-2">
+                                            <g filter="url(#furTexture)">
+                                                <path
+                                                    fill="url(#foxFurBody)"
+                                                    d="M92,35 C112,24 138,24 158,34 C152,43 130,45 94,41 Z"
+                                                />
+                                                <path
+                                                    fill="url(#foxFurLight)"
+                                                    opacity="0.7"
+                                                    d="M95,35 C115,25 138,26 153,33 C136,31 116,32 95,38 Z"
+                                                />
+                                                <path
+                                                    fill="#aebbe0"
+                                                    opacity="0.85"
+                                                    d="M148,31 C152,32 156,33 158,34 C156,37 152,39 148,39 C149,36 149,33 148,31 Z"
+                                                />
+                                            </g>
+                                            <path
+                                                className="pup-hind"
+                                                fill="url(#foxFurBody)"
+                                                d="M78,42 C87,47 96,53 106,57 L102,62 L88,55 C80,51 74,47 71,43 Z"
+                                            />
+                                            <path
+                                                fill="url(#foxFurBody)"
+                                                filter="url(#furTexture)"
+                                                d="M34,37 C46,28 66,27 84,32 C93,34 97,39 94,44 C88,49 71,49 55,48 C43,47 35,44 34,37 Z"
+                                            />
+                                            <path
+                                                fill="url(#foxFurLight)"
+                                                opacity="0.82"
+                                                d="M28,42 C36,48 49,50 64,48 C54,44 42,41 33,40 Z"
+                                            />
+                                            <path
+                                                className="pup-front"
+                                                fill="url(#foxFurBody)"
+                                                d="M42,43 C34,47 26,51 18,54 L21,59 C30,56 38,52 46,47 Z"
+                                            />
+                                            <path
+                                                fill="url(#foxFurBody)"
+                                                d="M40,34 C33,29 24,29 17,34 L6,39 L8,43 L22,44 C30,44 36,42 41,38 Z"
+                                            />
+                                            <path
+                                                fill="url(#foxFurLight)"
+                                                opacity="0.9"
+                                                d="M8,41.5 L22,44 C28,44 33,41.5 35,39 C26,39.5 17,40.5 8,41.5 Z"
+                                            />
+                                            <circle cx="6.5" cy="40.2" r="1.3" fill="#040405" />
+                                            <ellipse cx="20.5" cy="35.5" rx="1.7" ry="1.2" transform="rotate(-10 20.5 35.5)" fill="#05060a" />
+                                            <circle cx="20.1" cy="35.1" r="0.55" fill="#d6f0ff" />
+                                            <path fill="#14131a" d="M29,31 L27,18 L36,29 Z" />
+                                            <path fill="url(#foxFurBody)" d="M34,32 L36,18 L43,31 Z" />
+                                            <path fill="#667199" opacity="0.65" d="M35.5,30 L37,21 L41,30 Z" />
+                                            <path
+                                                fill="none"
+                                                stroke="#aec0f5"
+                                                strokeWidth="1.5"
+                                                opacity="0.88"
+                                                d="M36,19 L42,31 C54,27 72,27 92,34 C112,24 138,24 157,34"
+                                            />
+                                         </g>
+                                    </g>
+                                </g>
+                            )}
+
                             <path 
                                 fill="#080605"
                                 d="M0,322 Q320,308 680,325 T1440,315 L1440,360 L0,360 Z" 
@@ -544,18 +732,21 @@ function Home() {
                 </div>
             )}
 
-            {/* 2: 2 queue messages left up corner */}
-            {showHud && (
-                <div className={`hud-message ${stage === 'hud-fade' ? 'hud-hidden' : ''}`}>
+            {/* 2.1: First message (location + clear sky) */}
+            {showHud1 && (
+                <div className={`hud-message ${stage === 'hud-1-fade' ? 'hud-hidden' : ''}`}>
                     <div className="hud-line-1">
                         <TypewriterText text={message1} speed={70} hideCursorOnDone={true} />
                     </div>
-                    
-                    {(stage === 'hud-2' || stage === 'hud-fade') && (
-                        <div className="hud-line-2">
-                            <TypewriterText text={message2} speed={70} />
-                        </div>
-                    )}
+                </div>
+            )}
+
+            {/* 2.2: Second message (appears AFTER foxes run) */}
+            {showHud2 && (
+                <div className={`hud-message ${stage === 'hud-2-fade' ? 'hud-hidden' : ''}`}>
+                    <div className="hud-line-2">
+                        <TypewriterText text={message2} speed={70} />
+                    </div>
                 </div>
             )}
 

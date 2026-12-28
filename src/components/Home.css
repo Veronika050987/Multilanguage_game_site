@@ -596,3 +596,98 @@ button,
 a {
     cursor: none !important;
 }
+
+/* --- Анимация взрослой лисицы и двух лисят в пустыне Атакама --- */
+.atacama-wildlife {
+    animation: wildlifeFadeIn 1s ease-out forwards;
+}
+
+@keyframes wildlifeFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Первый лисёнок: резвый бег вприпрыжку */
+.fox-pup-1-track {
+    animation: pup1Run 10.5s linear forwards;
+}
+
+.fox-pup-bounce-1 {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: pupStrideLow 0.48s cubic-bezier(0.32, 0, 0.28, 1) infinite;
+}
+
+/* Второй лисёнок: бежит следом за первым */
+.fox-pup-2-track {
+    animation: pup2Run 10.5s linear forwards;
+}
+
+.fox-pup-bounce-2 {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: pupStrideHigh 0.54s cubic-bezier(0.32, 0, 0.28, 1) infinite 0.16s both;
+}
+
+.pup-front {
+    transform-box: fill-box;
+    transform-origin: top right;
+    animation: pupFrontStride 0.48s ease-in-out infinite;
+}
+
+.pup-hind {
+    transform-box: fill-box;
+    transform-origin: top left;
+    animation: pupHindStride 0.48s ease-in-out infinite;
+}
+
+@keyframes pupFrontStride {
+    0%, 100% { transform: rotate(-16deg); } /* вытянуты вперёд на приземление */
+    45% { transform: rotate(24deg); }       /* подогнуты под корпус в полёте */
+}
+
+@keyframes pupHindStride {
+    0% { transform: rotate(-22deg); }       /* поджаты под живот перед толчком */
+    45% { transform: rotate(20deg); }       /* вытянуты назад в толчке */
+    85%, 100% { transform: rotate(-18deg); }
+}
+
+@keyframes pupStrideLow {
+    0%, 100% {
+        transform: translate(0, 268px) scale(0.62) translateY(0px) rotate(-3deg);
+    }
+    30% {
+        transform: translate(0, 268px) scale(0.62) translateY(-10px) rotate(5deg);
+    }
+    60% {
+        transform: translate(0, 268px) scale(0.62) translateY(-13px) rotate(0deg);
+    }
+    85% {
+        transform: translate(0, 268px) scale(0.62) translateY(-4px) rotate(-5deg);
+    }
+}
+
+@keyframes pupStrideHigh {
+    0%, 100% {
+        transform: translate(0, 268px) scale(0.62) translateY(0px) rotate(-4deg);
+    }
+    30% {
+        transform: translate(0, 268px) scale(0.62) translateY(-18px) rotate(8deg);
+    }
+    60% {
+        transform: translate(0, 268px) scale(0.62) translateY(-24px) rotate(1deg);
+    }
+    85% {
+        transform: translate(0, 268px) scale(0.62) translateY(-7px) rotate(-7deg);
+    }
+}
+
+@keyframes pup1Run {
+    0% { transform: translateX(1520px); }
+    100% { transform: translateX(-320px); }
+}
+
+@keyframes pup2Run {
+    0% { transform: translateX(1660px); }
+    100% { transform: translateX(-180px); }
+}
