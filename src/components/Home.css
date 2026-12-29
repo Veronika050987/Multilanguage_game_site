@@ -725,3 +725,81 @@ a {
 .start-protocol-btn:active {
     transform: scale(0.98);
 }
+
+/* Плавный перелёт пчелы слева направо за 11 секунд */
+.bee-track {
+    animation: beeFlyAcross 11s ease-in-out forwards;
+}
+
+/* Волнообразное петляние (вверх-вниз) */
+.bee-bob {
+    animation: beeWave 1.6s ease-in-out infinite alternate;
+}
+
+/* Быстрое трепетание крылышек */
+.bee-wing-front {
+    transform-box: fill-box;
+    transform-origin: bottom left;
+    animation: beeWingFlap 0.09s linear infinite alternate;
+}
+
+.bee-wing-back {
+    transform-box: fill-box;
+    transform-origin: bottom left;
+    animation: beeWingFlap 0.09s linear infinite alternate-reverse;
+}
+
+@keyframes beeFlyAcross {
+    0% {
+        transform: translate(-40px, 215px) scale(1.4);
+        opacity: 0;
+    }
+    7% {
+        opacity: 1;
+    }
+    /* Подлетает к центральной части экрана */
+    30% {
+        transform: translate(480px, 175px) scale(1.55);
+    }
+    /* Подлетает к дереву справа (x ≈ 1180) */
+    52% {
+        transform: translate(1160px, 195px) scale(1.65);
+    }
+    /* Верхняя точка петли над кроной дерева */
+    62% {
+        transform: translate(1235px, 145px) scale(1.6);
+    }
+    /* Левая сторона петли (возвращается чуть назад у ветвей) */
+    72% {
+        transform: translate(1130px, 165px) scale(1.55);
+    }
+    /* Нижняя точка петли и выход из виража */
+    81% {
+        transform: translate(1210px, 205px) scale(1.6);
+    }
+    93% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(1480px, 155px) scale(1.4);
+        opacity: 0;
+    }
+}
+
+@keyframes beeWave {
+    0% {
+        transform: translateY(-10px) rotate(-6deg);
+    }
+    100% {
+        transform: translateY(10px) rotate(6deg);
+    }
+}
+
+@keyframes beeWingFlap {
+    0% {
+        transform: scaleY(1) rotate(0deg);
+    }
+    100% {
+        transform: scaleY(0.25) rotate(-18deg);
+    }
+}

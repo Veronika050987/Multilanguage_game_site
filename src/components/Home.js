@@ -402,6 +402,7 @@ function Home() {
     const isIntro = stage === 'black' || stage === 'intro-title' || stage === 'intro-presents';
     const showHud1 = stage === 'hud-1' || stage === 'hud-1-fade';
     const showHud2 = stage === 'hud-2' || stage === 'hud-2-fade';
+    const showBee = stage === 'bee-sound';
     const showWildlife = stage === 'wildlife';
     const showRobot = stage === 'robot' || stage === 'dialogue';
     const currentTurn = DIALOGUE_SCRIPT[dialogueStep];
@@ -709,6 +710,57 @@ function Home() {
                                     <ellipse cx="114" cy="84" rx="5.5" ry="2.5" />
                                 </g>
                             </g>
+
+                            {/* 5.55 Пролетающая пчела с мягким ночным свечением */}
+                            {showBee && (
+                                <g className="atacama-bee">
+                                    <defs>
+                                        <radialGradient id="beeGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stopColor="#ffe58f" stopOpacity="0.95" />
+                                        <stop offset="45%" stopColor="#ffaa00" stopOpacity="0.45" />
+                                        <stop offset="100%" stopColor="#ffaa00" stopOpacity="0" />
+                                    </radialGradient>
+                                    </defs>
+
+                                <g className="bee-track">
+                            <g className="bee-bob">
+                            {/* Мягкий золотистый ореол вокруг пчелы */}
+                                <circle cx="0" cy="0" r="16" fill="url(#beeGlow)" />
+
+                            {/* Трепещущие полупрозрачные крылышки */}
+                            <ellipse
+                                className="bee-wing-back"
+                                cx="-2"
+                                cy="-6"
+                                rx="6"
+                                ry="3"
+                                fill="#dce8ff"
+                                opacity="0.65"
+                            />
+                            <ellipse
+                                className="bee-wing-front"
+                                cx="1"
+                                cy="-5"
+                                rx="7"
+                                ry="3.5"
+                                fill="#ffffff"
+                                opacity="0.85"
+                            />
+
+                            {/* Силуэт тельца с лёгкими полосками */}
+                            <ellipse cx="0" cy="0" rx="6.5" ry="4" fill="#1a1208" />
+                            <path
+                                d="M-2,-3.5 L-2,3.5 M1.5,-3.8 L1.5,3.8"
+                                stroke="#f5b82e"
+                                strokeWidth="1.4"
+                            />
+                            {/* Голова */}
+                                <circle cx="6.5" cy="-0.5" r="2.6" fill="#120c05" />
+                                </g>
+                            </g>
+                        </g>
+                            )}
+
 
                             {/* 5.6 Взрослая лисица и два бегущих малыша */}
                                                         {/* 5.6 Реалистичные андская лисица (кульпео) и два бегущих лисёнка */}
