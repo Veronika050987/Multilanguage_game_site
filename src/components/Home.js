@@ -2,9 +2,10 @@ import './Home.css';
 import { useState, useEffect, useRef } from 'react';
 import robot from '../img/robot.png';
 import mouse from '../img/mouse.png';
+import typing from '../sounds/typing.mp3';
 
 // text typing help
-function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete }) {
+function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete, soundSrc }) {
     const [displayedText, setDisplayedText] = useState('');
     const [isDone, setIsDone] = useState(false);
 
@@ -20,20 +21,44 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
 
         if(!text) return;
         
+        //sound initialisation
+        let audio = null;
+        if(soundSrc){
+            audio = new Audio(soundSrc);
+            audio.loop = true;
+            audio.volume = 0.5;// voulume from 0.0 till 1.0
+            audio.play().catch(() => {
+                //error
+            });
+        }
+
         const interval = setInterval(() => {
             index++;
             setDisplayedText(text.slice(0, index));
             if (index >= text.length) {
                 clearInterval(interval);
                 setIsDone(true);
+
+                //stop sound if the page was typed
+                if (audio) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+
                 if (onCompleteRef.current) {
                     onCompleteRef.current();
                 }
             }
         }, speed);
 
-        return () => clearInterval(interval);
-    }, [text, speed]);
+        return () => {
+            clearInterval(interval);
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        };
+    }, [text, speed, soundSrc]);
 
     return (
         <span>
@@ -165,6 +190,8 @@ const DIALOGUE_SCRIPT = {
 };
 
 function Home() {
+    //button start
+    const [hasStarted, setHasStarted] = useState(false);
     // animation:
     // 'black' -> 'intro-title' -> 'intro-presents' -> 'hud-1' -> 'hud-2' -> 'hud-fade' -> 'fall' -> 'flash' -> 'robot'
     const [stage, setStage] = useState('black');
@@ -190,8 +217,9 @@ function Home() {
     const [isUserDoneTyping, setIsUserDoneTyping] = useState(false);
 
     useEffect(() => {
+        if (!hasStarted) return;
         // time setup (millisec):
-        const blackScreenDelay = 1800; // 1. Pause before Nika-studio
+        const blackScreenDelay = 800; // 1. Pause before Nika-studio
         const introDuration = 5600;    // 2. Total Nika-studio + presents duration
         
         const onlySpaceDuration = 4000; // scene with stars - 4 sec
@@ -200,7 +228,7 @@ function Home() {
         const hud1ReadDuration = 9200;
         
         // 5. Time for foxes to cross the screen
-        const wildlifeDuration = 10800;
+        const wildlifeDuration = 16500;
 
         // 6. 2nd message (~52 symbols * 70ms ≈ 3.65 sec) + 2.5 sec to read
         const hud2ReadDuration = 6200;
@@ -252,7 +280,7 @@ function Home() {
         ];
 
         return () => timers.forEach(clearTimeout);
-    }, []);
+    }, [hasStarted]);
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
@@ -284,6 +312,28 @@ function Home() {
     const showRobot = stage === 'robot' || stage === 'dialogue';
     const currentTurn = DIALOGUE_SCRIPT[dialogueStep];
     const isUserConsoleVisible = stage === 'dialogue' && isRobotDoneTyping;
+    const showSpaceCursor = !hasStarted || isUserConsoleVisible;
+
+    if (!hasStarted) {
+        return (
+            <div className="justified-text">
+                <div className="intro-screen">
+                    <button 
+                        className="start-protocol-btn" 
+                        onClick={() => setHasStarted(true)}
+                    >
+                        &gt; &gt; НАЧАТЬ ПУТЕШЕСТВИЕ()
+                    </button>
+                </div>
+                <img
+                    src={mouse}
+                    alt=""
+                    className="space-cursor"
+                    style={{ left: `${mousePos.x}px`, top: `${mousePos.y}px` }}
+                />
+            </div>
+        );
+    }
     return (
         <div className="justified-text">
             {/* 0 - 1: Black screen and screen saver */}
@@ -292,12 +342,21 @@ function Home() {
                     {stage !== 'black' && (
                         <div className="terminal-intro">
                             <div className="intro-title">
-                                <TypewriterText text="Nika-studio" speed={110} hideCursorOnDone={true} />
+                                <TypewriterText 
+                                    text="Nika-studio" 
+                                    speed={110} 
+                                    hideCursorOnDone={true} 
+                                    soundSrc={typing}
+                                />
                             </div>
                             
                             {stage === 'intro-presents' && (
                                 <div className="intro-presents">
-                                    <TypewriterText text="presents" speed={110} />
+                                    <TypewriterText 
+                                        text="presents" 
+                                        speed={110} 
+                                        soundSrc={typing}
+                                    />
                                 </div>
                             )}
                         </div>
@@ -719,6 +778,7 @@ function Home() {
                                             />
                                          </g>
                                     </g>
+                                    
                                 </g>
                             )}
 

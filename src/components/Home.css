@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 .justified-text
 {
     position: relative;
@@ -149,7 +151,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Courier New', Courier, monospace; */
+    font-family: 'Roboto Condensed';
     font-weight: bold;
     letter-spacing: 3px;
 }
@@ -206,7 +209,8 @@
     z-index: 10;
     max-width: 580px;
     text-align: left;
-    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Courier New', Courier, monospace; */
+    font-family: 'Roboto Condensed';
     font-size: 16px;
     line-height: 1.5;
     color: #7DF9FF;
@@ -414,7 +418,8 @@
     flex-direction: column;
     overflow: hidden;
     text-align: left;
-    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Courier New', Courier, monospace; */
+    font-family: 'Roboto Condensed';
 }
 
 /* left console (robot) */
@@ -508,7 +513,8 @@
 /*  C# script text */
 .code-block {
     margin: 0;
-    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Courier New', Courier, monospace; */
+    font-family: 'Roboto Condensed';
     font-size: 14px;
     line-height: 1.45;
     color: #ffd580;
@@ -559,7 +565,8 @@
     border: 1px solid #7DF9FF;
     border-radius: 6px;
     color: #ffffff;
-    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Courier New', Courier, monospace; */
+    font-family: 'Roboto Condensed';
     font-size: 13px;
     font-weight: bold;
     padding: 8px 10px;
@@ -580,8 +587,8 @@
 
 .space-cursor {
     position: fixed;
-    width: 54px;
-    height: 54px;
+    width: 58px;
+    height: 58px;
     pointer-events: none;
     z-index: 9999;
     transform: translate(-19px, -4px);
@@ -690,4 +697,32 @@ a {
 @keyframes pup2Run {
     0% { transform: translateX(1660px); }
     100% { transform: translateX(-180px); }
+}
+
+.start-protocol-btn {
+    background: rgba(10, 15, 28, 0.85);
+    color: #00f0ff;
+    border: 2px solid #00f0ff;
+    padding: 16px 32px;
+    /* font-family: 'Courier New', Courier, monospace; */
+    font-family: 'Roboto Condensed';
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.2);
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+}
+
+.start-protocol-btn:hover {
+    background: #00f0ff;
+    color: #070a12;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
+    transform: scale(1.04);
+}
+
+.start-protocol-btn:active {
+    transform: scale(0.98);
 }
