@@ -615,24 +615,24 @@ a {
 
 /* 1st fox */
 .fox-pup-1-track {
-    animation: pup1Run 10.5s linear forwards;
+    animation: pup1Run 9.5s linear forwards;
 }
 
 .fox-pup-bounce-1 {
     transform-box: fill-box;
     transform-origin: center center;
-    animation: pupStrideLow 0.48s cubic-bezier(0.32, 0, 0.28, 1) infinite;
+    animation: pupStrideLow 0.40s cubic-bezier(0.32, 0, 0.28, 1) infinite;
 }
 
 /* 2nd fox */
 .fox-pup-2-track {
-    animation: pup2Run 10.5s linear forwards;
+    animation: pup2Run 9.5s linear 0.5s forwards;
 }
 
 .fox-pup-bounce-2 {
     transform-box: fill-box;
     transform-origin: center center;
-    animation: pupStrideHigh 0.54s cubic-bezier(0.32, 0, 0.28, 1) infinite 0.16s both;
+    animation: pupStrideHigh 0.45s cubic-bezier(0.32, 0, 0.28, 1) infinite 0.16s both;
 }
 
 .pup-front {

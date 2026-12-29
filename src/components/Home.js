@@ -4,6 +4,9 @@ import robot from '../img/robot.png';
 import mouse from '../img/mouse.png';
 import typing from '../sounds/typing.mp3';
 import typewriter from '../sounds/typewriter.mp3';
+import mouse_sound from '../sounds/mouse_sound.mp3';
+import fox from '../sounds/fox.mp3';
+import mama from '../sounds/mama.mp3';
 
 // text typing help
 function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete, soundSrc }) {
@@ -228,8 +231,10 @@ function Home() {
         // 4. 1st message (~95 symbols * 70mc ≈ 6.65 sec) + 2.5 sec to read
         const hud1ReadDuration = 9200;
         
+        const foxPreSoundDuration = 6000;
+
         // 5. Time for foxes to cross the screen
-        const wildlifeDuration = 16500;
+        const wildlifeDuration = 10500;
 
         // 6. 2nd message (~52 symbols * 70ms ≈ 3.65 sec) + 2.5 sec to read
         const hud2ReadDuration = 6200;
@@ -241,7 +246,8 @@ function Home() {
         const hud1Start = spaceStart + onlySpaceDuration;
         const hud1FadeStart = hud1Start + hud1ReadDuration;
         
-        const wildlifeStart = hud1FadeStart + 800;
+        const foxPreSoundStart = hud1FadeStart + 800;
+        const wildlifeStart = foxPreSoundStart + foxPreSoundDuration;
         // First message (~53 symbols * 70ms ≈ 3.7 sec) + 2 sec to read = 5700 ms
         const hud2Start = wildlifeStart + wildlifeDuration;
         const hud2FadeStart = hud2Start + hud2ReadDuration;
@@ -260,6 +266,8 @@ function Home() {
             setTimeout(() => setStage('hud-1'), hud1Start),
             setTimeout(() => setStage('hud-1-fade'), hud1FadeStart),
 
+            //mama fox
+            setTimeout(() => setStage('fox-pre-sound'), foxPreSoundStart),
             //scene with foxes (no messages)
             setTimeout(() => setStage('wildlife'), wildlifeStart),
             
@@ -282,6 +290,49 @@ function Home() {
 
         return () => timers.forEach(clearTimeout);
     }, [hasStarted]);
+
+    // const isFoxesActive = stage === 'hud-1-fade' || stage === 'wildlife';
+
+        // 1. Сначала звук mama (перед бегом лисят)
+    useEffect(() => {
+        if (stage !== 'fox-pre-sound') return;
+
+        const audio = new Audio(mama);
+        audio.volume = 1;
+        audio.play().catch(() => {});
+
+        return () => {
+            audio.pause();
+            audio.currentTime = 0;
+        };
+    }, [stage]);
+
+    // 2. Затем звук fox во время бега лисят
+    useEffect(() => {
+        if (stage !== 'wildlife') return;
+
+        const foxAudio = new Audio(fox);
+        foxAudio.volume = 0.5;
+        foxAudio.play().catch(() => {});
+
+        let mamaAudio = null;
+        // Через 7.5 секунд (когда fox уже отыграл) снова включаем зов мамы
+        const mamaTimer = setTimeout(() => {
+            mamaAudio = new Audio(mama);
+            mamaAudio.volume = 1;
+            mamaAudio.play().catch(() => {});
+        }, 4500);
+
+        return () => {
+            clearTimeout(mamaTimer);
+            foxAudio.pause();
+            foxAudio.currentTime = 0;
+            if (mamaAudio) {
+                mamaAudio.pause();
+                mamaAudio.currentTime = 0;
+            }
+        };
+    }, [stage]);
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
@@ -313,7 +364,17 @@ function Home() {
     const showRobot = stage === 'robot' || stage === 'dialogue';
     const currentTurn = DIALOGUE_SCRIPT[dialogueStep];
     const isUserConsoleVisible = stage === 'dialogue' && isRobotDoneTyping;
-    const showSpaceCursor = !hasStarted || isUserConsoleVisible;
+    // const showSpaceCursor = !hasStarted || isUserConsoleVisible;
+
+        const handleStart = () => {
+        const audio = new Audio(mouse_sound);
+        audio.volume = 0.7;
+        audio.play().catch(() => {
+            // Игнорируем ошибку, если браузер заблокировал автовоспроизведение
+        });
+
+        setHasStarted(true);
+    };
 
     if (!hasStarted) {
         return (
@@ -321,9 +382,9 @@ function Home() {
                 <div className="intro-screen">
                     <button 
                         className="start-protocol-btn" 
-                        onClick={() => setHasStarted(true)}
+                        onClick={handleStart}
                     >
-                        &gt; &gt; НАЧАТЬ ПУТЕШЕСТВИЕ()
+                        &gt;&gt; НАЧАТЬ ПУТЕШЕСТВИЕ()
                     </button>
                 </div>
                 <img
@@ -335,6 +396,7 @@ function Home() {
             </div>
         );
     }
+
     return (
         <div className="justified-text">
             {/* 0 - 1: Black screen and screen saver */}
