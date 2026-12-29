@@ -1,7 +1,8 @@
 {
   "files": {
     "main.css": "/Multilanguage_game_site/static/css/main.cf487bbb.css",
-    "main.js": "/Multilanguage_game_site/static/js/main.f9019400.js",
+    "main.js": "/Multilanguage_game_site/static/js/main.4418fd96.js",
+    "static/media/wind.mp3": "/Multilanguage_game_site/static/media/wind.9be87b25b6ee733585f9.mp3",
     "static/media/typewriter.mp3": "/Multilanguage_game_site/static/media/typewriter.c852b31c63a0fa06c206.mp3",
     "static/media/CRUD2.png": "/Multilanguage_game_site/static/media/CRUD2.885d9fd6f79dccdca56e.png",
     "static/media/mouse.png": "/Multilanguage_game_site/static/media/mouse.e377bb5a3b7591effc3a.png",
@@ -11,6 +12,7 @@
     "static/media/housik.png": "/Multilanguage_game_site/static/media/housik.92f237dae7c0ed67f77e.png",
     "static/media/robot.png": "/Multilanguage_game_site/static/media/robot.a630258dfec49d3b59b7.png",
     "static/media/key.png": "/Multilanguage_game_site/static/media/key.a94b618080741f8a8f78.png",
+    "static/media/bee.mp3": "/Multilanguage_game_site/static/media/bee.367e91bd4702239069bb.mp3",
     "static/media/monster2.png": "/Multilanguage_game_site/static/media/monster2.75ba069b753cd2814868.png",
     "static/media/mama.mp3": "/Multilanguage_game_site/static/media/mama.8c8f99fe849c08e46096.mp3",
     "static/media/typing.mp3": "/Multilanguage_game_site/static/media/typing.3e7c3be383a7c4b4f881.mp3",
@@ -20,10 +22,10 @@
     "static/media/logo.svg": "/Multilanguage_game_site/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
     "index.html": "/Multilanguage_game_site/index.html",
     "main.cf487bbb.css.map": "/Multilanguage_game_site/static/css/main.cf487bbb.css.map",
-    "main.f9019400.js.map": "/Multilanguage_game_site/static/js/main.f9019400.js.map"
+    "main.4418fd96.js.map": "/Multilanguage_game_site/static/js/main.4418fd96.js.map"
   },
   "entrypoints": [
     "static/css/main.cf487bbb.css",
-    "static/js/main.f9019400.js"
+    "static/js/main.4418fd96.js"
   ]
 }
