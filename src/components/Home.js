@@ -7,6 +7,8 @@ import typewriter from '../sounds/typewriter.mp3';
 import mouse_sound from '../sounds/mouse_sound.mp3';
 import fox from '../sounds/fox.mp3';
 import mama from '../sounds/mama.mp3';
+import wind from '../sounds/wind.mp3';
+import bee from '../sounds/bee.mp3';
 
 // text typing help
 function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete, soundSrc }) {
@@ -231,6 +233,9 @@ function Home() {
         // 4. 1st message (~95 symbols * 70mc ≈ 6.65 sec) + 2.5 sec to read
         const hud1ReadDuration = 9200;
         
+        const windIntroDuration = 2000;
+        const beeDuration = 11000; 
+
         const foxPreSoundDuration = 6000;
 
         // 5. Time for foxes to cross the screen
@@ -246,7 +251,9 @@ function Home() {
         const hud1Start = spaceStart + onlySpaceDuration;
         const hud1FadeStart = hud1Start + hud1ReadDuration;
         
-        const foxPreSoundStart = hud1FadeStart + 800;
+        const beeStart = hud1FadeStart + windIntroDuration;
+
+        const foxPreSoundStart = beeStart + beeDuration;
         const wildlifeStart = foxPreSoundStart + foxPreSoundDuration;
         // First message (~53 symbols * 70ms ≈ 3.7 sec) + 2 sec to read = 5700 ms
         const hud2Start = wildlifeStart + wildlifeDuration;
@@ -266,6 +273,7 @@ function Home() {
             setTimeout(() => setStage('hud-1'), hud1Start),
             setTimeout(() => setStage('hud-1-fade'), hud1FadeStart),
 
+            setTimeout(() => setStage('bee-sound'), beeStart),
             //mama fox
             setTimeout(() => setStage('fox-pre-sound'), foxPreSoundStart),
             //scene with foxes (no messages)
@@ -331,6 +339,40 @@ function Home() {
                 mamaAudio.pause();
                 mamaAudio.currentTime = 0;
             }
+        };
+    }, [stage]);
+
+    const isWindActive = 
+        stage === 'hud-1-fade' ||
+        stage === 'bee-sound' || 
+        stage === 'fox-pre-sound' || 
+        stage === 'wildlife';
+
+    useEffect(() => {
+        if (!isWindActive) return;
+
+        const audio = new Audio(wind);
+        audio.volume = 0.35;
+        audio.loop = true;
+        audio.play().catch(() => {});
+
+        return () => {
+            audio.pause();
+            audio.currentTime = 0;
+        };
+    }, [isWindActive]);
+
+    // Звук летящей пчелы перед зовом лисы
+    useEffect(() => {
+        if (stage !== 'bee-sound') return;
+
+        const audio = new Audio(bee);
+        audio.volume = 0.55;
+        audio.play().catch(() => {});
+
+        return () => {
+            audio.pause();
+            audio.currentTime = 0;
         };
     }, [stage]);
 
