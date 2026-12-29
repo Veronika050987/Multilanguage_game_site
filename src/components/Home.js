@@ -25,11 +25,11 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
         setDisplayedText('');
         setIsDone(false);
 
-        if(!text) return;
-        
+        if (!text) return;
+
         //sound initialisation
         let audio = null;
-        if(soundSrc){
+        if (soundSrc) {
             audio = new Audio(soundSrc);
             audio.loop = true;
             audio.volume = 0.5;// voulume from 0.0 till 1.0
@@ -160,7 +160,7 @@ const DIALOGUE_SCRIPT = {
         ]
     },
 
-        // Общий шаг 3: Используем все 3 переменные (games, modules, planet) в тексте
+    // Общий шаг 3: Используем все 3 переменные (games, modules, planet) в тексте
     ask_help: {
         robotCode: `int games = 3;\nint modules = 0;\nstring planet = "Матрикс";\nConsole.WriteLine(\n  "Чтобы починить корабль, " +\n  $"пройди {games} игры на сайте. " +\n  "За каждую победу ты " +\n  $"получишь {modules + 1} модуль! " +\n  "А в самом конце откроется " +\n  $"тайный дар планеты {planet}!"\n);`,
         robotSpeech: "Чтобы починить корабль, пройди 3 игры на сайте. За каждую победу ты получишь 1 модуль! А в самом конце откроется тайный дар планеты Матрикс!",
@@ -206,14 +206,14 @@ function Home() {
 
     // Отслеживаем движение мыши по ВСЕМУ окну браузера, включая верхнее меню
     useEffect(() => {
-    const handleWindowMouseMove = (e) => {
-        setMousePos({ x: e.clientX, y: e.clientY });
-    };
+        const handleWindowMouseMove = (e) => {
+            setMousePos({ x: e.clientX, y: e.clientY });
+        };
 
-    window.addEventListener('mousemove', handleWindowMouseMove);
-    return () => {
-        window.removeEventListener('mousemove', handleWindowMouseMove);
-    };
+        window.addEventListener('mousemove', handleWindowMouseMove);
+        return () => {
+            window.removeEventListener('mousemove', handleWindowMouseMove);
+        };
     }, []);
 
     // Dialogue state
@@ -227,14 +227,14 @@ function Home() {
         // time setup (millisec):
         const blackScreenDelay = 800; // 1. Pause before Nika-studio
         const introDuration = 5600;    // 2. Total Nika-studio + presents duration
-        
+
         const onlySpaceDuration = 4000; // scene with stars - 4 sec
 
         // 4. 1st message (~95 symbols * 70mc ≈ 6.65 sec) + 2.5 sec to read
         const hud1ReadDuration = 9200;
-        
+
         const windIntroDuration = 2000;
-        const beeDuration = 11000; 
+        const beeDuration = 11000;
 
         const foxPreSoundDuration = 6000;
 
@@ -246,11 +246,11 @@ function Home() {
 
         const introStart = blackScreenDelay;
         // "Nika-studio" (11 chars * 110ms = 1210ms) + 250ms pause before "presents"
-        const presentsStart = introStart + 1460; 
+        const presentsStart = introStart + 1460;
         const spaceStart = introStart + introDuration;
         const hud1Start = spaceStart + onlySpaceDuration;
         const hud1FadeStart = hud1Start + hud1ReadDuration;
-        
+
         const beeStart = hud1FadeStart + windIntroDuration;
 
         const foxPreSoundStart = beeStart + beeDuration;
@@ -265,7 +265,7 @@ function Home() {
 
             // Screen saver: line 2 ("presents")
             setTimeout(() => setStage('intro-presents'), presentsStart),
-            
+
             // we keep on;y sky with stars and meteors
             setTimeout(() => setStage('only-space'), spaceStart),
 
@@ -278,17 +278,17 @@ function Home() {
             setTimeout(() => setStage('fox-pre-sound'), foxPreSoundStart),
             //scene with foxes (no messages)
             setTimeout(() => setStage('wildlife'), wildlifeStart),
-            
+
             // Type SECOND message with pause
             setTimeout(() => setStage('hud-2'), hud2Start),
             setTimeout(() => setStage('hud-2-fade'), hud2FadeStart),
-            
+
             // Falling object
             setTimeout(() => setStage('fall'), hud2FadeStart + 1000),
-            
+
             // Bright transformation flash
             setTimeout(() => setStage('flash'), hud2FadeStart + 2100),
-            
+
             // Robot
             setTimeout(() => setStage('robot'), hud2FadeStart + 2120),
 
@@ -301,13 +301,13 @@ function Home() {
 
     // const isFoxesActive = stage === 'hud-1-fade' || stage === 'wildlife';
 
-        // 1. Сначала звук mama (перед бегом лисят)
+    // 1. Сначала звук mama (перед бегом лисят)
     useEffect(() => {
         if (stage !== 'fox-pre-sound') return;
 
         const audio = new Audio(mama);
         audio.volume = 1;
-        audio.play().catch(() => {});
+        audio.play().catch(() => { });
 
         return () => {
             audio.pause();
@@ -321,14 +321,14 @@ function Home() {
 
         const foxAudio = new Audio(fox);
         foxAudio.volume = 0.5;
-        foxAudio.play().catch(() => {});
+        foxAudio.play().catch(() => { });
 
         let mamaAudio = null;
         // Через 7.5 секунд (когда fox уже отыграл) снова включаем зов мамы
         const mamaTimer = setTimeout(() => {
             mamaAudio = new Audio(mama);
             mamaAudio.volume = 1;
-            mamaAudio.play().catch(() => {});
+            mamaAudio.play().catch(() => { });
         }, 4500);
 
         return () => {
@@ -342,10 +342,10 @@ function Home() {
         };
     }, [stage]);
 
-    const isWindActive = 
+    const isWindActive =
         stage === 'hud-1-fade' ||
-        stage === 'bee-sound' || 
-        stage === 'fox-pre-sound' || 
+        stage === 'bee-sound' ||
+        stage === 'fox-pre-sound' ||
         stage === 'wildlife';
 
     useEffect(() => {
@@ -354,7 +354,7 @@ function Home() {
         const audio = new Audio(wind);
         audio.volume = 0.35;
         audio.loop = true;
-        audio.play().catch(() => {});
+        audio.play().catch(() => { });
 
         return () => {
             audio.pause();
@@ -363,13 +363,13 @@ function Home() {
     }, [isWindActive]);
 
     // Звук летящей пчелы перед зовом лисы
-        // Звук летящей пчелы с усилением громкости при подлёте к центру экрана
+    // Звук летящей пчелы с усилением громкости при подлёте к центру экрана
     useEffect(() => {
         if (stage !== 'bee-sound') return;
 
         const audio = new Audio(bee);
         audio.volume = 0.2;
-        audio.play().catch(() => {});
+        audio.play().catch(() => { });
 
         const startTime = Date.now();
         const peakTime = 3080; // 28% от 11000 мс — момент максимального приближения к юзеру
@@ -419,7 +419,7 @@ function Home() {
         }
     }, [isUserDoneTyping, selectedOption, dialogueStep]);
 
-    const message1 = "ЛОКАЦИЯ: 22°50′ ю. ш. 67°53′ з. д. (Пустыня Атакама, вулкан Ликанкабур)\nСамое чистое небо Земли." ;
+    const message1 = "ЛОКАЦИЯ: 22°50′ ю. ш. 67°53′ з. д. (Пустыня Атакама, вулкан Ликанкабур)\nСамое чистое небо Земли.";
     const message2 = "Внимание: зафиксировано падение звёздных осколков!";
 
     const isIntro = stage === 'black' || stage === 'intro-title' || stage === 'intro-presents';
@@ -427,12 +427,26 @@ function Home() {
     const showHud2 = stage === 'hud-2' || stage === 'hud-2-fade';
     const showBee = stage === 'bee-sound';
     const showWildlife = stage === 'wildlife';
+    const showMoon =
+        stage !== 'black' &&
+        stage !== 'intro-title' &&
+        stage !== 'intro-presents' &&
+        stage !== 'only-space' &&
+        stage !== 'hud-1';
+
+    const isMoonSetting =
+        stage === 'hud-2' ||
+        stage === 'hud-2-fade' ||
+        stage === 'fall' ||
+        stage === 'flash' ||
+        stage === 'robot' ||
+        stage === 'dialogue';
     const showRobot = stage === 'robot' || stage === 'dialogue';
     const currentTurn = DIALOGUE_SCRIPT[dialogueStep];
     const isUserConsoleVisible = stage === 'dialogue' && isRobotDoneTyping;
     // const showSpaceCursor = !hasStarted || isUserConsoleVisible;
 
-        const handleStart = () => {
+    const handleStart = () => {
         const audio = new Audio(mouse_sound);
         audio.volume = 0.7;
         audio.play().catch(() => {
@@ -446,8 +460,8 @@ function Home() {
         return (
             <div className="justified-text">
                 <div className="intro-screen">
-                    <button 
-                        className="start-protocol-btn" 
+                    <button
+                        className="start-protocol-btn"
                         onClick={handleStart}
                     >
                         &gt;&gt; НАЧАТЬ ПУТЕШЕСТВИЕ()
@@ -471,19 +485,19 @@ function Home() {
                     {stage !== 'black' && (
                         <div className="terminal-intro">
                             <div className="intro-title">
-                                <TypewriterText 
-                                    text="Nika-studio" 
-                                    speed={110} 
-                                    hideCursorOnDone={true} 
+                                <TypewriterText
+                                    text="Nika-studio"
+                                    speed={110}
+                                    hideCursorOnDone={true}
                                     soundSrc={typing}
                                 />
                             </div>
-                            
+
                             {stage === 'intro-presents' && (
                                 <div className="intro-presents">
-                                    <TypewriterText 
-                                        text="presents" 
-                                        speed={110} 
+                                    <TypewriterText
+                                        text="presents"
+                                        speed={110}
                                         soundSrc={typing}
                                     />
                                 </div>
@@ -517,6 +531,64 @@ function Home() {
                         {/* A soft golden‑blue glow near the horizon */}
                         <div className="horizon-glow"></div>
 
+                        {/* 1.5 Восходящая и заходящая луна из-за склона горы */}
+                        {showMoon && (
+                            <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="moon-svg">
+                                <defs>
+                                    {/* Мягкое свечение без резких границ */}
+                                    <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stopColor="#fff8bd" stopOpacity="0.45" />
+                                        <stop offset="50%" stopColor="#ffd454" stopOpacity="0.15" />
+                                        <stop offset="100%" stopColor="#ffd454" stopOpacity="0" />
+                                    </radialGradient>
+
+                                    {/* Основной тёплый лунный градиент */}
+                                    <radialGradient id="moonBody" cx="38%" cy="35%" r="65%">
+                                        <stop offset="0%" stopColor="#fffef0" />
+                                        <stop offset="65%" stopColor="#ffe875" />
+                                        <stop offset="92%" stopColor="#f2bf3d" />
+                                        <stop offset="100%" stopColor="#d99f26" />
+                                    </radialGradient>
+
+                                    {/* Закатный красновато-оранжевый оттенок при заходе к горизонту */}
+                                    <radialGradient id="moonSunsetGradient" cx="45%" cy="40%" r="60%">
+                                        <stop offset="0%" stopColor="#ff9e44" />
+                                        <stop offset="65%" stopColor="#e85d1a" />
+                                        <stop offset="100%" stopColor="#9e2a08" />
+                                    </radialGradient>
+
+                                    {/* Мягкие пятна морей без SVG-фильтров */}
+                                    <radialGradient id="mariaSoft" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stopColor="#9e6514" stopOpacity="0.28" />
+                                        <stop offset="70%" stopColor="#9e6514" stopOpacity="0.12" />
+                                        <stop offset="100%" stopColor="#9e6514" stopOpacity="0" />
+                                    </radialGradient>
+                                </defs>
+
+                                <g className={isMoonSetting ? 'moon-set-group' : 'moon-rise-group'}>
+                                    {/* Атмосферное гало */}
+                                    <circle cx="545" cy="112" r="85" fill="url(#moonHalo)" />
+
+                                    {/* Основной диск луны */}
+                                    <circle cx="545" cy="112" r="34" fill="url(#moonBody)" />
+
+                                    {/* Закатный оранжево-медный слой */}
+                                    <circle
+                                        className="moon-sunset-overlay"
+                                        cx="545"
+                                        cy="112"
+                                        r="34"
+                                        fill="url(#moonSunsetGradient)"
+                                    />
+
+                                    {/* Мягкие лунные моря (без filter и clipPath, чтобы не было пятен на горе) */}
+                                    <ellipse cx="534" cy="103" rx="11" ry="8" transform="rotate(-15 534 103)" fill="url(#mariaSoft)" />
+                                    <ellipse cx="554" cy="106" rx="9" ry="7" transform="rotate(20 554 106)" fill="url(#mariaSoft)" />
+                                    <ellipse cx="542" cy="123" rx="12" ry="7" transform="rotate(-8 542 123)" fill="url(#mariaSoft)" />
+                                </g>
+                            </svg>
+                        )}
+
                         <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="mountains-svg">
                             <defs>
                                 {/* The precise outline of the volcano for cropping shadows */}
@@ -527,14 +599,14 @@ function Home() {
                                 {/* Delicate volcanic graininess */}
                                 <filter id="basaltTexture" x="0%" y="0%" width="100%" height="100%">
                                     <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="8" result="noise" />
-                                    <feColorMatrix 
-                                        type="matrix" 
+                                    <feColorMatrix
+                                        type="matrix"
                                         values="0.33 0.33 0.33 0 0  
                                                 0.33 0.33 0.33 0 0  
                                                 0.33 0.33 0.33 0 0  
-                                                0    0    0    0.045 0" 
-                                        in="noise" 
-                                        result="monoNoise" 
+                                                0    0    0    0.045 0"
+                                        in="noise"
+                                        result="monoNoise"
                                     />
                                     <feComposite operator="in" in="monoNoise" in2="SourceGraphic" result="clippedNoise" />
                                     <feBlend mode="soft-light" in="SourceGraphic" in2="clippedNoise" />
@@ -591,67 +663,69 @@ function Home() {
                             <ellipse cx="420" cy="255" rx="580" ry="60" fill="rgba(220, 190, 130, 0.18)" filter="url(#mistBlur)" />
                             <ellipse cx="1060" cy="260" rx="520" ry="50" fill="rgba(160, 178, 205, 0.12)" filter="url(#mistBlur)" />
 
+
+
                             {/* 2. The distant ridges at the edges of the frame */}
-                            <path 
+                            <path
                                 fill="url(#distantMountains)"
-                                d="M0,254 L55,246 L115,251 L185,243 L265,254 L360,262 L1050,262 L1155,252 L1225,238 L1275,224 L1315,214 L1352,222 L1395,215 L1440,224 L1440,360 L0,360 Z" 
+                                d="M0,254 L55,246 L115,251 L185,243 L265,254 L360,262 L1050,262 L1155,252 L1225,238 L1275,224 L1315,214 L1352,222 L1395,215 L1440,224 L1440,360 L0,360 Z"
                             />
 
                             {/* 3. The main volcano with natural depressions extending from the very peaks to the base */}
                             <g clipPath="url(#volcanoClip)">
                                 {/* Основа горы */}
-                                <path 
+                                <path
                                     fill="url(#realVolcano)"
                                     filter="url(#basaltTexture)"
-                                    d="M180,285 Q310,268 415,235 L475,208 L525,178 L560,152 L582,142 L605,120 L622,124 L644,98 L658,104 L676,82 L690,88 L706,68 L718,74 L732,65 L746,75 L762,70 L780,92 L802,102 L826,126 L860,152 L912,188 L985,226 Q1100,264 1265,286 L1265,360 L180,360 Z" 
+                                    d="M180,285 Q310,268 415,235 L475,208 L525,178 L560,152 L582,142 L605,120 L622,124 L644,98 L658,104 L676,82 L690,88 L706,68 L718,74 L732,65 L746,75 L762,70 L780,92 L802,102 L826,126 L860,152 L912,188 L985,226 Q1100,264 1265,286 L1265,360 L180,360 Z"
                                 />
 
                                 {/* Blended chiaroscuro: each hollow begins at the depression and extends all the way to the ground */}
                                 <g filter="url(#slopeBlur)">
                                     {/* The left illuminated ridge (from peak 644.98 downwards) */}
-                                    <path 
+                                    <path
                                         fill="url(#starlightGradient)"
-                                        d="M644,98 L612,155 L545,215 L430,310 L515,310 L595,215 L644,145 Z" 
+                                        d="M644,98 L612,155 L545,215 L430,310 L515,310 L595,215 L644,145 Z"
                                     />
                                     {/* Central illuminated ridge (from peak 706.68 downwards) */}
-                                    <path 
+                                    <path
                                         fill="url(#starlightGradient)"
-                                        d="M706,68 L688,132 L652,205 L590,310 L645,310 L685,205 L708,130 Z" 
+                                        d="M706,68 L688,132 L652,205 L590,310 L645,310 L685,205 L708,130 Z"
                                     />
 
                                     {/* Shadow hollow from the saddle (690.88) */}
-                                    <path 
+                                    <path
                                         fill="url(#gullyShadow)"
-                                        d="M690,88 L665,155 L615,230 L545,310 L595,310 L650,230 L692,150 Z" 
+                                        d="M690,88 L665,155 L615,230 L545,310 L595,310 L650,230 L692,150 Z"
                                     />
                                     {/* The central hollow from the saddle (718.74) */}
-                                    <path 
+                                    <path
                                         fill="url(#gullyShadow)"
-                                        d="M718,74 L708,150 L692,230 L675,310 L725,310 L722,225 L722,145 Z" 
+                                        d="M718,74 L708,150 L692,230 L675,310 L725,310 L722,225 L722,145 Z"
                                     />
                                     {/* The right hollow from the saddle (746.75) */}
-                                    <path 
+                                    <path
                                         fill="url(#gullyShadow)"
-                                        d="M746,75 L765,150 L805,230 L865,310 L805,310 L768,225 L745,145 Z" 
+                                        d="M746,75 L765,150 L805,230 L865,310 L805,310 L768,225 L745,145 Z"
                                     />
                                     {/* The overall deep shadow of the right slope (from peak 762.70 to the edge) */}
-                                    <path 
+                                    <path
                                         fill="rgba(8, 9, 13, 0.55)"
-                                        d="M762,70 L815,142 L895,215 L1080,310 L920,310 L820,215 L762,135 Z" 
+                                        d="M762,70 L815,142 L895,215 L1080,310 L920,310 L820,215 L762,135 Z"
                                     />
                                 </g>
                             </g>
 
                             {/* 4. The foreground of the Atacama desert */}
-                            <path 
+                            <path
                                 fill="url(#atacamaSoil)"
-                                d="M0,272 Q130,258 275,274 T575,282 Q720,288 865,278 T1185,264 Q1315,258 1440,272 L1440,360 L0,360 Z" 
+                                d="M0,272 Q130,258 275,274 T575,282 Q720,288 865,278 T1185,264 Q1315,258 1440,272 L1440,360 L0,360 Z"
                             />
 
                             {/* 5. The nearby dark dunes */}
-                            <path 
+                            <path
                                 fill="#120d0a"
-                                d="M0,295 Q180,276 380,300 T820,304 Q1040,282 1240,286 T1440,294 L1440,360 L0,360 Z" 
+                                d="M0,295 Q180,276 380,300 T820,304 Q1040,282 1240,286 T1440,294 L1440,360 L0,360 Z"
                             />
 
                             {/* 5.5 The clear silhouette of a desert tree on the right */}
@@ -659,19 +733,19 @@ function Home() {
                                 <defs>
                                     {/* Filter for creating a ragged, natural edge on foliage */}
                                     <filter id="foliageEdge" x="-15%" y="-15%" width="130%" height="130%">
-                                        <feTurbulence 
-                                            type="fractalNoise" 
-                                            baseFrequency="0.14" 
-                                            numOctaves="4" 
-                                            seed="14" 
-                                            result="noise" 
+                                        <feTurbulence
+                                            type="fractalNoise"
+                                            baseFrequency="0.14"
+                                            numOctaves="4"
+                                            seed="14"
+                                            result="noise"
                                         />
-                                        <feDisplacementMap 
-                                            in="SourceGraphic" 
-                                            in2="noise" 
-                                            scale="9" 
-                                            xChannelSelector="R" 
-                                            yChannelSelector="G" 
+                                        <feDisplacementMap
+                                            in="SourceGraphic"
+                                            in2="noise"
+                                            scale="9"
+                                            xChannelSelector="R"
+                                            yChannelSelector="G"
                                         />
                                     </filter>
                                 </defs>
@@ -706,32 +780,32 @@ function Home() {
                                     "
                                 />
                                 <g className={`tree-crown ${isWindActive ? 'wind-sway' : ''}`}>
-                                {/* 2. A thin, light outline along the upper edge of the crown (a reflection of the sky for clarity) */}
-                                <g filter="url(#foliageEdge)" fill="#3b435e" opacity="0.55" transform="translate(-1, -1.5)">
-                                    <path d="M22,86 C20,66 48,54 74,56 C82,42 114,40 128,53 C154,50 182,63 178,82 C186,92 172,104 150,101 C134,107 108,104 96,98 C78,105 46,105 32,97 C16,96 14,89 22,86 Z" />
-                                </g>
+                                    {/* 2. A thin, light outline along the upper edge of the crown (a reflection of the sky for clarity) */}
+                                    <g filter="url(#foliageEdge)" fill="#3b435e" opacity="0.55" transform="translate(-1, -1.5)">
+                                        <path d="M22,86 C20,66 48,54 74,56 C82,42 114,40 128,53 C154,50 182,63 178,82 C186,92 172,104 150,101 C134,107 108,104 96,98 C78,105 46,105 32,97 C16,96 14,89 22,86 Z" />
+                                    </g>
 
-                                {/* 3. The main lacy silhouette of the foliage with a ragged edge */}
-                                <g filter="url(#foliageEdge)" fill="#090706">
-                                    {/* The main crown mass */}
-                                    <path d="M22,87 C20,67 48,55 74,57 C82,43 114,41 128,54 C154,51 182,64 178,83 C186,93 172,105 150,102 C134,108 108,105 96,99 C78,106 46,106 32,98 C16,97 14,90 22,87 Z" />
-                                    {/* Protruding lateral and upper clusters of branches */}
-                                    <ellipse cx="44" cy="76" rx="26" ry="12" />
-                                    <ellipse cx="104" cy="52" rx="30" ry="13" />
-                                    <ellipse cx="156" cy="75" rx="25" ry="11" />
-                                    <ellipse cx="74" cy="92" rx="22" ry="9" />
-                                    <ellipse cx="134" cy="91" rx="22" ry="9" />
-                                </g>
+                                    {/* 3. The main lacy silhouette of the foliage with a ragged edge */}
+                                    <g filter="url(#foliageEdge)" fill="#090706">
+                                        {/* The main crown mass */}
+                                        <path d="M22,87 C20,67 48,55 74,57 C82,43 114,41 128,54 C154,51 182,64 178,83 C186,93 172,105 150,102 C134,108 108,105 96,99 C78,106 46,106 32,98 C16,97 14,90 22,87 Z" />
+                                        {/* Protruding lateral and upper clusters of branches */}
+                                        <ellipse cx="44" cy="76" rx="26" ry="12" />
+                                        <ellipse cx="104" cy="52" rx="30" ry="13" />
+                                        <ellipse cx="156" cy="75" rx="25" ry="11" />
+                                        <ellipse cx="74" cy="92" rx="22" ry="9" />
+                                        <ellipse cx="134" cy="91" rx="22" ry="9" />
+                                    </g>
 
-                                {/* 4. Clear gaps in the night sky inside the crown (the openwork effect is as in the photo) */}
-                                <g filter="url(#foliageEdge)" fill="#161438">
-                                    <ellipse cx="64" cy="74" rx="7" ry="3.5" />
-                                    <ellipse cx="89" cy="63" rx="6" ry="3" />
-                                    <ellipse cx="121" cy="65" rx="7.5" ry="3.5" />
-                                    <ellipse cx="144" cy="76" rx="6" ry="3" />
-                                    <ellipse cx="78" cy="86" rx="5" ry="2.5" />
-                                    <ellipse cx="114" cy="84" rx="5.5" ry="2.5" />
-                                </g>
+                                    {/* 4. Clear gaps in the night sky inside the crown (the openwork effect is as in the photo) */}
+                                    <g filter="url(#foliageEdge)" fill="#161438">
+                                        <ellipse cx="64" cy="74" rx="7" ry="3.5" />
+                                        <ellipse cx="89" cy="63" rx="6" ry="3" />
+                                        <ellipse cx="121" cy="65" rx="7.5" ry="3.5" />
+                                        <ellipse cx="144" cy="76" rx="6" ry="3" />
+                                        <ellipse cx="78" cy="86" rx="5" ry="2.5" />
+                                        <ellipse cx="114" cy="84" rx="5.5" ry="2.5" />
+                                    </g>
                                 </g>
                             </g>
 
@@ -740,54 +814,54 @@ function Home() {
                                 <g className="atacama-bee">
                                     <defs>
                                         <radialGradient id="beeGlow" cx="50%" cy="50%" r="50%">
-                                        <stop offset="0%" stopColor="#ffe58f" stopOpacity="0.95" />
-                                        <stop offset="45%" stopColor="#ffaa00" stopOpacity="0.45" />
-                                        <stop offset="100%" stopColor="#ffaa00" stopOpacity="0" />
-                                    </radialGradient>
+                                            <stop offset="0%" stopColor="#ffe58f" stopOpacity="0.95" />
+                                            <stop offset="45%" stopColor="#ffaa00" stopOpacity="0.45" />
+                                            <stop offset="100%" stopColor="#ffaa00" stopOpacity="0" />
+                                        </radialGradient>
                                     </defs>
 
-                                <g className="bee-track">
-                            <g className="bee-bob">
-                            {/* Мягкий золотистый ореол вокруг пчелы */}
-                                <circle className="bee-glow-circle" cx="0" cy="0" r="18" fill="url(#beeGlow)" />
+                                    <g className="bee-track">
+                                        <g className="bee-bob">
+                                            {/* Мягкий золотистый ореол вокруг пчелы */}
+                                            <circle className="bee-glow-circle" cx="0" cy="0" r="18" fill="url(#beeGlow)" />
 
-                            {/* Трепещущие полупрозрачные крылышки */}
-                            <ellipse
-                                className="bee-wing-back"
-                                cx="-2"
-                                cy="-6"
-                                rx="6"
-                                ry="3"
-                                fill="#dce8ff"
-                                opacity="0.65"
-                            />
-                            <ellipse
-                                className="bee-wing-front"
-                                cx="1"
-                                cy="-5"
-                                rx="7"
-                                ry="3.5"
-                                fill="#ffffff"
-                                opacity="0.85"
-                            />
+                                            {/* Трепещущие полупрозрачные крылышки */}
+                                            <ellipse
+                                                className="bee-wing-back"
+                                                cx="-2"
+                                                cy="-6"
+                                                rx="6"
+                                                ry="3"
+                                                fill="#dce8ff"
+                                                opacity="0.65"
+                                            />
+                                            <ellipse
+                                                className="bee-wing-front"
+                                                cx="1"
+                                                cy="-5"
+                                                rx="7"
+                                                ry="3.5"
+                                                fill="#ffffff"
+                                                opacity="0.85"
+                                            />
 
-                            {/* Силуэт тельца с лёгкими полосками */}
-                            <ellipse cx="0" cy="0" rx="6.5" ry="4" fill="#1a1208" />
-                            <path
-                                d="M-2,-3.5 L-2,3.5 M1.5,-3.8 L1.5,3.8"
-                                stroke="#f5b82e"
-                                strokeWidth="1.4"
-                            />
-                            {/* Голова */}
-                                <circle cx="6.5" cy="-0.5" r="2.6" fill="#120c05" />
+                                            {/* Силуэт тельца с лёгкими полосками */}
+                                            <ellipse cx="0" cy="0" rx="6.5" ry="4" fill="#1a1208" />
+                                            <path
+                                                d="M-2,-3.5 L-2,3.5 M1.5,-3.8 L1.5,3.8"
+                                                stroke="#f5b82e"
+                                                strokeWidth="1.4"
+                                            />
+                                            {/* Голова */}
+                                            <circle cx="6.5" cy="-0.5" r="2.6" fill="#120c05" />
+                                        </g>
+                                    </g>
                                 </g>
-                            </g>
-                        </g>
                             )}
 
 
                             {/* 5.6 Взрослая лисица и два бегущих малыша */}
-                                                        {/* 5.6 Реалистичные андская лисица (кульпео) и два бегущих лисёнка */}
+                            {/* 5.6 Реалистичные андская лисица (кульпео) и два бегущих лисёнка */}
                             {showWildlife && (
                                 <g className="atacama-wildlife">
                                     <defs>
@@ -957,15 +1031,15 @@ function Home() {
                                                 opacity="0.88"
                                                 d="M36,19 L42,31 C54,27 72,27 92,34 C112,24 138,24 157,34"
                                             />
-                                         </g>
+                                        </g>
                                     </g>
-                                    
+
                                 </g>
                             )}
 
-                            <path 
+                            <path
                                 fill="#080605"
-                                d="M0,322 Q320,308 680,325 T1440,315 L1440,360 L0,360 Z" 
+                                d="M0,322 Q320,308 680,325 T1440,315 L1440,360 L0,360 Z"
                             />
                         </svg>
                     </div>
@@ -977,10 +1051,10 @@ function Home() {
             {showHud1 && (
                 <div className={`hud-message ${stage === 'hud-1-fade' ? 'hud-hidden' : ''}`}>
                     <div className="hud-line-1">
-                        <TypewriterText 
-                            text={message1} 
-                            speed={70} 
-                            hideCursorOnDone={true} 
+                        <TypewriterText
+                            text={message1}
+                            speed={70}
+                            hideCursorOnDone={true}
                             soundSrc={typewriter}
                         />
                     </div>
@@ -991,10 +1065,10 @@ function Home() {
             {showHud2 && (
                 <div className={`hud-message ${stage === 'hud-2-fade' ? 'hud-hidden' : ''}`}>
                     <div className="hud-line-2">
-                        <TypewriterText 
-                            text={message2} 
+                        <TypewriterText
+                            text={message2}
                             speed={70}
-                            soundSrc={typewriter} 
+                            soundSrc={typewriter}
                         />
                     </div>
                 </div>
@@ -1005,7 +1079,7 @@ function Home() {
                 <div className="falling-orb"></div>
             )}
 
-                        {/* 4: Flash */}
+            {/* 4: Flash */}
             {(stage === 'flash' || showRobot) && (
                 <div className="transform-flash"></div>
             )}
@@ -1044,9 +1118,9 @@ function Home() {
 
                     {/* center: robot */}
                     <div className="robot-container">
-                        <img 
-                            src={robot} 
-                            alt="Robot" 
+                        <img
+                            src={robot}
+                            alt="Robot"
                             className="robot-appear"
                         />
                     </div>

@@ -862,3 +862,74 @@ a {
         transform: rotate(0deg) skewX(0deg);
     }
 }
+
+.moon-rise-group {
+    animation: moonAscend 18s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes moonAscend {
+   0% {
+        transform: translate(-18px, 95px);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0px, 0px);
+        opacity: 1;
+    }
+}
+.moon-set-group {
+    animation: moonDescend 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+.moon-rise-group .moon-sunset-overlay {
+    animation: sunsetTintFadeOut 10s ease-out forwards;
+}
+.moon-set-group .moon-sunset-overlay {
+    animation: sunsetTintFadeIn 4.5s ease-in forwards;
+}
+@keyframes moonDescend {
+   0% {
+        transform: translate(0px, 0px);
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(22px, 105px);
+        opacity: 0;
+    }
+}
+@keyframes sunsetTintFadeOut {
+    0% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes sunsetTintFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0.92;
+    }
+}
+.moon-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mountains-svg {
+    z-index: 2;
+}
