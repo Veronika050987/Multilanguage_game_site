@@ -751,17 +751,17 @@ a {
 
 @keyframes beeFlyAcross {
     0% {
-        transform: translate(-40px, 215px) scale(1.4);
+        transform: translate(-40px, 210px) scale(1.3);
         opacity: 0;
     }
     7% {
         opacity: 1;
     }
-    /* Подлетает к центральной части экрана */
-    30% {
-        transform: translate(480px, 175px) scale(1.55);
+    /* Подлетает максимально близко к юзеру в центре экрана */
+    28% {
+        transform: translate(720px, 235px) scale(2.8);
     }
-    /* Подлетает к дереву справа (x ≈ 1180) */
+    /* Удаляется от камеры в сторону дерева справа (x ≈ 1160) */
     52% {
         transform: translate(1160px, 195px) scale(1.65);
     }
@@ -780,6 +780,7 @@ a {
     93% {
         opacity: 1;
     }
+    /* Улетает за правый край экрана */
     100% {
         transform: translate(1480px, 155px) scale(1.4);
         opacity: 0;
@@ -801,5 +802,63 @@ a {
     }
     100% {
         transform: scaleY(0.25) rotate(-18deg);
+    }
+}
+
+/* Усиление золотистого свечения в момент подлёта к центру экрана */
+.bee-glow-circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: beeGlowPulse 11s ease-in-out forwards;
+}
+
+@keyframes beeGlowPulse {
+    0% {
+        opacity: 0.45;
+        transform: scale(0.8);
+        filter: drop-shadow(0 0 4px rgba(255, 200, 60, 0.4));
+    }
+    28% {
+        opacity: 1;
+        transform: scale(1.65);
+        filter: drop-shadow(0 0 18px rgba(255, 215, 80, 0.95));
+    }
+    52% {
+        opacity: 0.7;
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 8px rgba(255, 190, 50, 0.6));
+    }
+    100% {
+        opacity: 0.45;
+        transform: scale(0.85);
+        filter: drop-shadow(0 0 4px rgba(255, 180, 40, 0.3));
+    }
+}
+
+.tree-crown {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    transition: transform 1.2s ease-out;
+}
+
+.tree-crown.wind-sway {
+    animation: crownWindSway 3.6s ease-in-out infinite;
+}
+
+@keyframes crownWindSway {
+    0% {
+        transform: rotate(0deg) skewX(0deg);
+    }
+    25% {
+        transform: rotate(1.8deg) skewX(-1.5deg);
+    }
+    55% {
+        transform: rotate(-0.6deg) skewX(0.5deg);
+    }
+    80% {
+        transform: rotate(1.3deg) skewX(-1deg);
+    }
+    100% {
+        transform: rotate(0deg) skewX(0deg);
     }
 }

@@ -363,18 +363,41 @@ function Home() {
     }, [isWindActive]);
 
     // Звук летящей пчелы перед зовом лисы
+        // Звук летящей пчелы с усилением громкости при подлёте к центру экрана
     useEffect(() => {
         if (stage !== 'bee-sound') return;
 
         const audio = new Audio(bee);
-        audio.volume = 0.55;
+        audio.volume = 0.2;
         audio.play().catch(() => {});
 
+        const startTime = Date.now();
+        const peakTime = 3080; // 28% от 11000 мс — момент максимального приближения к юзеру
+        const totalDuration = 11000;
+
+        const volumeInterval = setInterval(() => {
+            const elapsed = Date.now() - startTime;
+
+            if (elapsed <= peakTime) {
+                // Плавно нарастаем от 0.2 до 1.0 (максимум в центре экрана)
+                const progress = elapsed / peakTime;
+                audio.volume = Math.min(1, 0.2 + progress * 0.8);
+            } else if (elapsed <= totalDuration) {
+                // Плавно утихаем от 1.0 до 0.25 при удалении к дереву
+                const progress = (elapsed - peakTime) / (totalDuration - peakTime);
+                audio.volume = Math.max(0.25, 1 - progress * 0.75);
+            } else {
+                clearInterval(volumeInterval);
+            }
+        }, 50);
+
         return () => {
+            clearInterval(volumeInterval);
             audio.pause();
             audio.currentTime = 0;
         };
     }, [stage]);
+
 
     const handleOptionClick = (option) => {
         setSelectedOption(option);
@@ -682,7 +705,7 @@ function Home() {
                                         Z
                                     "
                                 />
-
+                                <g className={`tree-crown ${isWindActive ? 'wind-sway' : ''}`}>
                                 {/* 2. A thin, light outline along the upper edge of the crown (a reflection of the sky for clarity) */}
                                 <g filter="url(#foliageEdge)" fill="#3b435e" opacity="0.55" transform="translate(-1, -1.5)">
                                     <path d="M22,86 C20,66 48,54 74,56 C82,42 114,40 128,53 C154,50 182,63 178,82 C186,92 172,104 150,101 C134,107 108,104 96,98 C78,105 46,105 32,97 C16,96 14,89 22,86 Z" />
@@ -709,6 +732,7 @@ function Home() {
                                     <ellipse cx="78" cy="86" rx="5" ry="2.5" />
                                     <ellipse cx="114" cy="84" rx="5.5" ry="2.5" />
                                 </g>
+                                </g>
                             </g>
 
                             {/* 5.55 Пролетающая пчела с мягким ночным свечением */}
@@ -725,7 +749,7 @@ function Home() {
                                 <g className="bee-track">
                             <g className="bee-bob">
                             {/* Мягкий золотистый ореол вокруг пчелы */}
-                                <circle cx="0" cy="0" r="16" fill="url(#beeGlow)" />
+                                <circle className="bee-glow-circle" cx="0" cy="0" r="18" fill="url(#beeGlow)" />
 
                             {/* Трепещущие полупрозрачные крылышки */}
                             <ellipse
