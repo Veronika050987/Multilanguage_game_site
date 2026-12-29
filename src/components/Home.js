@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import robot from '../img/robot.png';
 import mouse from '../img/mouse.png';
 import typing from '../sounds/typing.mp3';
+import typewriter from '../sounds/typewriter.mp3';
 
 // text typing help
 function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete, soundSrc }) {
@@ -796,7 +797,12 @@ function Home() {
             {showHud1 && (
                 <div className={`hud-message ${stage === 'hud-1-fade' ? 'hud-hidden' : ''}`}>
                     <div className="hud-line-1">
-                        <TypewriterText text={message1} speed={70} hideCursorOnDone={true} />
+                        <TypewriterText 
+                            text={message1} 
+                            speed={70} 
+                            hideCursorOnDone={true} 
+                            soundSrc={typewriter}
+                        />
                     </div>
                 </div>
             )}
@@ -805,7 +811,11 @@ function Home() {
             {showHud2 && (
                 <div className={`hud-message ${stage === 'hud-2-fade' ? 'hud-hidden' : ''}`}>
                     <div className="hud-line-2">
-                        <TypewriterText text={message2} speed={70} />
+                        <TypewriterText 
+                            text={message2} 
+                            speed={70}
+                            soundSrc={typewriter} 
+                        />
                     </div>
                 </div>
             )}

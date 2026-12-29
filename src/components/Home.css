@@ -151,8 +151,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* font-family: 'Courier New', Courier, monospace; */
-    font-family: 'Roboto Condensed';
+    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Roboto Condensed'; */
     font-weight: bold;
     letter-spacing: 3px;
 }
@@ -209,8 +209,8 @@
     z-index: 10;
     max-width: 580px;
     text-align: left;
-    /* font-family: 'Courier New', Courier, monospace; */
-    font-family: 'Roboto Condensed';
+    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Roboto Condensed'; */
     font-size: 16px;
     line-height: 1.5;
     color: #7DF9FF;
@@ -604,7 +604,6 @@ a {
     cursor: none !important;
 }
 
-/* --- Анимация взрослой лисицы и двух лисят в пустыне Атакама --- */
 .atacama-wildlife {
     animation: wildlifeFadeIn 1s ease-out forwards;
 }
@@ -614,7 +613,7 @@ a {
     to { opacity: 1; }
 }
 
-/* Первый лисёнок: резвый бег вприпрыжку */
+/* 1st fox */
 .fox-pup-1-track {
     animation: pup1Run 10.5s linear forwards;
 }
@@ -625,7 +624,7 @@ a {
     animation: pupStrideLow 0.48s cubic-bezier(0.32, 0, 0.28, 1) infinite;
 }
 
-/* Второй лисёнок: бежит следом за первым */
+/* 2nd fox */
 .fox-pup-2-track {
     animation: pup2Run 10.5s linear forwards;
 }
@@ -704,8 +703,8 @@ a {
     color: #00f0ff;
     border: 2px solid #00f0ff;
     padding: 16px 32px;
-    /* font-family: 'Courier New', Courier, monospace; */
-    font-family: 'Roboto Condensed';
+    font-family: 'Courier New', Courier, monospace;
+    /* font-family: 'Roboto Condensed'; */
     font-size: 2rem;
     font-weight: bold;
     letter-spacing: 2px;
