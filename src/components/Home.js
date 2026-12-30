@@ -2,16 +2,16 @@ import './Home.css';
 import { useState, useEffect, useRef } from 'react';
 import robot from '../img/robot.png';
 import mouse from '../img/mouse.png';
-import typing from '../sounds/typing.mp3';
+import typing from '../sounds/typing.flac';
 import typewriter from '../sounds/typewriter.mp3';
-import mouse_sound from '../sounds/mouse_sound.mp3';
+import mouse_sound from '../sounds/mouse_sound.wav';
 import fox from '../sounds/fox.mp3';
 import mama from '../sounds/mama.mp3';
 import wind from '../sounds/wind.mp3';
-import bee from '../sounds/bee.mp3';
+import bee from '../sounds/bee.wav';
 
 // text typing help
-function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete, soundSrc }) {
+function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete, soundSrc, volume = 0.5 }) {
     const [displayedText, setDisplayedText] = useState('');
     const [isDone, setIsDone] = useState(false);
 
@@ -32,7 +32,7 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
         if (soundSrc) {
             audio = new Audio(soundSrc);
             audio.loop = true;
-            audio.volume = 0.5;// voulume from 0.0 till 1.0
+            audio.volume = volume;// voulume from 0.0 till 1.0
             audio.play().catch(() => {
                 //error
             });
@@ -64,7 +64,7 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
                 audio.currentTime = 0;
             }
         };
-    }, [text, speed, soundSrc]);
+    }, [text, speed, soundSrc, volume]);
 
     return (
         <span>
@@ -1056,6 +1056,7 @@ function Home() {
                             speed={70}
                             hideCursorOnDone={true}
                             soundSrc={typewriter}
+                            volume={1.0}
                         />
                     </div>
                 </div>
@@ -1069,6 +1070,7 @@ function Home() {
                             text={message2}
                             speed={70}
                             soundSrc={typewriter}
+                            volume={1.0}
                         />
                     </div>
                 </div>
