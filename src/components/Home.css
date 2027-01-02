@@ -1127,3 +1127,254 @@ a {
         filter: brightness(1.7);
     }
 }
+
+/* ================= ВИСКАЧА АТАКАМЫ (РЕАЛИСТИЧНАЯ ФИЗИКА) ================= */
+
+/* 1. Плавное горизонтальное перемещение при выходе (останавливается только в фазах контакта с землёй) */
+.viscacha-enter-x {
+    animation: viscachaMoveInX 5.5s linear forwards;
+}
+
+@keyframes viscachaMoveInX {
+    0% {
+        transform: translate(1135px, 265px) scale(1.05);
+        opacity: 0;
+    }
+    4% {
+        opacity: 1;
+    }
+    /* Прыжок 1 */
+    14% {
+        transform: translate(975px, 267px) scale(1.14);
+    }
+    18% {
+        transform: translate(975px, 267px) scale(1.14);
+    }
+    /* Прыжок 2 */
+    28% {
+        transform: translate(825px, 269px) scale(1.22);
+    }
+    32% {
+        transform: translate(825px, 269px) scale(1.22);
+    }
+    /* Прыжок 3 — остановка в центре */
+    40%, 100% {
+        transform: translate(700px, 270px) scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* Вертикальная баллистика (ease-out на взлёте, ease-in на падении + лёгкое приседание при касании земли) */
+.viscacha-hop-enter {
+    transform-box: fill-box;
+    transform-origin: 50% 95%;
+    animation: viscachaBallisticIn 5.5s forwards;
+}
+
+@keyframes viscachaBallisticIn {
+    0%, 4% {
+        transform: translateY(0px) scaleY(0.92) rotate(0deg);
+    }
+    /* Пик 1-го прыжка */
+    9% {
+        animation-timing-function: ease-in;
+        transform: translateY(-20px) scaleY(1.06) scaleX(1.05) rotate(-8deg);
+    }
+    /* Приземление 1 (лёгкая амортизация лапами) */
+    14% {
+        transform: translateY(1px) scaleY(0.9) scaleX(1.04) rotate(4deg);
+    }
+    18% {
+        animation-timing-function: ease-out;
+        transform: translateY(0px) scaleY(0.94) rotate(-2deg);
+    }
+    /* Пик 2-го прыжка */
+    23% {
+        animation-timing-function: ease-in;
+        transform: translateY(-16px) scaleY(1.05) scaleX(1.04) rotate(-6deg);
+    }
+    /* Приземление 2 */
+    28% {
+        transform: translateY(1px) scaleY(0.91) rotate(3deg);
+    }
+    32% {
+        animation-timing-function: ease-out;
+        transform: translateY(0px) scaleY(0.95) rotate(-1deg);
+    }
+    /* Пик 3-го короткого прыжка */
+    36% {
+        animation-timing-function: ease-in;
+        transform: translateY(-9px) scaleY(1.02) rotate(-4deg);
+    }
+    40% {
+        transform: translateY(1px) scaleY(0.93) rotate(2deg);
+    }
+    44%, 100% {
+        transform: translateY(0px) scaleY(1) rotate(0deg);
+    }
+}
+
+/* Движение задних лап при выходе */
+.viscacha-enter-x .viscacha-hind-leg {
+    transform-box: fill-box;
+    transform-origin: 35% 30%;
+    animation: hindLegEnter 5.5s ease-in-out forwards;
+}
+
+@keyframes hindLegEnter {
+    0%, 14%, 18%, 28%, 32%, 40%, 100% {
+        transform: rotate(0deg);
+    }
+    9%, 23% {
+        transform: rotate(28deg); /* Вытягивает задние лапы в прыжке */
+    }
+    36% {
+        transform: rotate(16deg);
+    }
+}
+
+/* Подёргивание уха в покое */
+.viscacha-ear-twitch {
+    transform-box: fill-box;
+    transform-origin: 25% 95%;
+    animation: earTwitchCycle 2.4s ease-in-out infinite;
+}
+
+@keyframes earTwitchCycle {
+    0%, 35%, 100% { transform: rotate(0deg); }
+    45% { transform: rotate(36deg); }
+    55% { transform: rotate(12deg); }
+    65% { transform: rotate(40deg); }
+    80% { transform: rotate(0deg); }
+}
+
+/* ================= ФАЗА 2: ИСПУГ И СТРЕМИТЕЛЬНЫЙ БЕГ (КАК НА 4-М ФОТО) ================= */
+
+.viscacha-flee-x {
+    animation: viscachaFleeMoveX 6s cubic-bezier(0.55, 0.05, 0.85, 0.35) forwards;
+}
+
+@keyframes viscachaFleeMoveX {
+    0%, 18% {
+        transform: translate(700px, 270px) scale(1.3); /* совпадает с финалом выхода! */
+        opacity: 1;
+    }
+    24% {
+        transform: translate(725px, 305px) scale(2.05);
+        opacity: 1;
+    }
+    30% {
+        transform: translate(765px, 355px) scale(3.4);
+        opacity: 1;
+    }
+    35%, 100% {
+        transform: translate(815px, 430px) scale(4.8);
+        opacity: 0;
+    }
+}
+
+.viscacha-side-hide {
+    animation: sideHideOnTurn 6s steps(1) forwards;
+}
+
+@keyframes sideHideOnTurn {
+    0%, 17% { opacity: 1; }
+    18%, 100% { opacity: 0; }
+}
+
+.viscacha-front-show {
+    opacity: 0;
+    animation: frontShowOnTurn 6s steps(1) forwards;
+}
+
+@keyframes frontShowOnTurn {
+    0%, 17% { opacity: 0; }
+    18%, 100% { opacity: 1; }
+}
+
+.viscacha-flee-x .viscacha-torso-group {
+    transform-box: fill-box;
+    transform-origin: 70% 85%;
+    animation: viscachaStandQuick 6s ease-out forwards;
+}
+@keyframes viscachaStandQuick {
+    0% { transform: rotate(0deg) translateY(0px); }
+    5%, 18% { transform: rotate(42deg) translate(3px, -5px); }
+    100% { transform: rotate(0deg); }
+}
+
+.viscacha-flee-x .viscacha-front-paws {
+    transform-box: fill-box;
+    transform-origin: top right;
+    animation: viscachaTuckQuick 6s ease-out forwards;
+}
+
+@keyframes viscachaTuckQuick {
+    0% { transform: rotate(0deg); }
+    5%, 18% { transform: rotate(-45deg) translate(-2px, -3px); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Упругие, синхронные скачки шиншиллы/вискачи (не бег кота, а прыжки!) */
+.viscacha-hop-flee {
+    transform-box: fill-box;
+    transform-origin: 50% 95%;
+    animation: viscachaChinchillaHop 0.32s infinite 1.08s;
+}
+
+@keyframes viscachaChinchillaHop {
+    /* 0%: Касание земли — приседает, сжимаясь перед новым толчком */
+    0% {
+        animation-timing-function: ease-out;
+        transform: translateY(3px) scaleY(0.82) scaleX(1.12);
+    }
+    /* 45%: Пик прыжка — вытягивается вверх, отрываясь от земли */
+    45% {
+        animation-timing-function: ease-in;
+        transform: translateY(-22px) scaleY(1.14) scaleX(0.92);
+    }
+    /* 88%: Возврат к земле перед амортизацией */
+    88% {
+        animation-timing-function: ease-out;
+        transform: translateY(0px) scaleY(0.95) scaleX(1.04);
+    }
+    /* 100%: Сжатие при приземлении */
+    100% {
+        transform: translateY(3px) scaleY(0.82) scaleX(1.12);
+    }
+}
+
+.viscacha-paw-left,
+.viscacha-paw-right {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: chinchillaFrontPawsSync 0.32s infinite 1.08s;
+}
+
+@keyframes chinchillaFrontPawsSync {
+    0%, 100% {
+        /* Приземление: лапки упираются в землю */
+        transform: translateY(1px) scaleY(0.85);
+    }
+    45% {
+        /* В полёте: обе лапки высоко поджаты к грудке */
+        transform: translateY(-8px) scaleY(0.7);
+    }
+}
+
+/* Обе задние лапы одновременно распрямляются в толчке при взлёте */
+.viscacha-front-hind-legs {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: chinchillaHindLegsSync 0.32s infinite 1.08s;
+}
+
+@keyframes chinchillaHindLegsSync {
+    0%, 100% {
+        transform: translateY(0px) scaleY(0.9);
+    }
+    30%, 55% {
+        /* В прыжке задние лапы отталкиваются вниз-в стороны */
+        transform: translateY(5px) scaleY(1.22);
+    }
+}

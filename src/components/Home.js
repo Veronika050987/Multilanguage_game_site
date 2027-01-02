@@ -430,6 +430,7 @@ function Home() {
 
     // Dialogue state
     const [dialogueStep, setDialogueStep] = useState('start');
+    const [showViscacha, setShowViscacha] = useState(false);
     const [isRobotDoneTyping, setIsRobotDoneTyping] = useState(false);
     const [selectedOption, setSelectedOption] = useState(null);
     const [isUserDoneTyping, setIsUserDoneTyping] = useState(false);
@@ -486,6 +487,9 @@ function Home() {
             setTimeout(() => setStage('hud-1-fade'), hud1FadeStart),
 
             setTimeout(() => setStage('bee-sound'), beeStart),
+
+            setTimeout(() => setShowViscacha(true), beeStart + 5500),
+            setTimeout(() => setShowViscacha(false), wildlifeStart),
             //mama fox
             setTimeout(() => setStage('fox-pre-sound'), foxPreSoundStart),
             //scene with foxes (no messages)
@@ -638,6 +642,7 @@ function Home() {
     const showHud2 = stage === 'hud-2' || stage === 'hud-2-fade';
     const showBee = stage === 'bee-sound';
     const showWildlife = stage === 'wildlife';
+    const isViscachaScared = stage === 'fox-pre-sound';
     const showMoon =
         stage !== 'black' &&
         stage !== 'intro-title' &&
@@ -1071,6 +1076,7 @@ function Home() {
                                 </g>
                             )}
 
+
                             {/* 5.6 2 foxes */}
                             {showWildlife && (
                                 <g className="atacama-wildlife">
@@ -1251,6 +1257,195 @@ function Home() {
                                 fill="#080605"
                                 d="M0,322 Q320,308 680,325 T1440,315 L1440,360 L0,360 Z"
                             />
+
+                            {/* 5.58 Пустынная вискача Атакамы */}
+                            {showViscacha && (
+                                <g className={`atacama-viscacha ${isViscachaScared ? 'viscacha-flee-x' : 'viscacha-enter-x'}`}>
+                                    <defs>
+                                        <linearGradient id="viscachaFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stopColor="#4e5266" />
+                                            <stop offset="45%" stopColor="#282630" />
+                                            <stop offset="100%" stopColor="#121014" />
+                                        </linearGradient>
+
+                                        <linearGradient id="viscachaBelly" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stopColor="#9aa4c7" />
+                                            <stop offset="60%" stopColor="#48495c" />
+                                            <stop offset="100%" stopColor="#1b1921" />
+                                        </linearGradient>
+
+                                        <filter id="viscachaFluff" x="-15%" y="-15%" width="130%" height="130%">
+                                            <feTurbulence
+                                                type="fractalNoise"
+                                                baseFrequency="0.32"
+                                                numOctaves="3"
+                                                seed="11"
+                                                result="furNoise"
+                                            />
+                                            <feDisplacementMap
+                                                in="SourceGraphic"
+                                                in2="furNoise"
+                                                scale="2.6"
+                                                xChannelSelector="R"
+                                                yChannelSelector="G"
+                                            />
+                                        </filter>
+                                    </defs>
+
+                                    <g className={isViscachaScared ? 'viscacha-hop-flee' : 'viscacha-hop-enter'}>
+
+                                        {/* ================= РАКУРС 1: БОКОВОЙ ПРОФИЛЬ (выход и стойка на задних лапках) ================= */}
+                                        <g className={isViscachaScared ? 'viscacha-side-hide' : ''}>
+                                            {/* Хвост */}
+                                            <g className="viscacha-tail" filter="url(#viscachaFluff)">
+                                                <path
+                                                    fill="url(#viscachaFur)"
+                                                    d="M58,36 C74,38 89,34 92,22 C94,14 85,11 80,15 C76,19 81,25 85,22 C84,28 74,32 57,32 Z"
+                                                />
+                                                <path
+                                                    fill="#9aa4c7"
+                                                    opacity="0.75"
+                                                    d="M88,13 C93,15 94,22 90,27 C88,23 88,18 88,13 Z"
+                                                />
+                                            </g>
+
+                                            {/* Задние лапы */}
+                                            <path
+                                                className="viscacha-hind-leg" filter="url(#viscachaFluff)"
+                                                fill="url(#viscachaFur)"
+                                                d="M44,33 C52,33 58,38 56,43 L36,43 C35,40 39,35 44,33 Z"
+                                            />
+
+                                                                                        {/* Туловище и голова */}
+                                            <g className="viscacha-torso-group">
+                                                {/* Пушистое туловище со светлым подшёрстком */}
+                                                <g filter="url(#viscachaFluff)">
+                                                    <path
+                                                        fill="#7a84a8"
+                                                        opacity="0.35"
+                                                        d="M20,24 C30,16 49,17 58,27 C62,33 60,42 49,43 L27,43 C19,42 18,31 20,24 Z"
+                                                    />
+                                                    <path
+                                                        fill="url(#viscachaFur)"
+                                                        d="M22,25 C31,18 48,19 56,28 C60,33 58,41 48,42 L28,42 C21,41 19,31 22,25 Z"
+                                                    />
+                                                    <path
+                                                        fill="url(#viscachaBelly)"
+                                                        opacity="0.85"
+                                                        d="M21,31 C23,38 32,42 44,41 C36,38 28,34 24,28 Z"
+                                                    />
+                                                </g>
+
+                                                <path
+                                                    className="viscacha-front-paws"
+                                                    fill="#8c96b8"
+                                                    d="M24,34 L17,41 L20,42 L27,36 Z"
+                                                />
+
+                                                {/* Голова и уши */}
+                                                <g className="viscacha-head">
+                                                    <g filter="url(#viscachaFluff)">
+                                                        <path
+                                                            fill="url(#viscachaFur)"
+                                                            d="M13,22 C15,17 24,16 29,20 C32,24 30,30 24,31 L14,30 C11,29 11,25 13,22 Z"
+                                                        />
+                                                        <path
+                                                            fill="url(#viscachaBelly)"
+                                                            opacity="0.9"
+                                                            d="M13,27 C16,30 23,31 27,28 C23,27 17,26 13,27 Z"
+                                                        />
+                                                    </g>
+                                                    <ellipse cx="18.5" cy="22" rx="2" ry="1.5" fill="#06070a" />
+                                                    <circle cx="18" cy="21.5" r="0.6" fill="#e6f7ff" />
+                                                    <circle cx="12.5" cy="25.5" r="1.1" fill="#0a090d" />
+                                                    <path
+                                                        stroke="#aebbe0"
+                                                        strokeWidth="0.6"
+                                                        opacity="0.65"
+                                                        fill="none"
+                                                        d="M13,26 L5,25 M13,27 L6,28"
+                                                    />
+                                                    <path fill="#2d2b38" filter="url(#viscachaFluff)" d="M22,18 C21,10 23,4 25,4 C27,4 27,11 25,18 Z" />
+                                                    <g className="viscacha-ear-twitch" filter="url(#viscachaFluff)">
+                                                        <path fill="url(#viscachaFur)" d="M25,18 C26,10 29,4 31,5 C33,6 31,13 28,19 Z" />
+                                                        <path fill="none" stroke="#b8c6eb" strokeWidth="0.9" opacity="0.85" d="M26,17 C27,10 29.5,5 31,5" />
+                                                    </g>
+                                                </g>
+
+                                                <path fill="none" stroke="#b8c6eb" strokeWidth="1.2" opacity="0.8" filter="url(#viscachaFluff)" d="M25,18 C35,17 48,19 56,28" />
+                                            </g>
+                                        </g>
+
+                                        {/* ================= РАКУРС 2: ВИД СПЕРЕДИ / АНФАС (пушистый шарик в прыжке) ================= */}
+                                        {isViscachaScared && (
+                                            <g className="viscacha-front-show">
+                                                {/* Поднятый вверх за спиной кончик хвоста */}
+                                                <path
+                                                    fill="#3a3d52"
+                                                    filter="url(#viscachaFluff)"
+                                                    d="M36,16 C37,8 43,6 44,12 C45,16 41,19 37,19 Z"
+                                                />
+
+                                                {/* Широкие задние лапы по бокам при толчке */}
+                                                <path
+                                                    className="viscacha-front-hind-legs"
+                                                    fill="#1e1c24"
+                                                    filter="url(#viscachaFluff)"
+                                                    d="M20,34 C15,35 13,40 16,42 L24,42 Z M44,34 C49,35 51,40 48,42 L40,42 Z"
+                                                />
+
+                                                {/* Округлое пушистое туловище анфас с подшёрстком */}
+                                                <g filter="url(#viscachaFluff)">
+                                                    <ellipse cx="32" cy="30" rx="14.5" ry="12" fill="#7a84a8" opacity="0.32" />
+                                                    <ellipse cx="32" cy="30" rx="13" ry="11" fill="url(#viscachaFur)" />
+                                                    <ellipse cx="32" cy="32" rx="8.5" ry="7.5" fill="url(#viscachaBelly)" opacity="0.9" />
+                                                </g>
+
+                                                {/* Передние лапки в прыжке */}
+                                                <ellipse className="viscacha-paw-left" cx="25" cy="40" rx="3.2" ry="4.5" fill="#9aa4c7" />
+                                                <ellipse className="viscacha-paw-right" cx="39" cy="40" rx="3.2" ry="4.5" fill="#9aa4c7" />
+
+                                                {/* Пушистая голова и щёчки анфас */}
+                                                <g filter="url(#viscachaFluff)">
+                                                    <ellipse cx="32" cy="21" rx="9.5" ry="8" fill="url(#viscachaFur)" />
+                                                    <ellipse cx="27.5" cy="24" rx="3.5" ry="2.5" fill="url(#viscachaBelly)" opacity="0.85" />
+                                                    <ellipse cx="36.5" cy="24" rx="3.5" ry="2.5" fill="url(#viscachaBelly)" opacity="0.85" />
+                                                </g>
+
+                                                {/* Два больших глаза с лунным бликом */}
+                                                <circle cx="27" cy="20" r="1.8" fill="#050608" />
+                                                <circle cx="26.5" cy="19.5" r="0.6" fill="#ffffff" />
+                                                <circle cx="37" cy="20" r="1.8" fill="#050608" />
+                                                <circle cx="36.5" cy="19.5" r="0.6" fill="#ffffff" />
+
+                                                {/* Носик и длинные усы в стороны */}
+                                                <ellipse cx="32" cy="23.5" rx="1.6" ry="1.1" fill="#0a090d" />
+                                                <path
+                                                    stroke="#c5d2f5"
+                                                    strokeWidth="0.65"
+                                                    opacity="0.75"
+                                                    fill="none"
+                                                    d="M29,24 L18,22 M29,25 L19,26 M35,24 L46,22 M35,25 L45,26"
+                                                />
+
+                                                {/* Два длинных пушистых уха V-образно вверх */}
+                                                <g filter="url(#viscachaFluff)">
+                                                    <path fill="url(#viscachaFur)" d="M26,15 C22,7 20,2 23,2 C26,2 28,8 29,14 Z" />
+                                                    <path fill="none" stroke="#b8c6eb" strokeWidth="0.9" d="M23,2 C21,4 22,9 26,15" />
+
+                                                    <path fill="url(#viscachaFur)" d="M38,15 C42,7 44,2 41,2 C38,2 36,8 35,14 Z" />
+                                                    <path fill="none" stroke="#b8c6eb" strokeWidth="0.9" d="M41,2 C43,4 42,9 38,15" />
+                                                </g>
+
+                                                {/* Лунный блик на макушке */}
+                                                <path fill="none" stroke="#b8c6eb" strokeWidth="1.2" opacity="0.8" filter="url(#viscachaFluff)" d="M25,14 C29,12 35,12 39,14" />
+                                            </g>
+                                        )}
+
+                                    </g>
+                                </g>
+                            )}
+
                         </svg>
                     </div>
 
