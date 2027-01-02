@@ -934,7 +934,7 @@ a {
     z-index: 2;
 }
 
-/* --- ЭФФЕКТ СЛОМАННОЙ ПЛАТЫ НА СТАРТОВОМ ЭКРАНЕ --- */
+/* --- ДЕТАЛИЗИРОВАННАЯ СБОЯЩАЯ ПЛАТА НА СТАРТОВОМ ЭКРАНЕ --- */
 .circuit-layer {
     position: absolute;
     inset: 0;
@@ -943,96 +943,118 @@ a {
     z-index: 1;
 }
 
-/* Гарантируем, что кнопка всегда поверх платы и не перекрывается */
+.unified-pcb-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Поле с кнопкой всегда чистое и поверх платы */
 .start-protocol-btn {
     position: relative;
-    z-index: 10;
-    background: rgba(7, 11, 22, 0.94);
+    z-index: 15;
+    background: rgba(5, 7, 15, 0.96);
+    box-shadow: 
+        0 0 40px 25px #05050a,
+        0 0 18px rgba(0, 240, 255, 0.35),
+        inset 0 0 12px rgba(0, 240, 255, 0.2);
 }
-
-.circuit-cluster {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    animation: clusterLifeCycle 3.4s ease-in-out forwards;
-}
-
-.circuit-svg {
-    overflow: visible;
-}
-
-/* Базовая полупрозрачная дорожка платы */
-.circuit-base-trace {
+/* Статичные дорожки единой платы */
+.pcb-tracks-cyan path {
     fill: none;
-    stroke: var(--circuit-color);
-    stroke-width: 1.8;
-    opacity: 0.22;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* Бегущий электрический импульс */
-.circuit-pulse-trace {
-    fill: none;
-    stroke: var(--circuit-color);
+    stroke: #0099dd;
     stroke-width: 3;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 45 220;
-    stroke-dashoffset: 265;
-    filter: drop-shadow(0 0 6px var(--circuit-glow)) drop-shadow(0 0 12px var(--circuit-color));
-    animation: electricPulse 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    opacity: 0.55;
 }
 
-/* Контактные точки и чипы */
-.circuit-node {
-    fill: #05050a;
-    stroke: var(--circuit-color);
-    stroke-width: 2;
+.pcb-tracks-purple path {
+    fill: none;
+    stroke: #9b30ff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     opacity: 0.6;
 }
-
-.pulse-node {
-    fill: var(--circuit-color);
-    filter: drop-shadow(0 0 8px var(--circuit-glow));
-    animation: nodeFlash 1.6s ease-in-out infinite;
+/* Бегущие электрические импульсы */
+.pcb-pulse {
+    fill: none;
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 55 240;
+    stroke-dashoffset: 295;
+    animation: pcbPulseRun 1.4s linear infinite;
 }
 
-.circuit-chip {
-    fill: rgba(10, 16, 30, 0.9);
-    stroke: var(--circuit-color);
-    stroke-width: 1.8;
-    filter: drop-shadow(0 0 6px var(--circuit-glow));
+.pcb-pulse.delay-1 {
+    animation-delay: 0.45s;
 }
 
-/* Плавное появление и затухание участка платы */
-@keyframes clusterLifeCycle {
+.cyan-pulse {
+    stroke: #66f7ff;
+    filter: drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 12px #00b8ff);
+}
+.purple-pulse {
+    stroke: #e08aff;
+    filter: drop-shadow(0 0 6px #b829ff) drop-shadow(0 0 12px #8a2be2);
+}
+
+/* Переходные отверстия */
+.pcb-via-cyan {
+    fill: #051633;
+    stroke: #00d9ff;
+    stroke-width: 2.5;
+}
+
+.pcb-via-purple {
+    fill: #051633;
+    stroke: #b84dff;
+    stroke-width: 2.5;
+}
+
+.pcb-flash {
+    animation: viaPulseGlow 1s ease-in-out infinite alternate;
+}
+
+/* Фиолетовые микрочипы */
+.pcb-main-chip {
+    fill: #a938ff;
+    stroke: #d99bff;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 10px rgba(169, 56, 255, 0.85));
+}
+
+/* Плавное проявление и затухание сектора в маске */
+.sector-mask-rect {
+    animation: sectorMaskFade 2.6s ease-in-out forwards;
+}
+
+@keyframes sectorMaskFade {
     0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.92);
-    }
-    15% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    75% {
-        opacity: 0.9;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1.03);
-    }
-}
-
-/* Движение импульса по дорожке */
-@keyframes electricPulse {
-    0% {
-        stroke-dashoffset: 265;
         opacity: 0;
     }
     20% {
         opacity: 1;
     }
-    80% {
+    75% {
+        opacity: 0.95;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes pcbPulseRun {
+    0% {
+        stroke-dashoffset: 295;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
         opacity: 1;
     }
     100% {
@@ -1041,51 +1063,48 @@ a {
     }
 }
 
-/* Вспышка контакта при приходе импульса */
-@keyframes nodeFlash {
-    0%, 55%, 100% {
-        opacity: 0.3;
-        transform: scale(0.9);
+@keyframes viaPulseGlow {
+    0% {
+        fill: #051633;
+        filter: none;
     }
-    75% {
-        opacity: 1;
-        transform: scale(1.35);
+    100% {
+        fill: #ffffff;
+        filter: drop-shadow(0 0 8px #66f7ff);
     }
 }
 
-/* Эффект короткого замыкания / сбоя видеокарты */
-.circuit-broken .circuit-svg {
-    animation: gpuGlitch 2.2s infinite steps(1);
+/* Эффект короткого замыкания / артефакта видеокарты на активном секторе */
+.pcb-sector-glitch {
+    animation: sectorGpuGlitch 1.6s infinite steps(1);
 }
 
-@keyframes gpuGlitch {
+@keyframes sectorGpuGlitch {
     0%, 100% {
-        transform: translate(0, 0);
         opacity: 1;
+        filter: none;
     }
     18% {
-        transform: translate(-4px, 2px);
-        opacity: 0.35;
+        opacity: 0.25;
+        filter: hue-rotate(45deg) brightness(1.5);
     }
-    20% {
-        transform: translate(5px, -2px);
+    21% {
+        opacity: 1;
+        filter: hue-rotate(-30deg);
+    }
+    24% {
+        filter: none;
+    }
+    55% {
+        opacity: 0.1;
+    }
+    58% {
         opacity: 1;
     }
-    22% {
-        transform: translate(0, 0);
+    82% {
+        filter: brightness(1.7) contrast(1.4);
     }
-    54% {
-        opacity: 0.15;
-    }
-    56% {
-        opacity: 1;
-    }
-    81% {
-        transform: translate(3px, 1px) skewX(6deg);
-        opacity: 0.6;
-    }
-    83% {
-        transform: translate(0, 0) skewX(0deg);
-        opacity: 1;
+    85% {
+        filter: none;
     }
 }

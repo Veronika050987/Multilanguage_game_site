@@ -74,145 +74,232 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
     );
 }
 
-// Генератор сбоящей электронной платы для стартового экрана
+// Детализированная сбоящая плата в стиле референса (голубой + фиолетовый неон)
+// Единая цельная плата на весь экран, проявляющаяся случайными секторами вокруг кнопки
 function GlitchCircuitBoard() {
-    const [clusters, setClusters] = useState([]);
+    // Сетка 6 колонок x 4 ряда = 24 сектора единой платы
+    const COLS = 6;
+    const ROWS = 4;
+    const [activeSectors, setActiveSectors] = useState({});
 
     useEffect(() => {
-        const generateCluster = () => {
-            // Выбираем одну из 4 безопасных зон вокруг центральной кнопки
-            const zones = [
-                { xMin: 2, xMax: 24, yMin: 5, yMax: 85 },   // Левый край
-                { xMin: 74, xMax: 95, yMin: 5, yMax: 85 },  // Правый край
-                { xMin: 25, xMax: 72, yMin: 4, yMax: 28 },  // Верх над кнопкой
-                { xMin: 25, xMax: 72, yMin: 68, yMax: 90 }  // Низ под кнопкой
-            ];
+        // Центральные сектора (колонки 2 и 3 в рядах 1 и 2) — зона кнопки, они всегда выключены
+        const buttonSafeZone = new Set(['2-1', '3-1', '2-2', '3-2']);
 
-            const zone = zones[Math.floor(Math.random() * zones.length)];
-            const baseX = Math.floor(Math.random() * (zone.xMax - zone.xMin) + zone.xMin);
-            const baseY = Math.floor(Math.random() * (zone.yMax - zone.yMin) + zone.yMin);
+        const availableKeys = [];
+        for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+                const key = `${c}-${r}`;
+                if (!buttonSafeZone.has(key)) {
+                    availableKeys.push(key);
+                }
+            }
+        }
 
-            // Цвета как на ваших примерах: голубой неон, оранжевый, фиолетовый и сбойный красный
-            const palettes = [
-                { main: '#00f0ff', glow: 'rgba(0, 240, 255, 0.85)' },
-                { main: '#ff7b00', glow: 'rgba(255, 123, 0, 0.85)' },
-                { main: '#b829ff', glow: 'rgba(184, 41, 255, 0.85)' },
-                { main: '#ff2a5f', glow: 'rgba(255, 42, 95, 0.9)' } // сбойный импульс
-            ];
-            const palette = palettes[Math.floor(Math.random() * palettes.length)];
-            const isBroken = Math.random() > 0.45; // 55% шанс, что узел будет «коротить»
+        const triggerSector = () => {
+            const randomKey = availableKeys[Math.floor(Math.random() * availableKeys.length)];
+            const isBroken = Math.random() > 0.4; // 60% шанс сбоя видеокарты на секторе
+            const duration = 2200 + Math.floor(Math.random() * 1400);
 
-            // Генерируем 3-5 дорожек платы с поворотами под 45° и 90°
-            const traceCount = Math.floor(Math.random() * 3) + 3;
-            const traces = Array.from({ length: traceCount }).map((_, idx) => {
-                const offset = idx * 14;
-                const dirX = Math.random() > 0.5 ? 1 : -1;
-                const dirY = Math.random() > 0.5 ? 1 : -1;
+            setActiveSectors((prev) => ({
+                ...prev,
+                [randomKey]: {
+                    id: Date.now() + Math.random(),
+                    isBroken
+                }
+            }));
 
-                const len1 = (Math.floor(Math.random() * 4) + 3) * 15;
-                const diag = (Math.floor(Math.random() * 3) + 2) * 15;
-                const len2 = (Math.floor(Math.random() * 4) + 2) * 15;
-
-                const x0 = 150 + offset * 0.5;
-                const y0 = 150 + offset * 0.5;
-                const x1 = x0 + len1 * dirX;
-                const y1 = y0;
-                const x2 = x1 + diag * dirX;
-                const y2 = y1 + diag * dirY;
-                const x3 = x2 + len2 * dirX;
-                const y3 = y2;
-
-                return {
-                    d: `M ${x0} ${y0} L ${x1} ${y1} L ${x2} ${y2} L ${x3} ${y3}`,
-                    endX: x3,
-                    endY: y3,
-                    startX: x0,
-                    startY: y0,
-                    delay: `${(idx * 0.18).toFixed(2)}s`,
-                    hasChip: idx === 0 && Math.random() > 0.4
-                };
-            });
-
-            const id = Date.now() + Math.random();
-            const newCluster = { id, baseX, baseY, palette, isBroken, traces };
-
-            setClusters((prev) => [...prev.slice(-6), newCluster]);
-
-            // Удаляем фрагмент платы после затухания
             setTimeout(() => {
-                setClusters((prev) => prev.filter((item) => item.id !== id));
-            }, 3400);
+                setActiveSectors((prev) => {
+                    const copy = { ...prev };
+                    delete copy[randomKey];
+                    return copy;
+                });
+            }, duration);
         };
 
-        // Сразу создаем пару фрагментов при загрузке
-        generateCluster();
-        setTimeout(generateCluster, 400);
+        // Запускаем сразу несколько секторов при старте
+        triggerSector();
+        setTimeout(triggerSector, 200);
+        setTimeout(triggerSector, 400);
 
-        // Регулярно добавляем новые случайные участки платы
-        const interval = setInterval(() => {
-            generateCluster();
-        }, 750);
-
+        const interval = setInterval(triggerSector, 450);
         return () => clearInterval(interval);
     }, []);
 
+    // Генерируем бесшовные тайлы единой платы 200x200 (входы на x=50,100,150 и y=50,100,150 совпадают на всех краях!)
+    const renderTile = (c, r) => {
+        const type = (c * 3 + r * 5) % 3;
+        return (
+            <g transform={`translate(${c * 200}, ${r * 200})`}>
+                {/* Единый тёмно-синий текстолит */}
+                <rect width="200" height="200" fill="#051633" />
+
+                {type === 0 && (
+                    <>
+                        {/* Микрочип с ножками и отходящие шины к краям тайла */}
+                        <g className="pcb-tracks-cyan">
+                            <path d="M 0 50 L 50 50 L 72 72" />
+                            <path d="M 0 100 L 72 100" />
+                            <path d="M 128 100 L 200 100" />
+                            <path d="M 100 0 L 100 72" />
+                            <path d="M 100 128 L 100 200" />
+                            <path d="M 128 128 L 150 150 L 200 150" />
+                        </g>
+                        <g className="pcb-tracks-purple">
+                            <path d="M 0 150 L 45 150 L 75 120" />
+                            <path d="M 150 0 L 150 45 L 125 70" />
+                            <path d="M 50 200 L 50 165 L 82 133" />
+                        </g>
+
+                        {/* Бегущие импульсы */}
+                        <path d="M 0 50 L 50 50 L 72 72" className="pcb-pulse cyan-pulse" />
+                        <path d="M 128 100 L 200 100" className="pcb-pulse cyan-pulse delay-1" />
+                        <path d="M 0 150 L 45 150 L 75 120" className="pcb-pulse purple-pulse" />
+
+                        {/* SMD резисторы */}
+                        <rect x="26" y="72" width="7" height="14" rx="1.5" fill="#d8ecff" />
+                        <rect x="37" y="72" width="7" height="14" rx="1.5" fill="#d8ecff" />
+
+                        {/* Фиолетовый чип */}
+                        <g transform="translate(76, 76)">
+                            <path d="M 10 -6 L 10 0 M 18 -6 L 18 0 M 26 -6 L 26 0 M 34 -6 L 34 0" stroke="#7de8ff" strokeWidth="2" />
+                            <path d="M 10 48 L 10 54 M 18 48 L 18 54 M 26 48 L 26 54 M 34 48 L 34 54" stroke="#7de8ff" strokeWidth="2" />
+                            <path d="M -6 10 L 0 10 M -6 18 L 0 18 M -6 26 L 0 26 M -6 34 L 0 34" stroke="#7de8ff" strokeWidth="2" />
+                            <path d="M 48 10 L 54 10 M 48 18 L 54 18 M 48 26 L 54 26 M 48 34 L 54 34" stroke="#7de8ff" strokeWidth="2" />
+                            <rect width="48" height="48" rx="4" className="pcb-main-chip" />
+                            <circle cx="10" cy="10" r="2.5" fill="#4b147a" />
+                        </g>
+                    </>
+                )}
+
+                {type === 1 && (
+                    <>
+                        {/* Диагональная магистраль (стыкуется со всеми соседями на 50, 100, 150) */}
+                        <g className="pcb-tracks-cyan">
+                            <path d="M 0 50 L 40 50 L 90 100 L 200 100" />
+                            <path d="M 0 100 L 35 100 L 85 150 L 200 150" />
+                            <path d="M 100 0 L 100 45 L 150 95 L 150 200" />
+                            <path d="M 50 0 L 50 30 L 70 50" />
+                        </g>
+                        <g className="pcb-tracks-purple">
+                            <path d="M 0 150 L 30 150 L 80 200" />
+                            <path d="M 150 0 L 150 40 L 200 90" />
+                            <path d="M 50 200 L 50 175 L 25 150" />
+                        </g>
+
+                        {/* Бегущие импульсы */}
+                        <path d="M 0 50 L 40 50 L 90 100 L 200 100" className="pcb-pulse cyan-pulse" />
+                        <path d="M 100 0 L 100 45 L 150 95 L 150 200" className="pcb-pulse cyan-pulse delay-1" />
+                        <path d="M 150 0 L 150 40 L 200 90" className="pcb-pulse purple-pulse" />
+
+                        {/* Овальные контактные площадки */}
+                        <g fill="#00bfff" opacity="0.85">
+                            <rect x="115" y="118" width="7" height="20" rx="3.5" />
+                            <rect x="127" y="118" width="7" height="20" rx="3.5" />
+                            <rect x="139" y="118" width="7" height="20" rx="3.5" />
+                        </g>
+
+                        <circle cx="70" cy="50" r="4.5" className="pcb-via-cyan pcb-flash" />
+                        <circle cx="25" cy="150" r="4.5" className="pcb-via-purple pcb-flash" />
+                    </>
+                )}
+
+                {type === 2 && (
+                    <>
+                        {/* Узел разводки и переходных отверстий */}
+                        <g className="pcb-tracks-cyan">
+                            <path d="M 0 100 L 65 100 L 100 65 L 100 0" />
+                            <path d="M 200 150 L 135 150 L 100 185 L 100 200" />
+                            <path d="M 50 0 L 50 65 L 0 115" />
+                            <path d="M 150 200 L 150 135 L 200 85" />
+                        </g>
+                        <g className="pcb-tracks-purple">
+                            <path d="M 0 50 L 85 50 L 135 100 L 200 100" />
+                            <path d="M 150 0 L 150 65 L 115 100 L 85 100 L 50 135 L 50 200" />
+                        </g>
+
+                        {/* Импульсы */}
+                        <path d="M 0 50 L 85 50 L 135 100 L 200 100" className="pcb-pulse purple-pulse" />
+                        <path d="M 0 100 L 65 100 L 100 65 L 100 0" className="pcb-pulse cyan-pulse delay-1" />
+                        <path d="M 200 150 L 135 150 L 100 185 L 100 200" className="pcb-pulse cyan-pulse" />
+
+                        {/* Фиолетовый прямоугольный контроллер */}
+                        <rect x="82" y="88" width="36" height="24" rx="3" className="pcb-main-chip" />
+                        <circle cx="40" cy="135" r="4.5" className="pcb-via-cyan pcb-flash" />
+                        <circle cx="160" cy="65" r="4.5" className="pcb-via-purple pcb-flash" />
+                    </>
+                )}
+            </g>
+        );
+    };
+
+    const tiles = [];
+    for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+            tiles.push({ c, r, key: `${c}-${r}` });
+        }
+    }
+
     return (
         <div className="circuit-layer" aria-hidden="true">
-            {clusters.map((cluster) => (
-                <div
-                    key={cluster.id}
-                    className={`circuit-cluster ${cluster.isBroken ? 'circuit-broken' : ''}`}
-                    style={{
-                        left: `${cluster.baseX}%`,
-                        top: `${cluster.baseY}%`,
-                        '--circuit-color': cluster.palette.main,
-                        '--circuit-glow': cluster.palette.glow
-                    }}
-                >
-                    <svg width="300" height="300" viewBox="0 0 300 300" className="circuit-svg">
-                        {cluster.traces.map((trace, i) => (
-                            <g key={i}>
-                                {/* Тусклая подложка медной дорожки */}
-                                <path
-                                    d={trace.d}
-                                    className="circuit-base-trace"
-                                />
-                                {/* Яркий бегущий импульс */}
-                                <path
-                                    d={trace.d}
-                                    className="circuit-pulse-trace"
-                                    style={{ animationDelay: trace.delay }}
-                                />
-                                {/* Контактные площадки на концах */}
-                                <circle
-                                    cx={trace.startX}
-                                    cy={trace.startY}
-                                    r="3.5"
-                                    className="circuit-node"
-                                />
-                                <circle
-                                    cx={trace.endX}
-                                    cy={trace.endY}
-                                    r="4.5"
-                                    className="circuit-node pulse-node"
-                                    style={{ animationDelay: trace.delay }}
-                                />
-                                {/* Микрочип на плате */}
-                                {trace.hasChip && (
+            <svg
+                viewBox={`0 0 ${COLS * 200} ${ROWS * 200}`}
+                preserveAspectRatio="xMidYMid slice"
+                className="unified-pcb-svg"
+            >
+                <defs>
+                    {/* Размытие для мягких краёв проявляющихся секторов */}
+                    <filter id="sectorSoftEdge" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="16" />
+                    </filter>
+
+                    {/* Маска, в которой загораются только активные в данный момент сектора */}
+                    <mask id="activeSectorsMask">
+                        <rect width={COLS * 200} height={ROWS * 200} fill="#000000" />
+                        <g filter="url(#sectorSoftEdge)">
+                            {tiles.map(({ c, r, key }) => {
+                                const active = activeSectors[key];
+                                if (!active) return null;
+                                return (
                                     <rect
-                                        x={trace.startX - 12}
-                                        y={trace.startY - 12}
-                                        width="24"
-                                        height="24"
-                                        rx="3"
-                                        className="circuit-chip"
+                                        key={active.id}
+                                        x={c * 200 + 8}
+                                        y={r * 200 + 8}
+                                        width="184"
+                                        height="184"
+                                        rx="28"
+                                        fill="#ffffff"
+                                        className="sector-mask-rect"
                                     />
-                                )}
+                                );
+                            })}
+                        </g>
+                    </mask>
+                </defs>
+
+                {/* Слой 1: Едва заметный контур всей единой платы в темноте */}
+                <g opacity="0.06">
+                    {tiles.map(({ c, r, key }) => (
+                        <g key={'dim-' + key}>{renderTile(c, r)}</g>
+                    ))}
+                </g>
+
+                {/* Слой 2: Яркая плата с импульсами, проявляющаяся через маску активных секторов */}
+                <g mask="url(#activeSectorsMask)">
+                    {tiles.map(({ c, r, key }) => {
+                        const active = activeSectors[key];
+                        return (
+                            <g
+                                key={'lit-' + key}
+                                className={active?.isBroken ? 'pcb-sector-glitch' : ''}
+                            >
+                                {renderTile(c, r)}
                             </g>
-                        ))}
-                    </svg>
-                </div>
-            ))}
+                        );
+                    })}
+                </g>
+            </svg>
         </div>
     );
 }
