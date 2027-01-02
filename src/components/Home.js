@@ -74,13 +74,12 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
     );
 }
 
-// Живая единая плата с органичными световыми зонами и плотным потоком импульсов
-// Единая цельная процессорная плата на весь экран с фрагментами короткого замыкания
+// A single one-piece processor board for the entire screen with fragments of a short circuit
 function GlitchCircuitBoard() {
     const [sparks, setSparks] = useState([]);
 
     useEffect(() => {
-        // Координаты узлов на дорожках вокруг центральной кнопки (центр 450..950 x 300..500 не трогаем)
+        // Coordinates of the nodes on the paths around the central button (center 450..950 x 300..500, do not touch)
         const sparkPoints = [
             { x: 180, y: 160, r: 150 },
             { x: 340, y: 240, r: 130 },
@@ -114,10 +113,10 @@ function GlitchCircuitBoard() {
         return () => clearInterval(interval);
     }, []);
 
-    // Единая цельная схема (шины идут от центрального процессора к краям экрана)
+    // A single, cohesive circuit (wires run from the central processor to the edges of the screen)
     const renderUnifiedBoard = (isLitLayer) => (
         <g>
-            {/* Центральная рамка сокета вокруг кнопки */}
+            {/* The central socket frame around the button */}
             <rect
                 x="445"
                 y="310"
@@ -140,7 +139,7 @@ function GlitchCircuitBoard() {
                 strokeDasharray="18 10"
             />
 
-            {/* ЛЕВЫЙ ПУЧОК ШИН (от сокета к левому краю) */}
+            {/* LEFT SIDE OF THE BUS BOARD (from the socket to the left edge) */}
             <g className={isLitLayer ? 'pcb-bus-lit-purple' : 'pcb-bus-base'}>
                 <path d="M 432 330 L 340 330 L 260 250 L 0 250" />
                 <path d="M 432 346 L 325 346 L 245 266 L 0 266" />
@@ -152,7 +151,7 @@ function GlitchCircuitBoard() {
                 <path d="M 432 465 L 330 465 L 240 555 L 140 655 L 0 655" />
             </g>
 
-            {/* ПРАВЫЙ ПУЧОК ШИН (от сокета к правому краю) */}
+            {/* RIGHT SIDE OF THE BUS BOARD (from the socket to the right edge) */}
             <g className={isLitLayer ? 'pcb-bus-lit-purple' : 'pcb-bus-base'}>
                 <path d="M 968 330 L 1080 330 L 1160 250 L 1400 250" />
                 <path d="M 968 346 L 1095 346 L 1175 266 L 1400 266" />
@@ -164,7 +163,7 @@ function GlitchCircuitBoard() {
                 <path d="M 968 465 L 1060 465 L 1150 555 L 1250 655 L 1400 655" />
             </g>
 
-            {/* ВЕРХНИЕ И НИЖНИЕ ШИНЫ */}
+            {/* up and down busboard */}
             <g className={isLitLayer ? 'pcb-bus-lit-cyan' : 'pcb-bus-base'}>
                 <path d="M 520 297 L 520 190 L 430 100 L 430 0" />
                 <path d="M 545 297 L 545 175 L 465 95 L 465 0" />
@@ -180,7 +179,7 @@ function GlitchCircuitBoard() {
                 <path d="M 885 503 L 885 615 L 975 705 L 1400 705" />
             </g>
 
-            {/* ДОПОЛНИТЕЛЬНЫЕ УГЛОВЫЕ МАГИСТРАЛИ */}
+            {/* ADDITIONAL CORNER HIGHWAYS */}
             <g className={isLitLayer ? 'pcb-bus-lit-cyan' : 'pcb-bus-base'}>
                 <path d="M 0 110 L 210 110 L 310 210 L 432 210" />
                 <path d="M 0 130 L 195 130 L 295 230 L 432 230" />
@@ -189,7 +188,7 @@ function GlitchCircuitBoard() {
                 <path d="M 1400 740 L 1160 740 L 1060 640 L 968 640" />
             </g>
 
-            {/* ЯРКИЕ УЗЛЫ, КОНТАКТНЫЕ КОЛЬЦА И ТОЧКИ ПАЙКИ (как на фото) */}
+            {/* BRIGHT NODES, CONTACT RINGS, AND SOLDERING POINTS */}
             <g className={isLitLayer ? 'pcb-nodes-lit' : 'pcb-nodes-dim'}>
                 <circle cx="260" cy="250" r="6" />
                 <circle cx="340" cy="330" r="5" />
@@ -210,7 +209,7 @@ function GlitchCircuitBoard() {
                 <circle cx="210" cy="110" r="5" />
                 <circle cx="1180" cy="150" r="5" />
 
-                {/* Полые контактные кольца */}
+                {/* Hollow contact rings */}
                 <circle cx="40" cy="282" r="8" fill="#060212" strokeWidth="2.5" />
                 <circle cx="60" cy="535" r="8" fill="#060212" strokeWidth="2.5" />
                 <circle cx="1350" cy="282" r="8" fill="#060212" strokeWidth="2.5" />
@@ -219,7 +218,7 @@ function GlitchCircuitBoard() {
                 <circle cx="780" cy="660" r="8" fill="#060212" strokeWidth="2.5" />
             </g>
 
-            {/* БЕГУЩИЕ ИМПУЛЬСЫ ПО ЕДИНОЙ ПЛАТЕ */}
+            {/* RUNNING IMPULSES ON A SINGLE BOARD */}
             {isLitLayer && (
                 <g>
                     <path d="M 432 330 L 340 330 L 260 250 L 0 250" className="pcb-flow-pulse purple-flow" />
@@ -241,7 +240,7 @@ function GlitchCircuitBoard() {
                 className="unified-pcb-svg"
             >
                 <defs>
-                    {/* Размытие для органичных очагов короткого замыкания */}
+                    {/* Blurring for organic short circuit sources */}
                     <filter id="shortCircuitBlur" x="-40%" y="-40%" width="180%" height="180%">
                         <feGaussianBlur stdDeviation="32" />
                     </filter>
@@ -270,15 +269,15 @@ function GlitchCircuitBoard() {
                     </mask>
                 </defs>
 
-                {/* Глубокий тёмно-фиолетовый фон платы как на картинке */}
+                {/* The board has a deep dark purple background, as shown in the picture */}
                 <rect width="1400" height="800" fill="#070314" />
 
-                {/* Слой 1: Вся единая плата в спокойном дежурном режиме */}
+                {/* Layer 1: The entire single board is in a quiet standby mode. */}
                 <g opacity="0.34">
                     {renderUnifiedBoard(false)}
                 </g>
 
-                {/* Слой 2: Фрагменты короткого замыкания (резко вспыхивают, «коротит» и гаснут) */}
+                {/* Layer 2: Short‑circuit fragments (they flare up sharply, “short‑circuit” and go out) */}
                 <g mask="url(#shortCircuitMask)" className="short-circuit-flash-layer">
                     {renderUnifiedBoard(true)}
                 </g>

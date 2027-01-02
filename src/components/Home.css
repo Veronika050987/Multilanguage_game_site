@@ -934,7 +934,7 @@ a {
     z-index: 2;
 }
 
-/* --- ЕДИНАЯ ЦЕЛЬНАЯ ПЛАТА С ЭФФЕКТОМ КОРОТКОГО ЗАМЫКАНИЯ --- */
+/* --- A SINGLE INTEGRATED CIRCUIT BOARD WITH A SHORT‑CIRCUIT EFFECT --- */
 .circuit-layer {
     position: absolute;
     inset: 0;
@@ -949,7 +949,7 @@ a {
     display: block;
 }
 
-/* Центральная кнопка: мягкое светлое свечение в центре, темнее к краям */
+/* Center button: soft light glow in the center, darker towards the edges */
 .start-protocol-btn {
     position: relative;
     z-index: 15;
@@ -968,7 +968,7 @@ a {
         inset 0 0 16px rgba(2, 5, 12, 0.85);
 }
 
-/* При наведении: светлый яркий блик в центре и более насыщенные голубые края */
+/* On hover: a light bright highlight in the center and more saturated blue edges */
 .start-protocol-btn:hover {
     background: radial-gradient(
         ellipse at center,
@@ -985,7 +985,7 @@ a {
         inset 0 0 14px rgba(0, 85, 110, 0.45);
 }
 
-/* Базовые дорожки всей единой платы */
+/* The basic tracks of the entire single board */
 .pcb-bus-base path {
     fill: none;
     stroke: #6b21a8;
@@ -994,7 +994,7 @@ a {
     stroke-linejoin: round;
 }
 
-/* Подсвеченные при коротком замыкании дорожки */
+/* Tracks illuminated during a short circuit */
 .pcb-bus-lit-purple path {
     fill: none;
     stroke: #e879f9;
@@ -1013,7 +1013,7 @@ a {
     filter: drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 14px #0284c7);
 }
 
-/* Узлы и точки пайки */
+/* Nodes and solder points */
 .pcb-nodes-dim circle {
     fill: #7e22ce;
     stroke: #7e22ce;
@@ -1025,7 +1025,7 @@ a {
     filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #e879f9);
 }
 
-/* Быстрые бегущие импульсы */
+/* Fast running pulses */
 .pcb-flow-pulse {
     fill: none;
     stroke-width: 4;
@@ -1071,7 +1071,7 @@ a {
     }
 }
 
-/* Жизненный цикл вспышки фрагмента */
+/* Fragment Flash Lifecycle */
 .spark-mask-circle {
     animation: sparkMaskLife 1.4s ease-out forwards;
 }
@@ -1094,7 +1094,7 @@ a {
     }
 }
 
-/* Эффект электрического дребезга и короткого замыкания */
+/* The effect of electrical chatter and short circuit */
 .short-circuit-flash-layer {
     animation: electricShortCircuit 0.35s infinite steps(1);
 }
