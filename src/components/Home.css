@@ -949,26 +949,40 @@ a {
     display: block;
 }
 
-/* Центральная кнопка в сокете платы (не перекрывается) */
+/* Центральная кнопка: мягкое светлое свечение в центре, темнее к краям */
 .start-protocol-btn {
     position: relative;
     z-index: 15;
-    background: radial-gradient(circle, rgba(46, 16, 101, 0.95) 0%, rgba(12, 6, 28, 0.98) 100%);
-    border: 2px solid #c084fc;
-    color: #f3e8ff;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 240, 255, 0.28) 0%,
+        rgba(10, 22, 42, 0.9) 62%,
+        rgba(4, 8, 18, 0.98) 100%
+    );
+    color: #00f0ff;
+    border: 2px solid #00f0ff;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.65);
     box-shadow: 
-        0 0 30px 12px #070314,
-        0 0 25px rgba(168, 85, 247, 0.55),
-        inset 0 0 18px rgba(192, 132, 252, 0.35);
+        0 0 32px 14px #070314,
+        0 0 15px rgba(0, 240, 255, 0.35),
+        inset 0 0 16px rgba(2, 5, 12, 0.85);
 }
 
+/* При наведении: светлый яркий блик в центре и более насыщенные голубые края */
 .start-protocol-btn:hover {
-    background: #a855f7;
-    color: #ffffff;
-    border-color: #ffffff;
+    background: radial-gradient(
+        ellipse at center,
+        #b8fcff 0%,
+        #00f0ff 58%,
+        #009cb8 100%
+    );
+    color: #070a12;
+    border-color: #7af9ff;
+    text-shadow: none;
     box-shadow: 
-        0 0 35px rgba(192, 132, 252, 0.95),
-        0 0 60px rgba(0, 240, 255, 0.5);
+        0 0 36px 16px #070314,
+        0 0 28px rgba(0, 240, 255, 0.9),
+        inset 0 0 14px rgba(0, 85, 110, 0.45);
 }
 
 /* Базовые дорожки всей единой платы */
