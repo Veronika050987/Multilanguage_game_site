@@ -32,7 +32,7 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
         if (soundSrc) {
             audio = new Audio(soundSrc);
             audio.loop = true;
-            audio.volume = volume;// voulume from 0.0 till 1.0
+            audio.volume = volume;// volume from 0.0 till 1.0
             audio.play().catch(() => {
                 //error
             });
@@ -100,7 +100,7 @@ const DIALOGUE_SCRIPT = {
         ]
     },
 
-    // Ветка 1: Реакция на программиста
+    // branch 1: reaction to the programmer
     react_coder: {
         robotCode: `bool lucky = true;\nif (lucky) {\n  Console.WriteLine(\n    "Ух ты, программист! Мне " +\n    "невероятно повезло! При " +\n    "посадке мой компьютер " +\n    "сбился, и я растерял " +\n    "свои программные модули."\n  );\n}`,
         robotSpeech: "Ух ты, программист! Мне невероятно повезло! При посадке мой компьютер сбился, и я растерял свои программные модули.",
@@ -120,7 +120,7 @@ const DIALOGUE_SCRIPT = {
         ]
     },
 
-    // Ветка 2: Реакция на исследователя
+    // branch 2: Reaction to the explorer
     react_explorer: {
         robotCode: `int courage = 100;\nConsole.WriteLine(\n  "Настоящий исследователь! " +\n  "Значит, ты не боишься тайн! " +\n  "Мой корабль застрял в " +\n  "пустыне Атакама, потому что " +\n  "мой код рассыпался."\n);`,
         robotSpeech: "Настоящий исследователь! Значит, ты не боишься тайн! Мой корабль застрял в пустыне Атакама, потому что мой код рассыпался.",
@@ -140,7 +140,7 @@ const DIALOGUE_SCRIPT = {
         ]
     },
 
-    // Ветка 3: Реакция на вопрос про звезду
+    // branch 3: Reaction to the question about the star
     react_star: {
         robotCode: `string ship = "звёздолёт";\nConsole.WriteLine(\n  "Почти угадал! Это был мой " +\n  $"{ship}, но метеоритный " +\n  "дождь повредил его логику. " +\n  "Без твоей смекалки мне не " +\n  "вернуться на Матрикс!"\n);`,
         robotSpeech: "Почти угадал! Это был мой звёздолёт, но метеоритный дождь повредил его логику. Без твоей смекалки мне не вернуться на Матрикс!",
@@ -160,7 +160,7 @@ const DIALOGUE_SCRIPT = {
         ]
     },
 
-    // Общий шаг 3: Используем все 3 переменные (games, modules, planet) в тексте
+    // General step 3: Use all 3 variables (games, modules, planet) in the text
     ask_help: {
         robotCode: `int games = 3;\nint modules = 0;\nstring planet = "Матрикс";\nConsole.WriteLine(\n  "Чтобы починить корабль, " +\n  $"пройди {games} игры на сайте. " +\n  "За каждую победу ты " +\n  $"получишь {modules + 1} модуль! " +\n  "А в самом конце откроется " +\n  $"тайный дар планеты {planet}!"\n);`,
         robotSpeech: "Чтобы починить корабль, пройди 3 игры на сайте. За каждую победу ты получишь 1 модуль! А в самом конце откроется тайный дар планеты Матрикс!",
@@ -180,7 +180,7 @@ const DIALOGUE_SCRIPT = {
         ]
     },
 
-    // Финал: Направление в меню на кнопку «Игры»
+    // Final: Navigate to the “Games” button in the menu
     final_guide: {
         robotCode: `Menu.Click("Игры");\nConsole.WriteLine(\n  "Посмотри наверх, в главное " +\n  "меню сайта! Нажми на кнопку " +\n  "«Игры», собери все три " +\n  "звёздных модуля — и тогда " +\n  "откроется главная тайна!"\n);`,
         robotSpeech: "Посмотри наверх, в главное меню сайта! Нажми на кнопку «Игры», собери все три звёздных модуля — и тогда откроется главная тайна!",
@@ -204,7 +204,7 @@ function Home() {
 
     const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
 
-    // Отслеживаем движение мыши по ВСЕМУ окну браузера, включая верхнее меню
+    // We track mouse movement across the ENTIRE browser window, including the top menu
     useEffect(() => {
         const handleWindowMouseMove = (e) => {
             setMousePos({ x: e.clientX, y: e.clientY });
@@ -301,7 +301,7 @@ function Home() {
 
     // const isFoxesActive = stage === 'hud-1-fade' || stage === 'wildlife';
 
-    // 1. Сначала звук mama (перед бегом лисят)
+    // 1. First, the sound of “mama” (before the cubs start running)
     useEffect(() => {
         if (stage !== 'fox-pre-sound') return;
 
@@ -315,7 +315,7 @@ function Home() {
         };
     }, [stage]);
 
-    // 2. Затем звук fox во время бега лисят
+    // 2. Then the fox sound while the cubs are running
     useEffect(() => {
         if (stage !== 'wildlife') return;
 
@@ -324,7 +324,7 @@ function Home() {
         foxAudio.play().catch(() => { });
 
         let mamaAudio = null;
-        // Через 7.5 секунд (когда fox уже отыграл) снова включаем зов мамы
+        // 7.5 seconds later (when fox has already played) Turning on mom's call again
         const mamaTimer = setTimeout(() => {
             mamaAudio = new Audio(mama);
             mamaAudio.volume = 1;
@@ -362,8 +362,7 @@ function Home() {
         };
     }, [isWindActive]);
 
-    // Звук летящей пчелы перед зовом лисы
-    // Звук летящей пчелы с усилением громкости при подлёте к центру экрана
+    // flyin bee
     useEffect(() => {
         if (stage !== 'bee-sound') return;
 
@@ -372,18 +371,18 @@ function Home() {
         audio.play().catch(() => { });
 
         const startTime = Date.now();
-        const peakTime = 3080; // 28% от 11000 мс — момент максимального приближения к юзеру
+        const peakTime = 3080; // 28% of 11,000 ms — the moment of maximum proximity to the user
         const totalDuration = 11000;
 
         const volumeInterval = setInterval(() => {
             const elapsed = Date.now() - startTime;
 
             if (elapsed <= peakTime) {
-                // Плавно нарастаем от 0.2 до 1.0 (максимум в центре экрана)
+                // We gradually increase from 0.2 to 1.0 (maximum in the center of the screen)
                 const progress = elapsed / peakTime;
                 audio.volume = Math.min(1, 0.2 + progress * 0.8);
             } else if (elapsed <= totalDuration) {
-                // Плавно утихаем от 1.0 до 0.25 при удалении к дереву
+                // We gradually fade from 1.0 to 0.25 as we move away from the tree
                 const progress = (elapsed - peakTime) / (totalDuration - peakTime);
                 audio.volume = Math.max(0.25, 1 - progress * 0.75);
             } else {
@@ -450,7 +449,7 @@ function Home() {
         const audio = new Audio(mouse_sound);
         audio.volume = 0.7;
         audio.play().catch(() => {
-            // Игнорируем ошибку, если браузер заблокировал автовоспроизведение
+            // Ignoring the error if the browser has blocked autoplay
         });
 
         setHasStarted(true);
@@ -531,18 +530,18 @@ function Home() {
                         {/* A soft golden‑blue glow near the horizon */}
                         <div className="horizon-glow"></div>
 
-                        {/* 1.5 Восходящая и заходящая луна из-за склона горы */}
+                        {/* 1.5 The rising and setting moon behind the mountain slope */}
                         {showMoon && (
                             <svg viewBox="0 0 1440 360" preserveAspectRatio="none" className="moon-svg">
                                 <defs>
-                                    {/* Мягкое свечение без резких границ */}
+                                    {/* A soft glow without sharp boundaries */}
                                     <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
                                         <stop offset="0%" stopColor="#fff8bd" stopOpacity="0.45" />
                                         <stop offset="50%" stopColor="#ffd454" stopOpacity="0.15" />
                                         <stop offset="100%" stopColor="#ffd454" stopOpacity="0" />
                                     </radialGradient>
 
-                                    {/* Основной тёплый лунный градиент */}
+                                    {/* The main warm lunar gradient */}
                                     <radialGradient id="moonBody" cx="38%" cy="35%" r="65%">
                                         <stop offset="0%" stopColor="#fffef0" />
                                         <stop offset="65%" stopColor="#ffe875" />
@@ -550,14 +549,14 @@ function Home() {
                                         <stop offset="100%" stopColor="#d99f26" />
                                     </radialGradient>
 
-                                    {/* Закатный красновато-оранжевый оттенок при заходе к горизонту */}
+                                    {/* The reddish‑orange hue of the setting sun as it approaches the horizon */}
                                     <radialGradient id="moonSunsetGradient" cx="45%" cy="40%" r="60%">
                                         <stop offset="0%" stopColor="#ff9e44" />
                                         <stop offset="65%" stopColor="#e85d1a" />
                                         <stop offset="100%" stopColor="#9e2a08" />
                                     </radialGradient>
 
-                                    {/* Мягкие пятна морей без SVG-фильтров */}
+                                    {/* Soft spots of the seas without SVG filters */}
                                     <radialGradient id="mariaSoft" cx="50%" cy="50%" r="50%">
                                         <stop offset="0%" stopColor="#9e6514" stopOpacity="0.28" />
                                         <stop offset="70%" stopColor="#9e6514" stopOpacity="0.12" />
@@ -566,13 +565,13 @@ function Home() {
                                 </defs>
 
                                 <g className={isMoonSetting ? 'moon-set-group' : 'moon-rise-group'}>
-                                    {/* Атмосферное гало */}
+                                    {/* Galo */}
                                     <circle cx="545" cy="112" r="85" fill="url(#moonHalo)" />
 
-                                    {/* Основной диск луны */}
+                                    {/* The main disk of the Moon */}
                                     <circle cx="545" cy="112" r="34" fill="url(#moonBody)" />
 
-                                    {/* Закатный оранжево-медный слой */}
+                                    {/* Sunset orange-copper layer */}
                                     <circle
                                         className="moon-sunset-overlay"
                                         cx="545"
@@ -581,7 +580,7 @@ function Home() {
                                         fill="url(#moonSunsetGradient)"
                                     />
 
-                                    {/* Мягкие лунные моря (без filter и clipPath, чтобы не было пятен на горе) */}
+                                    {/* Soft moon seas (without filter and clipPath, so that there are no spots on the mountain) */}
                                     <ellipse cx="534" cy="103" rx="11" ry="8" transform="rotate(-15 534 103)" fill="url(#mariaSoft)" />
                                     <ellipse cx="554" cy="106" rx="9" ry="7" transform="rotate(20 554 106)" fill="url(#mariaSoft)" />
                                     <ellipse cx="542" cy="123" rx="12" ry="7" transform="rotate(-8 542 123)" fill="url(#mariaSoft)" />
@@ -809,7 +808,7 @@ function Home() {
                                 </g>
                             </g>
 
-                            {/* 5.55 Пролетающая пчела с мягким ночным свечением */}
+                            {/* 5.55 A passing bee with a soft night glow */}
                             {showBee && (
                                 <g className="atacama-bee">
                                     <defs>
@@ -822,10 +821,10 @@ function Home() {
 
                                     <g className="bee-track">
                                         <g className="bee-bob">
-                                            {/* Мягкий золотистый ореол вокруг пчелы */}
+                                            {/* A soft golden halo around the bee */}
                                             <circle className="bee-glow-circle" cx="0" cy="0" r="18" fill="url(#beeGlow)" />
 
-                                            {/* Трепещущие полупрозрачные крылышки */}
+                                            {/* Fluttering, translucent wings */}
                                             <ellipse
                                                 className="bee-wing-back"
                                                 cx="-2"
@@ -845,27 +844,25 @@ function Home() {
                                                 opacity="0.85"
                                             />
 
-                                            {/* Силуэт тельца с лёгкими полосками */}
+                                            {/* The silhouette of a bull with light stripes */}
                                             <ellipse cx="0" cy="0" rx="6.5" ry="4" fill="#1a1208" />
                                             <path
                                                 d="M-2,-3.5 L-2,3.5 M1.5,-3.8 L1.5,3.8"
                                                 stroke="#f5b82e"
                                                 strokeWidth="1.4"
                                             />
-                                            {/* Голова */}
+                                            {/* Head */}
                                             <circle cx="6.5" cy="-0.5" r="2.6" fill="#120c05" />
                                         </g>
                                     </g>
                                 </g>
                             )}
 
-
-                            {/* 5.6 Взрослая лисица и два бегущих малыша */}
-                            {/* 5.6 Реалистичные андская лисица (кульпео) и два бегущих лисёнка */}
+                            {/* 5.6 2 foxes */}
                             {showWildlife && (
                                 <g className="atacama-wildlife">
                                     <defs>
-                                        {/* Объёмный градиент шерсти под звёздным небом */}
+                                        {/* A volumetric gradient of wool under the starry sky */}
                                         <linearGradient id="foxFurBody" x1="0%" y1="0%" x2="0%" y2="100%">
                                             <stop offset="0%" stopColor="#35394d" />
                                             <stop offset="28%" stopColor="#1b1a22" />
@@ -873,14 +870,14 @@ function Home() {
                                             <stop offset="100%" stopColor="#070506" />
                                         </linearGradient>
 
-                                        {/* Светлый подшёрсток (грудка, щёки, отблеск хвоста) */}
+                                        {/* Light undercoat (breast, cheeks, gleam of tail) */}
                                         <linearGradient id="foxFurLight" x1="0%" y1="0%" x2="100%" y2="100%">
                                             <stop offset="0%" stopColor="#7a84a8" />
                                             <stop offset="55%" stopColor="#2c2d3b" />
                                             <stop offset="100%" stopColor="#121014" />
                                         </linearGradient>
 
-                                        {/* Лёгкая пушистость края шерсти */}
+                                        {/* Light fluffiness of the fur edge */}
                                         <filter id="furTexture" x="-10%" y="-10%" width="120%" height="120%">
                                             <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="5" result="noise" />
                                             <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
@@ -888,16 +885,16 @@ function Home() {
                                     </defs>
 
 
-                                    {/* ================= ПЕРВЫЙ ЛИСЁНОК (стелющийся бег с горизонтальным прыжком, как на фото) ================= */}
+                                    {/* ================= 1st fox ================= */}
                                     <g className="fox-pup-1-track">
                                         <g className="fox-pup-bounce-1">
-                                            {/* Длинный пушистый хвост, вытянутый назад и чуть вверх для баланса */}
+                                            {/* A long, fluffy tail, extended backward and slightly upward for balance. */}
                                             <g filter="url(#furTexture)">
                                                 <path
                                                     fill="url(#foxFurBody)"
                                                     d="M92,35 C112,24 138,24 158,34 C152,43 130,45 94,41 Z"
                                                 />
-                                                {/* Светлый верх хвоста и белый кончик (как у лисёнка на фото) */}
+                                                {/* The top of the tail is light in color, and the tip is white (like the fox cub in the photo) */}
                                                 <path
                                                     fill="url(#foxFurLight)"
                                                     opacity="0.7"
@@ -910,56 +907,56 @@ function Home() {
                                                 />
                                             </g>
 
-                                            {/* Задние лапы с выраженным бедром в фазе мощного толчка */}
+                                            {/* The hind legs have a well‑defined thigh in the phase of powerful propulsion */}
                                             <path
                                                 className="pup-hind"
                                                 fill="url(#foxFurBody)"
                                                 d="M78,42 C87,47 96,53 106,57 L102,62 L88,55 C80,51 74,47 71,43 Z"
                                             />
 
-                                            {/* Вытянутое в прыжке стройное туловище с прогнутой спинкой */}
+                                            {/* A slender body stretched out in a jump with a curved back */}
                                             <path
                                                 fill="url(#foxFurBody)"
                                                 filter="url(#furTexture)"
                                                 d="M34,37 C46,28 66,27 84,32 C93,34 97,39 94,44 C88,49 71,49 55,48 C43,47 35,44 34,37 Z"
                                             />
 
-                                            {/* Светлая грудка и подшёрсток на животе */}
+                                            {/* The chest is light in color, and there is underfur on the belly */}
                                             <path
                                                 fill="url(#foxFurLight)"
                                                 opacity="0.82"
                                                 d="M28,42 C36,48 49,50 64,48 C54,44 42,41 33,40 Z"
                                             />
 
-                                            {/* Передние лапы, выбрасываемые вперёд при прыжке */}
+                                            {/* The front legs, thrown forward during a jump */}
                                             <path
                                                 className="pup-front"
                                                 fill="url(#foxFurBody)"
                                                 d="M42,43 C34,47 26,51 18,54 L21,59 C30,56 38,52 46,47 Z"
                                             />
 
-                                            {/* Вытянутая вперёд голова с прижатыми в беге ушами (как на фото) */}
+                                            {/* A head extended forward with ears pressed back during running (as in the photo). */}
                                             <path
                                                 fill="url(#foxFurBody)"
                                                 d="M40,34 C33,29 24,29 17,34 L6,39 L8,43 L22,44 C30,44 36,42 41,38 Z"
                                             />
-                                            {/* Светлые щёчки и нижняя челюсть */}
+                                            {/* Light cheeks and lower jaw */}
                                             <path
                                                 fill="url(#foxFurLight)"
                                                 opacity="0.9"
                                                 d="M8,41.5 L22,44 C28,44 33,41.5 35,39 C26,39.5 17,40.5 8,41.5 Z"
                                             />
                                             <circle cx="6.5" cy="40.2" r="1.3" fill="#040405" />
-                                            {/* Раскосый глаз */}
+                                            {/* Slanted eye */}
                                             <ellipse cx="20.5" cy="35.5" rx="1.7" ry="1.2" transform="rotate(-10 20.5 35.5)" fill="#05060a" />
                                             <circle cx="20.1" cy="35.1" r="0.55" fill="#d6f0ff" />
 
-                                            {/* Уши отведены чуть назад от скорости */}
+                                            {/* The ears are pulled back slightly from the speed */}
                                             <path fill="#14131a" d="M29,31 L27,18 L36,29 Z" />
                                             <path fill="url(#foxFurBody)" d="M34,32 L36,18 L43,31 Z" />
                                             <path fill="#667199" opacity="0.65" d="M35.5,30 L37,21 L41,30 Z" />
 
-                                            {/* Контровой звёздный свет по спине, ушам и хвосту */}
+                                            {/* The starlight runs along the back, ears, and tail */}
                                             <path
                                                 fill="none"
                                                 stroke="#aec0f5"
@@ -970,7 +967,7 @@ function Home() {
                                         </g>
                                     </g>
 
-                                    {/* ================= ВТОРОЙ ЛИСЁНОК (прыгает выше следом) ================= */}
+                                    {/* ================= 2nd fox ================= */}
                                     <g className="fox-pup-2-track">
                                         <g className="fox-pup-bounce-2">
                                             <g filter="url(#furTexture)">

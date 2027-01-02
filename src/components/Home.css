@@ -648,13 +648,13 @@ a {
 }
 
 @keyframes pupFrontStride {
-    0%, 100% { transform: rotate(-16deg); } /* вытянуты вперёд на приземление */
-    45% { transform: rotate(24deg); }       /* подогнуты под корпус в полёте */
+    0%, 100% { transform: rotate(-16deg); } /* extended forward for landing */
+    45% { transform: rotate(24deg); }       /* tucked under the body in flight */
 }
 
 @keyframes pupHindStride {
-    0% { transform: rotate(-22deg); }       /* поджаты под живот перед толчком */
-    45% { transform: rotate(20deg); }       /* вытянуты назад в толчке */
+    0% { transform: rotate(-22deg); }       /* tucked under the abdomen before the push */
+    45% { transform: rotate(20deg); }       /* pulled back in a push */
     85%, 100% { transform: rotate(-18deg); }
 }
 
@@ -726,17 +726,17 @@ a {
     transform: scale(0.98);
 }
 
-/* Плавный перелёт пчелы слева направо за 11 секунд */
+/* A smooth flight of a bee from left to right in 11 seconds */
 .bee-track {
     animation: beeFlyAcross 11s ease-in-out forwards;
 }
 
-/* Волнообразное петляние (вверх-вниз) */
+/* Undulating looping (up and down) */
 .bee-bob {
     animation: beeWave 1.6s ease-in-out infinite alternate;
 }
 
-/* Быстрое трепетание крылышек */
+/* The rapid fluttering of wings */
 .bee-wing-front {
     transform-box: fill-box;
     transform-origin: bottom left;
@@ -757,30 +757,30 @@ a {
     7% {
         opacity: 1;
     }
-    /* Подлетает максимально близко к юзеру в центре экрана */
+    /* It flies as close as possible to the user in the center of the screen */
     28% {
         transform: translate(720px, 235px) scale(2.8);
     }
-    /* Удаляется от камеры в сторону дерева справа (x ≈ 1160) */
+    /* Moves away from the camera towards the tree on the right (x ≈ 1160) */
     52% {
         transform: translate(1160px, 195px) scale(1.65);
     }
-    /* Верхняя точка петли над кроной дерева */
+    /* The highest point of the loop above the tree canopy */
     62% {
         transform: translate(1235px, 145px) scale(1.6);
     }
-    /* Левая сторона петли (возвращается чуть назад у ветвей) */
+    /* The left side of the loop (returns slightly back near the branches) */
     72% {
         transform: translate(1130px, 165px) scale(1.55);
     }
-    /* Нижняя точка петли и выход из виража */
+    /* The lowest point of the loop and the exit from the turn */
     81% {
         transform: translate(1210px, 205px) scale(1.6);
     }
     93% {
         opacity: 1;
     }
-    /* Улетает за правый край экрана */
+    /* right corner */
     100% {
         transform: translate(1480px, 155px) scale(1.4);
         opacity: 0;
@@ -805,7 +805,7 @@ a {
     }
 }
 
-/* Усиление золотистого свечения в момент подлёта к центру экрана */
+/* golden light center screen */
 .bee-glow-circle {
     transform-box: fill-box;
     transform-origin: center;

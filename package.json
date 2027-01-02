@@ -42,5 +42,8 @@
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"
+  },
+  "overrides": {
+    "webpack": "5.95.0"
   }
 }
