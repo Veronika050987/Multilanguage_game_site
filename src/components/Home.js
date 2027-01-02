@@ -431,6 +431,7 @@ function Home() {
     // Dialogue state
     const [dialogueStep, setDialogueStep] = useState('start');
     const [showViscacha, setShowViscacha] = useState(false);
+    const [isFoxScared, setIsFoxScared] = useState(false);
     const [isRobotDoneTyping, setIsRobotDoneTyping] = useState(false);
     const [selectedOption, setSelectedOption] = useState(null);
     const [isUserDoneTyping, setIsUserDoneTyping] = useState(false);
@@ -487,6 +488,7 @@ function Home() {
             setTimeout(() => setStage('hud-1-fade'), hud1FadeStart),
 
             setTimeout(() => setStage('bee-sound'), beeStart),
+            setTimeout(() => setIsFoxScared(true), beeStart + 1200),
 
             setTimeout(() => setShowViscacha(true), beeStart + 5500),
             setTimeout(() => setShowViscacha(false), wildlifeStart),
@@ -643,6 +645,13 @@ function Home() {
     const showBee = stage === 'bee-sound';
     const showWildlife = stage === 'wildlife';
     const isViscachaScared = stage === 'fox-pre-sound';
+    const showSleepingFox =
+        stage === 'only-space' ||
+        stage === 'hud-1' ||
+        stage === 'hud-1-fade' ||
+        stage === 'bee-sound';
+    const isFoxAwake = (stage === 'hud-1-fade' || stage === 'bee-sound') && !isFoxScared;
+    const isFoxScaredByBee = stage === 'bee-sound' && isFoxScared;
     const showMoon =
         stage !== 'black' &&
         stage !== 'intro-title' &&
@@ -944,6 +953,219 @@ function Home() {
                                 fill="#120d0a"
                                 d="M0,295 Q180,276 380,300 T820,304 Q1040,282 1240,286 T1440,294 L1440,360 L0,360 Z"
                             />
+
+                                                        {/* 5.45 Маленький лисёнок в левой части экрана (по фотореференсам) */}
+                            {showSleepingFox && (
+                                <g className={`left-fox-wrapper ${isFoxScaredByBee ? 'left-fox-flee-x' : 'left-fox-stay-x'}`}>
+                                    <defs>
+                                        <linearGradient id="babyFoxFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stopColor="#85695c" />
+                                            <stop offset="45%" stopColor="#423336" />
+                                            <stop offset="100%" stopColor="#171317" />
+                                        </linearGradient>
+
+                                        <linearGradient id="babyFoxBelly" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stopColor="#d8e0f5" />
+                                            <stop offset="65%" stopColor="#6c718a" />
+                                            <stop offset="100%" stopColor="#1e1c24" />
+                                        </linearGradient>
+
+                                        <filter id="babyFoxFluff" x="-15%" y="-15%" width="130%" height="130%">
+                                            <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="3" seed="9" result="noise" />
+                                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+                                        </filter>
+                                    </defs>
+
+                                    {/* ================= ФАЗА 1: СПИТ КАЛАЧИКОМ, УТКНУВ НОСИК В ЛАПКУ И ХВОСТ (6 и 7 фото) ================= */}
+                                    {!isFoxAwake && !isFoxScaredByBee && (
+                                        <g className="sleeping-fox-pose">
+                                            {/* Пухленькая спинка (дышит) */}
+                                            <g className="fox-breathing-body" filter="url(#babyFoxFluff)">
+                                                <ellipse cx="44" cy="30" rx="20" ry="13.5" fill="url(#babyFoxFur)" />
+                                                <ellipse cx="42" cy="32" rx="12" ry="7.5" fill="url(#babyFoxBelly)" opacity="0.4" />
+                                            </g>
+
+                                            {/* Округлый лобик, короткий носик и небольшие треугольные ушки с тёмной каймой */}
+                                            <g filter="url(#babyFoxFluff)">
+                                                <path
+                                                    fill="url(#babyFoxFur)"
+                                                    d="M17,29 C18,22 27,20 33,25 C37,29 36,37 29,39 L16,38 C13,36 14,32 17,29 Z"
+                                                />
+                                                {/* Светлые щёчки */}
+                                                <path
+                                                    fill="url(#babyFoxBelly)"
+                                                    opacity="0.9"
+                                                    d="M15,35 C19,38 27,39 32,35 C27,34 20,34 15,35 Z"
+                                                />
+                                                {/* Небольшие лисьи ушки с тёмной окантовкой */}
+                                                <polygon points="23,23 24,14 30,22" fill="#141218" />
+                                                <polygon points="28,24 32,14 36,24" fill="url(#babyFoxFur)" />
+                                                <polygon points="30.5,17.5 32,14 33.5,17.5" fill="#0d0c10" />
+                                            </g>
+
+                                            {/* Тёмная передняя лапка, в которую уткнут носик (как на 7-м фото) */}
+                                            <path fill="#141217" d="M12,37 C17,36 23,37 26,40 L12,41 Z" />
+                                            {/* Закрытый глаз и носик */}
+                                            <path d="M18,31 Q21,33.5 24,31" fill="none" stroke="#07080c" strokeWidth="1.4" strokeLinecap="round" />
+                                            <circle cx="14.5" cy="36.5" r="1.3" fill="#050508" />
+
+                                            {/* Пушистый хвостик с белым кончиком обнимает спинку */}
+                                            <g className="fox-breathing-tail" filter="url(#babyFoxFluff)">
+                                                <path
+                                                    fill="url(#babyFoxFur)"
+                                                    d="M62,31 C66,40 53,45 35,44 C26,44 21,41 22,38 C30,37 44,37 55,33 Z"
+                                                />
+                                                <path fill="#e1e8fc" opacity="0.95" d="M22,38 C20,40 22,43.5 27,43.5 C26,41 26,39 22,38 Z" />
+                                            </g>
+
+                                            {/* Лунный свет на спинке */}
+                                            <path fill="none" stroke="#c5d2f5" strokeWidth="1.1" opacity="0.65" d="M32,18 C43,15 55,18 61,27" />
+                                        </g>
+                                    )}
+
+                                    {/* ================= ФАЗА 2: ПРОСНУЛСЯ И СМОТРИТ НА ЛУНУ (4 и 5 фото) ================= */}
+                                    {isFoxAwake && (
+                                        <g className="waking-fox-pose">
+                                            {/* Короткий пушистый хвостик с белой кисточкой сзади */}
+                                            <g filter="url(#babyFoxFluff)">
+                                                <path fill="url(#babyFoxFur)" d="M28,40 C16,42 9,37 11,31 C13,27 21,32 30,36 Z" />
+                                                <path fill="#e1e8fc" opacity="0.95" d="M11,31 C9,34 12,38 16,38 C15,35 15,33 11,31 Z" />
+                                            </g>
+
+                                            {/* Пухлое сидящее тельце */}
+                                            <g filter="url(#babyFoxFluff)">
+                                                <path fill="url(#babyFoxFur)" d="M25,24 C33,20 45,23 47,34 L47,42 L25,42 C23,36 23,29 25,24 Z" />
+                                                <path fill="url(#babyFoxBelly)" opacity="0.9" d="M38,23 C44,26 47,33 46,41 L37,41 C37,34 37,28 38,23 Z" />
+                                            </g>
+
+                                            {/* Характерные чёрные «носочки» на передних лапках (4 и 5 фото) */}
+                                            <path fill="#110f14" d="M41,31 L44,42 L47.5,42 L45,31 Z" />
+                                            <path fill="#1b1820" d="M36,32 L38,42 L41.5,42 L39,32 Z" />
+
+                                            {/* Пушистая голова с округлым лобиком и коротким носиком */}
+                                            <g className="fox-look-moon-head">
+                                                <g filter="url(#babyFoxFluff)">
+                                                    <path
+                                                        fill="url(#babyFoxFur)"
+                                                        d="M28,15 C31,9 41,9 46,13 L54,14 L52,19 C48,23 41,24 34,23 C28,22 26,18 28,15 Z"
+                                                    />
+                                                    {/* Светлые пушистые щёчки */}
+                                                    <path
+                                                        fill="url(#babyFoxBelly)"
+                                                        opacity="0.95"
+                                                        d="M34,19 C41,20 48,19 53,17 L52,19 C47,23 40,24 34,22 Z"
+                                                    />
+                                                    {/* Небольшие треугольные ушки с тёмным краем */}
+                                                    <polygon points="33,12 32,3 38,10" fill="#141218" />
+                                                    <polygon points="28,14 25,4 34,11" fill="url(#babyFoxFur)" />
+                                                    <polygon points="25,4 26.5,7.5 28.5,6.5" fill="#0c0b0f" />
+                                                </g>
+                                                <circle cx="44" cy="14.5" r="1.9" fill="#05060a" />
+                                                <circle cx="44.5" cy="14" r="0.7" fill="#ffffff" />
+                                                <circle cx="53.5" cy="14.5" r="1.3" fill="#050508" />
+
+                                                <path fill="none" stroke="#d6e0fa" strokeWidth="1" opacity="0.7" d="M33,10 C39,10 46,12 53,14" />
+                                            </g>
+                                        </g>
+                                    )}
+
+                                                                        {/* ================= ФАЗА 3: КОСОЛАПЫЙ МАЛЫШ В ТРИ ЧЕТВЕРТИ (1-в-1 с новым фото) ================= */}
+                                                                        {/* ================= ФАЗА 3: БЕЖИТ ВЛЕВО КАК НА ПЕРВОМ ФОТО ================= */}
+                                    {isFoxScaredByBee && (
+                                        <g className="scared-fox-waddle-bounce">
+                                            {/* 1. Короткий пушистый хвостик за спинкой с белым кончиком */}
+                                            <g filter="url(#babyFoxFluff)">
+                                                <path
+                                                    fill="url(#babyFoxFur)"
+                                                    d="M52,24 C61,22 69,24 73,28 C68,31 60,31 51,28 Z"
+                                                />
+                                                <path
+                                                    fill="#e8eeff"
+                                                    opacity="0.95"
+                                                    d="M68,25 C70,26 72,27 73,28 C71,30 68,30 67,29 Z"
+                                                />
+                                            </g>
+
+                                            {/* 2. Задняя лапа, сильно вытянутая назад в толчке (как на 1-м фото) */}
+                                            <g className="waddle-hind-leg">
+                                                <path
+                                                    fill="url(#babyFoxFur)"
+                                                    filter="url(#babyFoxFluff)"
+                                                    d="M44,25 C53,27 61,30 69,32 L67,36 C58,35 50,32 41,29 Z"
+                                                />
+                                                <path
+                                                    fill="#0d0b10"
+                                                    d="M61,30 L70,32 L68,37 L59,35 Z"
+                                                />
+                                            </g>
+
+                                            {/* 3. Вытянутый вдоль земли пушистый корпус и округлый животик */}
+                                            <g filter="url(#babyFoxFluff)">
+                                                {/* Пушистый ореол шерсти */}
+                                                <path
+                                                    fill="#8c96b8"
+                                                    opacity="0.3"
+                                                    d="M12,21 C15,15 24,15 31,17 C40,15 51,17 57,23 C60,28 57,34 47,36 C36,38 24,37 16,33 C10,30 9,25 12,21 Z"
+                                                />
+                                                {/* Основное тельце */}
+                                                <path
+                                                    fill="url(#babyFoxFur)"
+                                                    d="M13,22 C16,16 24,16 31,18 C40,16 50,18 56,24 C59,28 56,34 46,35 C35,37 24,36 17,32 C11,29 10,25 13,22 Z"
+                                                />
+                                                {/* Светлая щёчка и пухлый животик */}
+                                                <path
+                                                    fill="url(#babyFoxBelly)"
+                                                    opacity="0.92"
+                                                    d="M5,27 C11,30 18,32 25,31 C32,35 41,36 48,33 C40,31 32,29 24,28 C18,28 11,28 5,27 Z"
+                                                />
+                                            </g>
+
+                                            {/* 4. Передние лапки: вторая поджата под грудку, первая выставлена далеко вперёд (как на 1-м фото) */}
+                                            <path
+                                                className="waddle-front-leg-2"
+                                                fill="#16131c"
+                                                d="M21,29 C18,31 15,32 13,32 L14,35 C17,35 21,34 24,31 Z"
+                                            />
+                                            <g className="waddle-front-leg-1">
+                                                <path
+                                                    fill="url(#babyFoxFur)"
+                                                    filter="url(#babyFoxFluff)"
+                                                    d="M25,28 L18,36 L23,38 L30,29 Z"
+                                                />
+                                                <path
+                                                    fill="#0b090e"
+                                                    d="M19,34 L14,41 L19,43 L24,36 Z"
+                                                />
+                                            </g>
+
+                                            {/* 5. Опущенная вперёд голова с коротким носиком и маленькими ушками */}
+                                            <g filter="url(#babyFoxFluff)">
+                                                <path
+                                                    fill="url(#babyFoxFur)"
+                                                    d="M14,21 C9,22 6,24 4,27 C6,29 11,29 16,27 Z"
+                                                />
+                                                {/* Маленькие треугольные ушки */}
+                                                <polygon points="16,18 17,12 22,17" fill="#141218" />
+                                                <polygon points="22,18 26,12 28,18" fill="url(#babyFoxFur)" />
+                                                <polygon points="24.5,14.5 26,12 27,15" fill="#0c0b0f" />
+                                            </g>
+                                            <circle cx="4.5" cy="26.5" r="1.3" fill="#040405" />
+                                            <circle cx="12.5" cy="22.8" r="1.8" fill="#05060a" />
+                                            <circle cx="12" cy="22.3" r="0.65" fill="#ffffff" />
+
+                                            {/* Лунный свет по спинке */}
+                                            <path
+                                                fill="none"
+                                                stroke="#d6e0fa"
+                                                strokeWidth="1.1"
+                                                opacity="0.75"
+                                                filter="url(#babyFoxFluff)"
+                                                d="M15,17 C21,15 27,17 31,18 C40,16 50,18 56,24"
+                                            />
+                                        </g>
+                                    )}
+                                </g>
+                            )}
 
                             {/* 5.5 The clear silhouette of a desert tree on the right */}
                             <g className="atacama-tree" transform="translate(1135, 118)">
@@ -1316,7 +1538,7 @@ function Home() {
                                                 d="M44,33 C52,33 58,38 56,43 L36,43 C35,40 39,35 44,33 Z"
                                             />
 
-                                                                                        {/* Туловище и голова */}
+                                            {/* Туловище и голова */}
                                             <g className="viscacha-torso-group">
                                                 {/* Пушистое туловище со светлым подшёрстком */}
                                                 <g filter="url(#viscachaFluff)">

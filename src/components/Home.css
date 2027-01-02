@@ -1378,3 +1378,146 @@ a {
         transform: translateY(5px) scaleY(1.22);
     }
 }
+
+/* ================= СПЯЩИЙ И ПУГЛИВЫЙ ЛИСЁНОК (ЛЕВАЯ ЧАСТЬ ЭКРАНА) ================= */
+
+/* Позиция в левой части дюны */
+.left-fox-stay-x {
+    transform: translate(230px, 274px) scale(0.95);
+}
+
+/* 1. Сон и дыхание (грудка и спинка плавно поднимаются и опускаются) */
+.fox-breathing-body {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    animation: foxSleepBreathe 3.2s ease-in-out infinite;
+}
+
+.fox-breathing-tail {
+    transform-box: fill-box;
+    transform-origin: 85% 50%;
+    animation: foxTailBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes foxSleepBreathe {
+    0%, 100% {
+        transform: scaleY(1) scaleX(1);
+    }
+    45% {
+        transform: scaleY(1.09) scaleX(1.02); /* Вдох */
+    }
+    75% {
+        transform: scaleY(0.98) scaleX(0.99); /* Выдох */
+    }
+}
+
+@keyframes foxTailBreathe {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    45% {
+        transform: translateY(-1.5px);
+    }
+}
+
+/* 2. Пробуждение и взгляд на луну */
+.waking-fox-pose {
+    transform-box: fill-box;
+    transform-origin: 50% 95%;
+    animation: foxWakeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fox-look-moon-head {
+    transform-box: fill-box;
+    transform-origin: 35% 80%;
+    animation: foxTiltToMoon 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes foxWakeUp {
+    0% {
+        opacity: 0.3;
+        transform: scaleY(0.75) translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0px);
+    }
+}
+
+@keyframes foxTiltToMoon {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(-7deg); /* Любопытно приподнимает мордочку к луне */
+    }
+}
+
+/* 3. Испуг от пчелы и косолапое убегание влево */
+.left-fox-flee-x {
+    animation: leftFoxRunAway 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+@keyframes leftFoxRunAway {
+    0% {
+        transform: translate(230px, 274px) scale(0.95);
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-180px, 280px) scale(1);
+        opacity: 0;
+    }
+}
+
+
+/* Стелющийся бег лисёнка влево (как на 1-м фото) */
+.scared-fox-waddle-bounce {
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+    animation: foxClumsyWaddle 0.26s ease-in-out infinite;
+}
+
+@keyframes foxClumsyWaddle {
+    0%, 100% {
+        transform: translateY(0px) rotate(-1.5deg) scaleX(1.03);
+    }
+    50% {
+        transform: translateY(-2px) rotate(1.5deg) scaleX(0.98);
+    }
+}
+
+.waddle-front-leg-1 {
+    transform-box: fill-box;
+    transform-origin: 75% 15%;
+    animation: waddleProfileFront1 0.26s ease-in-out infinite;
+}
+
+.waddle-front-leg-2 {
+    transform-box: fill-box;
+    transform-origin: 85% 20%;
+    animation: waddleProfileFront2 0.26s ease-in-out infinite;
+}
+
+.waddle-hind-leg {
+    transform-box: fill-box;
+    transform-origin: 10% 25%;
+    animation: waddleProfileHind 0.26s ease-in-out infinite;
+}
+
+@keyframes waddleProfileFront1 {
+    0%, 100% { transform: rotate(-18deg); } /* Вытянута вперёд как на фото */
+    50% { transform: rotate(28deg); }      /* Загребает назад под грудку */
+}
+
+@keyframes waddleProfileFront2 {
+    0%, 100% { transform: rotate(15deg); }  /* Поджата под грудкой */
+    50% { transform: rotate(-28deg); }     /* Выносится вперёд */
+}
+
+@keyframes waddleProfileHind {
+    0%, 100% { transform: rotate(-6deg); }  /* Вытянута назад в толчке как на фото */
+    50% { transform: rotate(28deg); }      /* Подтягивается вперёд к животику */
+}
