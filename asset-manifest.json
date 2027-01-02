@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/Multilanguage_game_site/static/css/main.64dc599c.css",
+    "main.css": "/Multilanguage_game_site/static/css/main.ce810245.css",
     "main.js": "/Multilanguage_game_site/static/js/main.27b4b45a.js",
     "static/media/wind.mp3": "/Multilanguage_game_site/static/media/wind.9be87b25b6ee733585f9.mp3",
     "static/media/bee.wav": "/Multilanguage_game_site/static/media/bee.6eca7c4ad62c3f58dc21.wav",
@@ -21,11 +21,11 @@
     "static/media/quitz.png": "/Multilanguage_game_site/static/media/quitz.e2ed4ba2684e4980f13e.png",
     "static/media/logo.svg": "/Multilanguage_game_site/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
     "index.html": "/Multilanguage_game_site/index.html",
-    "main.64dc599c.css.map": "/Multilanguage_game_site/static/css/main.64dc599c.css.map",
+    "main.ce810245.css.map": "/Multilanguage_game_site/static/css/main.ce810245.css.map",
     "main.27b4b45a.js.map": "/Multilanguage_game_site/static/js/main.27b4b45a.js.map"
   },
   "entrypoints": [
-    "static/css/main.64dc599c.css",
+    "static/css/main.ce810245.css",
     "static/js/main.27b4b45a.js"
   ]
 }
