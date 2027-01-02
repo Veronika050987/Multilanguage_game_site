@@ -74,6 +74,149 @@ function TypewriterText({ text, speed = 70, hideCursorOnDone = false, onComplete
     );
 }
 
+// Генератор сбоящей электронной платы для стартового экрана
+function GlitchCircuitBoard() {
+    const [clusters, setClusters] = useState([]);
+
+    useEffect(() => {
+        const generateCluster = () => {
+            // Выбираем одну из 4 безопасных зон вокруг центральной кнопки
+            const zones = [
+                { xMin: 2, xMax: 24, yMin: 5, yMax: 85 },   // Левый край
+                { xMin: 74, xMax: 95, yMin: 5, yMax: 85 },  // Правый край
+                { xMin: 25, xMax: 72, yMin: 4, yMax: 28 },  // Верх над кнопкой
+                { xMin: 25, xMax: 72, yMin: 68, yMax: 90 }  // Низ под кнопкой
+            ];
+
+            const zone = zones[Math.floor(Math.random() * zones.length)];
+            const baseX = Math.floor(Math.random() * (zone.xMax - zone.xMin) + zone.xMin);
+            const baseY = Math.floor(Math.random() * (zone.yMax - zone.yMin) + zone.yMin);
+
+            // Цвета как на ваших примерах: голубой неон, оранжевый, фиолетовый и сбойный красный
+            const palettes = [
+                { main: '#00f0ff', glow: 'rgba(0, 240, 255, 0.85)' },
+                { main: '#ff7b00', glow: 'rgba(255, 123, 0, 0.85)' },
+                { main: '#b829ff', glow: 'rgba(184, 41, 255, 0.85)' },
+                { main: '#ff2a5f', glow: 'rgba(255, 42, 95, 0.9)' } // сбойный импульс
+            ];
+            const palette = palettes[Math.floor(Math.random() * palettes.length)];
+            const isBroken = Math.random() > 0.45; // 55% шанс, что узел будет «коротить»
+
+            // Генерируем 3-5 дорожек платы с поворотами под 45° и 90°
+            const traceCount = Math.floor(Math.random() * 3) + 3;
+            const traces = Array.from({ length: traceCount }).map((_, idx) => {
+                const offset = idx * 14;
+                const dirX = Math.random() > 0.5 ? 1 : -1;
+                const dirY = Math.random() > 0.5 ? 1 : -1;
+
+                const len1 = (Math.floor(Math.random() * 4) + 3) * 15;
+                const diag = (Math.floor(Math.random() * 3) + 2) * 15;
+                const len2 = (Math.floor(Math.random() * 4) + 2) * 15;
+
+                const x0 = 150 + offset * 0.5;
+                const y0 = 150 + offset * 0.5;
+                const x1 = x0 + len1 * dirX;
+                const y1 = y0;
+                const x2 = x1 + diag * dirX;
+                const y2 = y1 + diag * dirY;
+                const x3 = x2 + len2 * dirX;
+                const y3 = y2;
+
+                return {
+                    d: `M ${x0} ${y0} L ${x1} ${y1} L ${x2} ${y2} L ${x3} ${y3}`,
+                    endX: x3,
+                    endY: y3,
+                    startX: x0,
+                    startY: y0,
+                    delay: `${(idx * 0.18).toFixed(2)}s`,
+                    hasChip: idx === 0 && Math.random() > 0.4
+                };
+            });
+
+            const id = Date.now() + Math.random();
+            const newCluster = { id, baseX, baseY, palette, isBroken, traces };
+
+            setClusters((prev) => [...prev.slice(-6), newCluster]);
+
+            // Удаляем фрагмент платы после затухания
+            setTimeout(() => {
+                setClusters((prev) => prev.filter((item) => item.id !== id));
+            }, 3400);
+        };
+
+        // Сразу создаем пару фрагментов при загрузке
+        generateCluster();
+        setTimeout(generateCluster, 400);
+
+        // Регулярно добавляем новые случайные участки платы
+        const interval = setInterval(() => {
+            generateCluster();
+        }, 750);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <div className="circuit-layer" aria-hidden="true">
+            {clusters.map((cluster) => (
+                <div
+                    key={cluster.id}
+                    className={`circuit-cluster ${cluster.isBroken ? 'circuit-broken' : ''}`}
+                    style={{
+                        left: `${cluster.baseX}%`,
+                        top: `${cluster.baseY}%`,
+                        '--circuit-color': cluster.palette.main,
+                        '--circuit-glow': cluster.palette.glow
+                    }}
+                >
+                    <svg width="300" height="300" viewBox="0 0 300 300" className="circuit-svg">
+                        {cluster.traces.map((trace, i) => (
+                            <g key={i}>
+                                {/* Тусклая подложка медной дорожки */}
+                                <path
+                                    d={trace.d}
+                                    className="circuit-base-trace"
+                                />
+                                {/* Яркий бегущий импульс */}
+                                <path
+                                    d={trace.d}
+                                    className="circuit-pulse-trace"
+                                    style={{ animationDelay: trace.delay }}
+                                />
+                                {/* Контактные площадки на концах */}
+                                <circle
+                                    cx={trace.startX}
+                                    cy={trace.startY}
+                                    r="3.5"
+                                    className="circuit-node"
+                                />
+                                <circle
+                                    cx={trace.endX}
+                                    cy={trace.endY}
+                                    r="4.5"
+                                    className="circuit-node pulse-node"
+                                    style={{ animationDelay: trace.delay }}
+                                />
+                                {/* Микрочип на плате */}
+                                {trace.hasChip && (
+                                    <rect
+                                        x={trace.startX - 12}
+                                        y={trace.startY - 12}
+                                        width="24"
+                                        height="24"
+                                        rx="3"
+                                        className="circuit-chip"
+                                    />
+                                )}
+                            </g>
+                        ))}
+                    </svg>
+                </div>
+            ))}
+        </div>
+    );
+}
+
 const DIALOGUE_SCRIPT = {
     start: {
         robotCode: `string name = "Пиксель";\nstring planet = "Матрикс";\nConsole.WriteLine(\n  "Бип-буп! Привет, землянин! " +\n  $"Я робот {name} с далекой " +\n  $"планеты {planet}. А как тебя " +\n  "зовут, или кто ты?"\n);`,
@@ -459,6 +602,7 @@ function Home() {
         return (
             <div className="justified-text">
                 <div className="intro-screen">
+                    <GlitchCircuitBoard />
                     <button
                         className="start-protocol-btn"
                         onClick={handleStart}
