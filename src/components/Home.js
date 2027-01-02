@@ -5,7 +5,7 @@ import mouse from '../img/mouse.png';
 import typing from '../sounds/typing.flac';
 import typewriter from '../sounds/typewriter.mp3';
 import mouse_sound from '../sounds/mouse_sound.wav';
-import fox from '../sounds/fox.mp3';
+import fox_new from '../sounds/fox_new.flac';
 import mama from '../sounds/mama.mp3';
 import wind from '../sounds/wind.mp3';
 import bee from '../sounds/bee.wav';
@@ -451,7 +451,7 @@ function Home() {
         const foxPreSoundDuration = 6000;
 
         // 5. Time for foxes to cross the screen
-        const wildlifeDuration = 10500;
+        const wildlifeDuration = 15000;
 
         // 6. 2nd message (~52 symbols * 70ms ≈ 3.65 sec) + 2.5 sec to read
         const hud2ReadDuration = 6200;
@@ -531,8 +531,8 @@ function Home() {
     useEffect(() => {
         if (stage !== 'wildlife') return;
 
-        const foxAudio = new Audio(fox);
-        foxAudio.volume = 0.5;
+        const foxAudio = new Audio(fox_new);
+        foxAudio.volume = 0.6;
         foxAudio.play().catch(() => { });
 
         let mamaAudio = null;
@@ -541,7 +541,7 @@ function Home() {
             mamaAudio = new Audio(mama);
             mamaAudio.volume = 1;
             mamaAudio.play().catch(() => { });
-        }, 4500);
+        }, 9500);
 
         return () => {
             clearTimeout(mamaTimer);
